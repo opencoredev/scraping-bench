@@ -298,9 +298,9 @@ export const faqs: readonly Faq[] = [
     : [
         {
           question: "Can I rerun the benchmark myself?",
-          answer: `Yes, on fresh calls. Clone it with git clone ${REPO}.git; in the checkout, npm ci installs the harness and npm test runs its tests. A benchmark run needs keys for the providers you test, in a .env file copied from .env.example, and an OpenAI-compatible endpoint for the agent model; the README's Run it section has the run commands. A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages. Every graded row is public, but that exact measurement can't be replayed from the public repository.`,
+          answer: `Yes, on fresh calls. Clone it with git clone ${REPO}.git; in the checkout, npm ci installs the harness and npm test runs its tests. A benchmark run needs keys for the providers you test, in a .env file copied from .env.example, and an OpenAI-compatible endpoint for the agent model. A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages. Every graded row is public, but that exact measurement can't be replayed from the public repository.`,
           links: [
-            { href: `${REPO}#run-it`, label: "How to run it" },
+            { href: `${REPO}#run-it`, label: "README: Run it" },
             { href: ROWS_JSONL, label: "rows.jsonl" },
           ],
         },

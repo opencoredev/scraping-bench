@@ -69,11 +69,11 @@ function body(): string {
     "",
     "## Run it",
     "",
-    `Clone it with \`git clone ${REPO}.git\`. In the checkout, \`npm ci\` installs the harness and \`npm test\` runs its tests. A fresh benchmark run needs keys for the providers you test, in a \`.env\` file copied from \`.env.example\`, and an OpenAI-compatible endpoint for the agent model. The README's Run it section has the run commands.`,
+    `Clone it with \`git clone ${REPO}.git\`. In the checkout, \`npm ci\` installs the harness and \`npm test\` runs its tests. A fresh benchmark run needs keys for the providers you test, in a \`.env\` file copied from \`.env.example\`, and an OpenAI-compatible endpoint for the agent model.`,
     "",
     `A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages, so that exact measurement can't be replayed from the public repository.`,
     "",
-    `- [How to run it](${REPO}#run-it): requirements and commands for a fresh run on new provider calls; the published ${results.runId} measurement can't be replayed from public files`,
+    `- [How to run it](${REPO}#run-it): the harness's requirements; the published ${results.runId} measurement can't be replayed from public files`,
     "",
   );
   return lines.join("\n");
