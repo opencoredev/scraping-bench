@@ -73,7 +73,7 @@ function body(): string {
     "",
     `A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages, so that exact measurement can't be replayed from the public repository.`,
     "",
-    `- [How to run it](${REPO}#run-it): the harness's requirements; the published ${results.runId} measurement can't be replayed from public files`,
+    `- [Harness prerequisites](${REPO}#run-it): the harness's requirements; the published ${results.runId} measurement can't be replayed from public files`,
     "",
   );
   return lines.join("\n");
