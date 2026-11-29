@@ -49,7 +49,7 @@ export const COPY_CHANGED: Partial<Record<string, string>> = {
   "/providers/browserbase": "2026-11-16",
   "/providers/linkup": "2026-11-16",
   "/compare/tinyfish-vs-browserbase": "2026-11-14",
-  "/faq": "2026-11-17",
+  "/faq": "2026-11-29",
   [COST_PATH]: "2026-11-17",
   "/providers/spider": "2026-10-31",
   [NOISE_PATH]: "2026-11-01",
