@@ -69,7 +69,7 @@ function body(): string {
     "",
     "## Run it",
     "",
-    `Clone it with \`git clone ${REPO}.git\`. In the checkout, \`npm ci\` installs the harness and \`npm test\` runs its tests. A fresh benchmark run needs keys for the providers you test, in a \`.env\` file copied from \`.env.example\`, and an OpenAI-compatible endpoint for the agent model; the README's example \`node --experimental-strip-types scripts/v2-string.mjs scrape core\` then runs one provider, String, on the scrape core tasks.`,
+    `Clone it with \`git clone ${REPO}.git\`. In the checkout, \`npm ci\` installs the harness and \`npm test\` runs its tests. A fresh benchmark run needs keys for the providers you test, in a \`.env\` file copied from \`.env.example\`, and an OpenAI-compatible endpoint for the agent model. The README's Run it section has the run commands.`,
     "",
     `A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages, so that exact measurement can't be replayed from the public repository.`,
     "",
