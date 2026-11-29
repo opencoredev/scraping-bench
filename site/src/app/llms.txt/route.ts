@@ -7,6 +7,8 @@ import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH, NOISE_SUMMARY } from "@/lib/noise";
 import { BLOG_FEED_PATH, BLOG_PATH, posts } from "@/lib/blog";
 
+const ROWS_JSONL = "https://raw.githubusercontent.com/opencoredev/scraping-bench/main/results/measure-v2-string/rows.jsonl";
+
 export const dynamic = "force-static";
 
 /** llms.txt (llmstxt.org): a plain summary for AI assistants, rebuilt from results.json with every deploy. */
@@ -19,6 +21,8 @@ function body(): string {
     "Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real.",
     "",
     `${RUN_BY} Code and data: ${REPO}`,
+    "",
+    `It is unrelated to ScrapeBench, a legal-compliance dataset on Hugging Face. This benchmark's code and data are in ${REPO}.`,
     "",
     notTestedText(results),
     "",
@@ -33,6 +37,7 @@ function body(): string {
     for (const r of rankedRuns(t)) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task`);
     const lead = leaders(t)[0];
     lines.push("", lead ? standingText(lead) : "", ...t.detected.map((d) => `Gap that rules out chance: ${d.reference} finished ${Math.round(-d.difference * 100)} points more tasks than ${d.provider}.`), "");
+    if (t.controls.none) lines.push(`Control: with no tool, the model alone finished ${doneText(t.controls.none)} ${t.label.toLowerCase()} tasks.`, "");
   }
   lines.push("## Caveats", "");
   for (const p of providers) for (const n of PROVIDER_NOTES[p.id] ?? []) lines.push(`- ${p.label}: ${n.text}`);
@@ -60,6 +65,15 @@ function body(): string {
     "## Data",
     "",
     `- [results.json](${RESULTS_JSON_RAW}): every number on the site, MIT licensed`,
+    ...(results.campaignVersion === 2 ? [`- [rows.jsonl](${ROWS_JSONL}): one graded row per provider and task, MIT licensed`] : []),
+    "",
+    "## Run it",
+    "",
+    `Clone it with \`git clone ${REPO}.git\`. In the checkout, \`npm ci\` installs the harness and \`npm test\` runs its tests. A fresh benchmark run needs keys for the providers you test, in a \`.env\` file copied from \`.env.example\`, and an OpenAI-compatible endpoint for the agent model.`,
+    "",
+    `A fresh run calls each provider again, so it measures the APIs as they are that day. The published ${results.runId} numbers were measured from stored provider responses, which stay private because they hold full copies of third-party pages, so that exact measurement can't be replayed from the public repository.`,
+    "",
+    `- [Harness prerequisites](${REPO}#run-it): the harness's requirements; the published ${results.runId} measurement can't be replayed from public files`,
     "",
   );
   return lines.join("\n");
