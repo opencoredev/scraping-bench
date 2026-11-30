@@ -1,4 +1,4 @@
-import { comparisons, costText, doneText, intervalText, leaders, providers, rankedRuns, standingText, tracks } from "@/lib/catalog";
+import { comparisons, costText, doneText, fastest, intervalText, leaders, listText, providers, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
 import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, absoluteUrl, notTestedText } from "@/lib/site";
 import { PROVIDER_NOTES, RUN_BY } from "@/lib/notes";
@@ -16,7 +16,7 @@ function body(): string {
   const lines: string[] = [
     "# scrapingbench",
     "",
-    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same limits. A task counts only when a script confirms every field of the answer. Run ${results.runId}.`,
+    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same limits. A task counts only when a script confirms every field of the answer; on crawl, the score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
     "",
     "Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real.",
     "",
@@ -34,9 +34,12 @@ function body(): string {
   ];
   for (const t of tracks) {
     lines.push(`### ${t.label} (${t.tasks} tasks): ${t.what}`, "");
-    for (const r of rankedRuns(t)) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task`);
+    const runs = rankedRuns(t);
+    for (const r of runs) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task, median time ${timeText(r.agent)} per finished task`);
     const lead = leaders(t)[0];
+    const fast = fastest(t);
     lines.push("", lead ? standingText(lead) : "", ...t.detected.map((d) => `Gap that rules out chance: ${d.reference} finished ${Math.round(-d.difference * 100)} points more tasks than ${d.provider}.`), "");
+    if (fast) lines.push(`Shortest median time per finished task, at the precision shown: ${listText(runs.filter((r) => timeText(r.agent) === timeText(fast.agent)).map((r) => r.entry.label))}, ${timeText(fast.agent)}. Time is the original provider call time plus the replayed model time, as a median over finished tasks. No time differences were tested for chance.`, "");
     if (t.controls.none) lines.push(`Control: with no tool, the model alone finished ${doneText(t.controls.none)} ${t.label.toLowerCase()} tasks.`, "");
   }
   lines.push("## Caveats", "");
