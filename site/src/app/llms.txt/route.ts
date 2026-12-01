@@ -1,7 +1,7 @@
 import { comparisons, costText, doneText, fastest, intervalText, leaders, listText, providers, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
 import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, absoluteUrl, notTestedText } from "@/lib/site";
-import { PROVIDER_NOTES, RUN_BY } from "@/lib/notes";
+import { PROVIDER_NOTES, RUN_BY, TESTED_AS } from "@/lib/notes";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH, NOISE_SUMMARY } from "@/lib/noise";
@@ -43,7 +43,11 @@ function body(): string {
     if (t.controls.none) lines.push(`Control: with no tool, the model alone finished ${doneText(t.controls.none)} ${t.label.toLowerCase()} tasks.`, "");
   }
   lines.push("## Caveats", "");
-  for (const p of providers) for (const n of PROVIDER_NOTES[p.id] ?? []) lines.push(`- ${p.label}: ${n.text}`);
+  for (const p of providers) {
+    const tested = TESTED_AS[p.id];
+    if (tested) lines.push(`- ${p.label}: ${tested}`);
+    for (const n of PROVIDER_NOTES[p.id] ?? []) lines.push(`- ${p.label}: ${n.text}`);
+  }
   lines.push(
     "",
     "## Pages",

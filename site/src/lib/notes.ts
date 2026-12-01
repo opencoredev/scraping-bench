@@ -62,6 +62,8 @@ export const JINA_TOKEN_BUDGET: string | null =
 /** v2 caveats, each checked against docs/FINDINGS.md for the v2 run ("Browserbase means HTTP Fetch/Search, not a browser-session agent"). */
 const V2_TESTED_AS: Partial<Record<string, string>> = {
   browserbase: "Browserbase here means its HTTP Fetch and Search APIs, not its browser sessions.",
+  // providers/tinyfish.config.md (api.fetch.tinyfish.ai, api.search.tinyfish.ai) and docs.tinyfish.ai's product list.
+  tinyfish: "TinyFish here means its Fetch API for scrape and its Search API for search, not its browser sessions or web agents (TinyBrowser, TinyAgent).",
   jina: `Jina here means the Jina Reader API (r.jina.ai) on scrape only${JINA_TOKEN_BUDGET ? `, called with a ${JINA_TOKEN_BUDGET}-token budget that makes it reject longer pages` : ""}. Jina's search was left out: it has no hard cap on tokens per call.`,
 };
 
