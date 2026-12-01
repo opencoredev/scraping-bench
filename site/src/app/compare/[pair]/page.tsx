@@ -110,9 +110,9 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
     <PageShell>
       <Breadcrumbs trail={[{ name: "Compare", path: "/compare" }, { name: `${searchedName(c.a)} vs ${searchedName(c.b)}`, path: `/compare/${c.slug}` }]} />
       <PageIntro title={`${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`}>
+        {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
         {answer ? (
           <>
-            {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
             <p className="text-foreground">{answer.lead}</p>
             {answer.rest ? <p>{answer.rest}</p> : null}
           </>
