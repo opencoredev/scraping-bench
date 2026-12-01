@@ -91,9 +91,11 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
     if (b && !a) return [`only ${c.b.label} ran ${t.label.toLowerCase()}`];
     return [];
   });
+  const scope = [c.a, c.b].flatMap((p) => TESTED_AS[p.id] ?? []);
+  const scopeUpFront = scope.length === 2;
   // Only caveats about a track both ran, or about the provider as a whole.
   const notes = [c.a, c.b].flatMap((p) => {
-    const tested = TESTED_AS[p.id];
+    const tested = scopeUpFront ? undefined : TESTED_AS[p.id];
     const relevant = (PROVIDER_NOTES[p.id] ?? []).filter((n) => n.track === undefined || c.shared.some((t) => t.id === n.track)).map((n) => n.text);
     return tested ? [tested, ...relevant] : relevant;
   });
@@ -110,6 +112,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
       <PageIntro title={`${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`}>
         {answer ? (
           <>
+            {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
             <p className="text-foreground">{answer.lead}</p>
             {answer.rest ? <p>{answer.rest}</p> : null}
           </>
