@@ -106,6 +106,8 @@ export function cheapestFaq(): Faq {
     links: [
       { href: "/providers", label: "Every provider's cost" },
       { href: COST_PATH, label: "What cost per finished task means" },
+      // A literal: lib/calculator imports this file, so importing CALCULATOR_PATH here would be circular.
+      { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },
     ],
   };
 }
