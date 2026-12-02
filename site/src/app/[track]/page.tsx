@@ -13,6 +13,7 @@ import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { NOT_TESTED, SITE_URL, pageMetadata } from "@/lib/site";
 import { postsFor } from "@/lib/blog";
+import { CALCULATOR_PATH, calculatorTracks } from "@/lib/calculator";
 
 export const dynamicParams = false;
 
@@ -96,6 +97,11 @@ export default async function TrackPage({ params }: PageProps<"/[track]">) {
         <p className="mt-3 max-w-prose text-xs text-pretty text-muted-foreground">
           {fast ? `${listText(runs.filter((r) => timeText(r.agent) === timeText(fast.agent)).map((r) => r.entry.label))} had the shortest median time per finished task at the precision shown, ${timeText(fast.agent)}. ` : null}Not tested: {NOT_TESTED}.
         </p>
+        {calculatorTracks.some((c) => c.id === track.id) ? (
+          <p className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground">
+            What each provider would cost at your monthly volume: <TextLink href={CALCULATOR_PATH}>scraping API cost calculator</TextLink>.
+          </p>
+        ) : null}
       </Section>
 
       {questions.length > 0 ? (

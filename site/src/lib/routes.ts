@@ -1,6 +1,7 @@
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { comparisons, providers, tracks } from "@/lib/catalog";
 import { BLOG_PATH, posts } from "@/lib/blog";
+import { CALCULATOR_PATH } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH } from "@/lib/site";
 
@@ -18,6 +19,7 @@ export const indexablePaths: readonly string[] = [
   CONTEXT_DEV_ALTERNATIVES_PATH,
   "/methodology",
   COST_PATH,
+  CALCULATOR_PATH,
   NOISE_PATH,
   "/faq",
   BLOG_PATH,
@@ -39,18 +41,19 @@ export const RUN_PUBLISHED: Partial<Record<string, string>> = {
  */
 export const COPY_CHANGED: Partial<Record<string, string>> = {
   "/": "2026-11-17",
-  "/map": "2026-11-20",
+  "/map": "2026-12-02",
   "/v1": "2026-10-29",
   "/methodology": "2026-11-22",
-  "/search": "2026-11-20",
-  "/scrape": "2026-11-20",
+  "/search": "2026-12-02",
+  "/scrape": "2026-12-02",
   [ALTERNATIVES_PATH]: "2026-11-21",
   "/crawl": "2026-11-20",
   "/providers/browserbase": "2026-11-16",
   "/providers/linkup": "2026-11-16",
   "/compare/tinyfish-vs-browserbase": "2026-12-01",
-  "/faq": "2026-11-29",
+  "/faq": "2026-12-02",
   [COST_PATH]: "2026-11-17",
+  [CALCULATOR_PATH]: "2026-12-02",
   "/providers/spider": "2026-10-31",
   [NOISE_PATH]: "2026-11-01",
   "/providers/jina": "2026-11-19",

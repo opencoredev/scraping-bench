@@ -1,5 +1,6 @@
 import { costText, doneText, leaders, listText, rankedRuns, tracks } from "@/lib/catalog";
 import type { Run } from "@/lib/catalog";
+import { CALCULATOR_PATH } from "@/lib/calculator";
 import { cheapestFaq, zeroApiCaveat } from "@/lib/faq";
 import type { Faq } from "@/lib/faq";
 import type { Track } from "@/lib/results";
@@ -94,7 +95,13 @@ export const costFaqs: readonly Faq[] = [
     answer: `A price per request or per credit is what one call costs. An agent can make several calls per task (up to ${callsText} here), pays the model to read every response, and fails some tasks. Cost per finished task puts all of that over the tasks that came out right, so an API with cheap calls that often fail can cost more per finished task than one with pricier calls that work. Billing only for successful requests is a different thing: a request can succeed and the task still fail because the answer is wrong, and the model's spend is paid either way.`,
     links: [],
   },
-  { ...cheapestFaq(), links: [{ href: "/providers", label: "Every provider's cost" }] },
+  {
+    ...cheapestFaq(),
+    links: [
+      { href: "/providers", label: "Every provider's cost" },
+      { href: CALCULATOR_PATH, label: "Monthly cost at your volume" },
+    ],
+  },
   {
     question: "How far can these cost figures be trusted?",
     answer: `They come from one benchmark run, from one server, with ${MODEL} as the only agent model, at test volume. The task scores have 95% intervals, but the costs don't, so a small cost difference isn't a ranking. Check each provider's current pricing for your own volume.`,

@@ -98,14 +98,21 @@ export function cheapestFaq(): Faq {
     const c = cheapest(t);
     return c ? [c] : [];
   });
-  const parts = cheap.map((c) => `${c.track.label.toLowerCase()}: ${c.entry.label} at ${costText(c.agent)}`);
-  const caveat = zeroApiCaveat(cheap);
+  // Every provider shown at the lowest cost at this precision, so a rounded tie names everyone in it.
+  const tiedOf = (c: Run): Run[] => rankedRuns(c.track).filter((r) => r.agent.costPerSuccessUsd !== null && costText(r.agent) === costText(c.agent));
+  const parts = cheap.map((c) => {
+    const tied = tiedOf(c);
+    return `${c.track.label.toLowerCase()}: ${listText(tied.map((r) => r.entry.label))} at ${costText(c.agent)}${tied.length > 1 ? " each" : ""}`;
+  });
+  const caveat = zeroApiCaveat(cheap.flatMap(tiedOf));
   return {
     question: "Which web data API is cheapest per finished task?",
     answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest on each track: ${parts.join("; ")}.${caveat ? ` ${caveat}` : ""}${V1 ? " Everything ran on free plans, so these are list-price equivalents, not invoices." : ""}`,
     links: [
       { href: "/providers", label: "Every provider's cost" },
       { href: COST_PATH, label: "What cost per finished task means" },
+      // A literal: lib/calculator imports this file, so importing CALCULATOR_PATH here would be circular.
+      { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },
     ],
   };
 }

@@ -3,6 +3,7 @@ import { results } from "@/lib/results";
 import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, absoluteUrl, notTestedText } from "@/lib/site";
 import { PROVIDER_NOTES, RUN_BY, TESTED_AS } from "@/lib/notes";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
+import { CALCULATOR_PATH, CALCULATOR_SUMMARY } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH, NOISE_SUMMARY } from "@/lib/noise";
 import { BLOG_FEED_PATH, BLOG_PATH, posts } from "@/lib/blog";
@@ -63,6 +64,7 @@ function body(): string {
     `- [Context.dev alternatives](${absoluteUrl(CONTEXT_DEV_ALTERNATIVES_PATH)}): every tested provider against Context.dev, track by track`,
     `- [Methodology](${absoluteUrl("/methodology")}): how tasks are graded and when a gap counts`,
     `- [Cost per finished task](${absoluteUrl(COST_PATH)}): what the cost figure means and the cheapest provider on each track`,
+    `- [Scraping API cost calculator](${absoluteUrl(CALCULATOR_PATH)}): ${CALCULATOR_SUMMARY}`,
     `- [Why most gaps are noise](${absoluteUrl(NOISE_PATH)}): ${NOISE_SUMMARY}`,
     `- [FAQ](${absoluteUrl("/faq")})`,
     `- [Blog](${absoluteUrl(BLOG_PATH)}): guides built on these results`,
