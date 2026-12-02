@@ -18,11 +18,11 @@ function money(usd: number): string {
   return usd.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
-/** A whole number from 1 to MAX_TASKS, with optional thousands commas or spaces. Anything else is rejected, not rounded or capped. */
+/** A whole number from 1 to MAX_TASKS, plain or with correct thousands commas (25000 or 25,000). Anything else is rejected, not rounded or capped. */
 function parseTasks(text: string): number | null {
-  const digits = text.trim().replace(/[,\s]/g, "");
-  if (!/^[0-9]+$/.test(digits)) return null;
-  const n = Number(digits);
+  const t = text.trim();
+  if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(t)) return null;
+  const n = Number(t.replace(/,/g, ""));
   return n >= 1 && n <= MAX_TASKS ? n : null;
 }
 

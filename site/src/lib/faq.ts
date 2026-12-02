@@ -99,11 +99,12 @@ export function cheapestFaq(): Faq {
     return c ? [c] : [];
   });
   // Every provider shown at the lowest cost at this precision, so a rounded tie names everyone in it.
+  const tiedOf = (c: Run): Run[] => rankedRuns(c.track).filter((r) => r.agent.costPerSuccessUsd !== null && costText(r.agent) === costText(c.agent));
   const parts = cheap.map((c) => {
-    const tied = rankedRuns(c.track).filter((r) => r.agent.costPerSuccessUsd !== null && costText(r.agent) === costText(c.agent));
+    const tied = tiedOf(c);
     return `${c.track.label.toLowerCase()}: ${listText(tied.map((r) => r.entry.label))} at ${costText(c.agent)}${tied.length > 1 ? " each" : ""}`;
   });
-  const caveat = zeroApiCaveat(cheap);
+  const caveat = zeroApiCaveat(cheap.flatMap(tiedOf));
   return {
     question: "Which web data API is cheapest per finished task?",
     answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest on each track: ${parts.join("; ")}.${caveat ? ` ${caveat}` : ""}${V1 ? " Everything ran on free plans, so these are list-price equivalents, not invoices." : ""}`,

@@ -1,4 +1,4 @@
-import { cheapest, costText, doneText, intervalText, listText, providerById, rankedRuns, tracks } from "@/lib/catalog";
+import { costText, doneText, intervalText, listText, providerById, rankedRuns, tracks } from "@/lib/catalog";
 import type { Run, TrackId } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
 import { zeroApiCaveat } from "@/lib/faq";
@@ -93,18 +93,21 @@ function cheapestParts(): string[] {
   });
 }
 
+/** Every run named as lowest on an included track, rounded ties included, so the caveat covers each of them. */
+const namedLowest = (): Run[] =>
+  included.flatMap((t) => {
+    const runs = pricedRuns(t);
+    const [c] = runs;
+    return c ? tiedWith(runs, c) : [];
+  });
+
 export const CALCULATOR_SUMMARY = `Monthly spend for each tested web data API at your volume, from its measured cost per finished task on ${listText(included.map(lower))}.`;
 
 /** Short answers for the page and its FAQPage JSON-LD, so both say exactly the same thing. */
 export const calculatorFaqs: readonly Faq[] = [
   {
     question: "What's the cheapest web scraping API per successful page for an AI agent?",
-    answer: `Measured as cost per finished task (API and model spend, failed tasks included, divided by tasks the agent got right), the lowest on each track was: ${cheapestParts().join("; ")}. ${zeroApiCaveat(
-      included.flatMap((t) => {
-        const c = cheapest(t);
-        return c ? [c] : [];
-      }),
-    )}`.trim(),
+    answer: `Measured as cost per finished task (API and model spend, failed tasks included, divided by tasks the agent got right), the lowest on each track was: ${cheapestParts().join("; ")}. ${zeroApiCaveat(namedLowest())}`.trim(),
     links: [{ href: COST_PATH, label: "What cost per finished task means" }],
   },
   {
