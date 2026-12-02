@@ -109,7 +109,7 @@ export const calculatorFaqs: readonly Faq[] = [
   },
   {
     question: "How does the calculator work out a monthly cost?",
-    answer: `It multiplies each provider's measured cost per finished task by the finished tasks a month you enter. That figure already includes the spend on tasks that failed and the model's spend on reading every response (a list-price estimate for ${MODEL}), so you don't add anything for retries. It doesn't model plan tiers, monthly minimums or volume discounts.`,
+    answer: `It multiplies each provider's measured cost per finished task by the finished tasks a month you enter. That figure already includes the spend on tasks that failed, the calls the agent retried within each task's limits, and the model's spend on reading every response (a list-price estimate for ${MODEL}). If your agent retries more or less than it did in the benchmark, your spend changes with it. The tables multiply the unrounded cost, so two providers shown at the same cost per task can differ slightly per month. It doesn't model plan tiers, monthly minimums or volume discounts.`,
     links: [],
   },
   {

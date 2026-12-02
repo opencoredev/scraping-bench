@@ -18,9 +18,12 @@ function money(usd: number): string {
   return usd.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
+/** A whole number from 1 to MAX_TASKS, with optional thousands commas or spaces. Anything else is rejected, not rounded or capped. */
 function parseTasks(text: string): number | null {
-  const n = Number(text.replace(/[,\s]/g, ""));
-  return Number.isFinite(n) && n >= 1 ? Math.min(Math.round(n), MAX_TASKS) : null;
+  const digits = text.trim().replace(/[,\s]/g, "");
+  if (!/^[0-9]+$/.test(digits)) return null;
+  const n = Number(digits);
+  return n >= 1 && n <= MAX_TASKS ? n : null;
 }
 
 function TrackTable({ track, tasks }: { track: CalculatorTrack; tasks: number }) {
@@ -76,8 +79,15 @@ function TrackTable({ track, tasks }: { track: CalculatorTrack; tasks: number })
 export function CostCalculator({ tracks }: { tracks: readonly CalculatorTrack[] }) {
   const inputId = useId();
   const [text, setText] = useState(count(DEFAULT_TASKS));
-  const tasks = parseTasks(text) ?? DEFAULT_TASKS;
-  const invalid = parseTasks(text) === null;
+  const [lastValid, setLastValid] = useState(DEFAULT_TASKS);
+  const parsed = parseTasks(text);
+  const tasks = parsed ?? lastValid;
+  const invalid = parsed === null;
+  const update = (next: string) => {
+    setText(next);
+    const n = parseTasks(next);
+    if (n !== null) setLastValid(n);
+  };
 
   return (
     <>
@@ -91,8 +101,10 @@ export function CostCalculator({ tracks }: { tracks: readonly CalculatorTrack[] 
             inputMode="numeric"
             autoComplete="off"
             value={text}
-            onChange={(e) => setText(e.target.value)}
-            onBlur={() => setText(count(tasks))}
+            onChange={(e) => update(e.target.value)}
+            onBlur={() => {
+              if (parsed !== null) setText(count(parsed));
+            }}
             aria-invalid={invalid}
             aria-describedby={`${inputId}-hint`}
             className="h-9 w-36 rounded-md border border-border bg-background px-3 text-sm tabular-nums text-foreground outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
@@ -101,7 +113,7 @@ export function CostCalculator({ tracks }: { tracks: readonly CalculatorTrack[] 
             <button
               key={n}
               type="button"
-              onClick={() => setText(count(n))}
+              onClick={() => update(count(n))}
               aria-pressed={tasks === n}
               className={`h-9 rounded-md border px-3 text-sm tabular-nums ${tasks === n ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
             >
@@ -109,8 +121,10 @@ export function CostCalculator({ tracks }: { tracks: readonly CalculatorTrack[] 
             </button>
           ))}
         </div>
-        <p id={`${inputId}-hint`} className="mt-2 text-xs text-muted-foreground">
-          {invalid ? `Enter a whole number of 1 or more. Showing ${count(tasks)}.` : "A finished task is one the agent got right. Spend on failed tasks is already counted in each figure."}
+        <p id={`${inputId}-hint`} role="status" aria-live="polite" className="mt-2 text-xs text-muted-foreground">
+          {invalid
+            ? `Enter a whole number from 1 to ${count(MAX_TASKS)}. The tables still show ${count(tasks)}.`
+            : `Showing monthly cost at ${count(tasks)} finished tasks. A finished task is one the agent got right; spend on failed tasks is already counted in each figure.`}
         </p>
       </div>
       {tracks.map((t) => (

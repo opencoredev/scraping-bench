@@ -8,7 +8,8 @@ import { COPY_CHANGED } from "@/lib/routes";
 import { MODEL, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
 const TITLE = "Scraping API cost calculator: monthly cost per finished task for AI agents";
-const PUBLISHED = COPY_CHANGED[CALCULATOR_PATH] ?? "2026-12-02";
+const PUBLISHED = "2026-12-02";
+const MODIFIED = COPY_CHANGED[CALCULATOR_PATH] ?? PUBLISHED;
 const trackNames = listText(calculatorTracks.map((t) => t.label.toLowerCase()));
 const providerCount = new Set(calculatorTracks.flatMap((t) => t.rows.map((r) => r.id))).size;
 
@@ -35,6 +36,7 @@ export default function ScrapingCostCalculatorPage() {
           isAccessibleForFree: true,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           datePublished: PUBLISHED,
+          dateModified: MODIFIED,
           publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         }}
       />

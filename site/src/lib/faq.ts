@@ -98,7 +98,11 @@ export function cheapestFaq(): Faq {
     const c = cheapest(t);
     return c ? [c] : [];
   });
-  const parts = cheap.map((c) => `${c.track.label.toLowerCase()}: ${c.entry.label} at ${costText(c.agent)}`);
+  // Every provider shown at the lowest cost at this precision, so a rounded tie names everyone in it.
+  const parts = cheap.map((c) => {
+    const tied = rankedRuns(c.track).filter((r) => r.agent.costPerSuccessUsd !== null && costText(r.agent) === costText(c.agent));
+    return `${c.track.label.toLowerCase()}: ${listText(tied.map((r) => r.entry.label))} at ${costText(c.agent)}${tied.length > 1 ? " each" : ""}`;
+  });
   const caveat = zeroApiCaveat(cheap);
   return {
     question: "Which web data API is cheapest per finished task?",
