@@ -7,6 +7,7 @@ import { CALCULATOR_PATH, CALCULATOR_SUMMARY } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH, NOISE_SUMMARY } from "@/lib/noise";
 import { BLOG_FEED_PATH, BLOG_PATH, posts } from "@/lib/blog";
+import { pairSummary } from "@/lib/pairs";
 
 const ROWS_JSONL = "https://raw.githubusercontent.com/opencoredev/scraping-bench/main/results/measure-v2-string/rows.jsonl";
 
@@ -58,7 +59,10 @@ function body(): string {
     `- [Providers](${absoluteUrl("/providers")}): all ${providers.length} providers with tasks done and cost per finished task on every track they ran`,
     ...providers.map((p) => `- [${p.label}](${absoluteUrl(`/providers/${p.slug}`)}): ${p.label}'s results on ${p.runs.map((r) => r.track.label.toLowerCase()).join(", ")}`),
     `- [Comparisons](${absoluteUrl("/compare")}): ${comparisons.length} head-to-head comparisons on the tracks both providers ran`,
-    ...comparisons.map((c) => `- [${c.a.label} vs ${c.b.label}](${absoluteUrl(`/compare/${c.slug}`)})`),
+    ...comparisons.map((c) => {
+      const summary = pairSummary(c);
+      return `- [${c.a.label} vs ${c.b.label}](${absoluteUrl(`/compare/${c.slug}`)})${summary ? `: ${summary}` : ""}`;
+    }),
     `- [Firecrawl alternatives](${absoluteUrl(ALTERNATIVES_PATH)}): every tested provider against Firecrawl, track by track`,
     `- [Jina Reader alternatives](${absoluteUrl(JINA_ALTERNATIVES_PATH)}): every scrape provider against the Jina Reader API`,
     `- [Context.dev alternatives](${absoluteUrl(CONTEXT_DEV_ALTERNATIVES_PATH)}): every tested provider against Context.dev, track by track`,
