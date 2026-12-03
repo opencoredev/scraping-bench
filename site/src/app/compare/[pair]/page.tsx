@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bars } from "@/components/bench/charts";
 import { ALTERNATIVES_PAGES } from "@/lib/alternatives";
-import { Breadcrumbs, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
 import { ScoreTable } from "@/components/site/score-table";
 import { comparisonBySlug, comparisons, comparisonsWith, costText, listText, pairVerdict, runOn, tracks } from "@/lib/catalog";
 import type { Comparison, Provider, Run } from "@/lib/catalog";
@@ -13,7 +13,9 @@ import { PROVIDER_NOTES, TESTED_AS, searchedName } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { trackRows } from "@/lib/rows";
-import { MODEL, pageMetadata } from "@/lib/site";
+import { pairDepth } from "@/lib/pairs";
+import type { PairDepth } from "@/lib/pairs";
+import { MODEL, SITE_URL, pageMetadata } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -76,6 +78,51 @@ function PairTrack({ c, track }: { c: Comparison; track: Track }) {
   );
 }
 
+/** Every shared track in one table, so the whole comparison reads at a glance before the per-track detail. */
+function Glance({ c, depth }: { c: Comparison; depth: PairDepth }) {
+  const a = searchedName(c.a);
+  const b = searchedName(c.b);
+  const pair = (v: readonly [string, string]) => `${v[0]} vs ${v[1]}`;
+  return (
+    <Section title="At a glance" note={`${a} first, then ${b}`}>
+      <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <table className="w-full min-w-[600px] table-fixed text-left text-sm tabular-nums">
+          <caption className="sr-only">{`${a} vs ${b} on ${listText(depth.rows.map((r) => r.track.label.toLowerCase()))}: tasks done, cost per finished task, median time and whether the gap is real`}</caption>
+          <thead className="text-xs text-muted-foreground">
+            <tr className="border-b border-border">
+              <th scope="col" className="w-[14%] py-2 pr-4 font-normal">Track</th>
+              <th scope="col" className="w-[30%] py-2 pr-4 font-normal">Tasks done</th>
+              <th scope="col" className="w-[18%] py-2 pr-4 font-normal">Cost per finished task</th>
+              <th scope="col" className="w-[16%] py-2 pr-4 font-normal">Median time</th>
+              <th scope="col" className="py-2 font-normal">The gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            {depth.rows.map((r) => (
+              <tr key={r.track.id} className="border-b border-border/60">
+                <th scope="row" className="py-2.5 pr-4 font-medium">
+                  <a href={`#${r.track.id}`} className="hover:underline">
+                    {r.track.label}
+                  </a>
+                </th>
+                <td className="py-2.5 pr-4">{pair(r.done)}</td>
+                <td className="py-2.5 pr-4">{pair(r.cost)}</td>
+                <td className="py-2.5 pr-4">{pair(r.time)}</td>
+                <td className="py-2.5">{r.gap}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {depth.notes.map((n) => (
+        <p key={n.text} className="mt-4 max-w-prose text-sm text-pretty text-muted-foreground">
+          {n.text} <TextLink href={n.link.href}>{n.link.label}</TextLink>
+        </p>
+      ))}
+    </Section>
+  );
+}
+
 const ProviderName = ({ p }: { p: Provider }) => (
   <Link href={`/providers/${p.slug}`} className="font-medium hover:underline" style={{ color: colorOf(p.id) }}>
     {searchedName(p)}
@@ -100,6 +147,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
     return tested ? [tested, ...relevant] : relevant;
   });
   const answer = pairAnswer(c);
+  const depth = pairDepth(c);
   const alternatives = [c.a, c.b].flatMap((p) => {
     const path = ALTERNATIVES_PAGES[p.id];
     return path ? [{ p, path }] : [];
@@ -109,6 +157,16 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
   return (
     <PageShell>
       <Breadcrumbs trail={[{ name: "Compare", path: "/compare" }, { name: `${searchedName(c.a)} vs ${searchedName(c.b)}`, path: `/compare/${c.slug}` }]} />
+      {depth ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            url: `${SITE_URL}/compare/${c.slug}`,
+            mainEntity: depth.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+          }}
+        />
+      ) : null}
       <PageIntro title={`${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`}>
         {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
         {answer ? (
@@ -127,6 +185,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         </p>
       </PageIntro>
 
+      {depth ? <Glance c={c} depth={depth} /> : null}
+
       {pairTracks(c).map((t) => (
         <PairTrack key={t.id} c={c} track={t} />
       ))}
@@ -138,6 +198,29 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
               <li key={n}>{n}</li>
             ))}
           </ul>
+        </Section>
+      ) : null}
+
+      {depth ? (
+        <Section title="Questions">
+          <div className="border-t border-border/60">
+            {depth.faqs.map((f) => (
+              <section key={f.question} className="border-b border-border/60 py-6">
+                <h3 className="max-w-prose text-sm font-medium text-pretty">{f.question}</h3>
+                <p className="mt-2 max-w-prose text-sm text-pretty text-muted-foreground">{f.answer}</p>
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {f.links.map((l) => (
+                    <TextLink key={l.href} href={l.href}>
+                      {l.label}
+                    </TextLink>
+                  ))}
+                </p>
+              </section>
+            ))}
+          </div>
+          <p className="mt-6 text-sm">
+            <TextLink href="/faq">More questions, answered from the data</TextLink>
+          </p>
         </Section>
       ) : null}
 
