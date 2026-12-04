@@ -167,6 +167,7 @@ const PAIR_LEADS: Partial<Record<string, TrackId>> = {
   "firecrawl-vs-spider": "scrape",
   "context-dev-vs-tinyfish": "scrape",
   "firecrawl-vs-scrapfly": "scrape",
+  "firecrawl-vs-jina": "scrape",
 };
 
 /** The pair's shared tracks, lead track first when the page has one. Others keep results order. */

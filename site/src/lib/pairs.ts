@@ -5,7 +5,7 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import type { Faq } from "@/lib/faq";
 import { zeroApiCaveat } from "@/lib/faq";
-import { searchedName } from "@/lib/notes";
+import { PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { MODEL, REPO } from "@/lib/site";
@@ -14,7 +14,7 @@ import { MODEL, REPO } from "@/lib/site";
  * Compare pages that add an at-a-glance table and a few questions with FAQPage JSON-LD, all built from results.json.
  * Added one pair at a time, like PAIR_LEADS, so each change can be evaluated on its own in Search Console.
  */
-const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl"]);
+const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl", "firecrawl-vs-jina", "firecrawl-vs-linkup"]);
 
 /**
  * Tracks this summary leaves out: how the v2 crawl figures were produced is still being checked (issue #29), the same
@@ -101,9 +101,16 @@ function betterFaq(c: Comparison, pairs: Pair[]): Faq | null {
         ? "Neither: they finished the same number of tasks."
         : "The benchmark can't name one.";
   const others = pairs.slice(1).map((p) => lower(p.track));
+  // What each provider was tested as, and its first note on the lead track, so a quoted answer keeps the page's caveats.
+  const scope = [c.a, c.b].flatMap((p) => [
+    TESTED_AS[p.id] ?? null,
+    ...(PROVIDER_NOTES[p.id] ?? []).filter((n) => n.track === first.track.id).slice(0, 1).map((n) => n.text),
+  ]);
   return {
     question: `Is ${searchedName(hi.entry)} better than ${searchedName(lo.entry)} for ${TRACK_JOB[first.track.id]}?`,
-    answer: [opener, answer.lead, others.length > 0 ? `The table above also has ${listText(others)}.` : null].filter((s): s is string => s !== null).join(" "),
+    answer: [opener, answer.lead, ...scope, others.length > 0 ? `The table above also has ${listText(others)}.` : null]
+      .filter((s): s is string => s !== null)
+      .join(" "),
     links: [
       { href: `/${first.track.id}`, label: `Every provider on ${lower(first.track)}` },
       { href: "/methodology", label: "When a gap counts" },
