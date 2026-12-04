@@ -5,7 +5,7 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import type { Faq } from "@/lib/faq";
 import { zeroApiCaveat } from "@/lib/faq";
-import { callLimits, PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
+import { CALL_LIMIT, callLimits, PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { MODEL, REPO } from "@/lib/site";
@@ -178,7 +178,12 @@ export function pairDepth(c: Comparison): PairDepth | null {
   const faqs = [betterFaq(c, pairs), cheaperFaq(c, pairs), fasterFaq(c, pairs)].filter((f): f is Faq => f !== null);
   const [first, ...rest] = faqs;
   if (!first) return null;
-  return { rows, notes: c.shared.some((t) => LEFT_OUT.has(t.id)) ? [{ text: LEFT_OUT_NOTE, link: LEFT_OUT_LINK }] : [], faqs: [first, ...rest] };
+  const limitNotes = [c.a, c.b].flatMap((p): GlanceNote[] => {
+    const text = CALL_LIMIT[p.id];
+    return text ? [{ text, link: { href: `/providers/${p.slug}`, label: `How ${p.label} was called` } }] : [];
+  });
+  const leftOut = c.shared.some((t) => LEFT_OUT.has(t.id)) ? [{ text: LEFT_OUT_NOTE, link: LEFT_OUT_LINK }] : [];
+  return { rows, notes: [...limitNotes, ...leftOut], faqs: [first, ...rest] };
 }
 
 /** One line for llms.txt: the pair's tasks done on each shared track, for pages that carry the table. */

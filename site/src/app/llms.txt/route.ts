@@ -18,7 +18,7 @@ function body(): string {
   const lines: string[] = [
     "# scrapingbench",
     "",
-    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same limits${providers.some((p) => CALL_LIMIT[p.id]) ? `, except ${listText(providers.filter((p) => CALL_LIMIT[p.id]).map((p) => p.label))} (see Caveats)` : ""}. A task counts only when a script confirms every field of the answer; on crawl, the score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
+    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same agent limits${providers.some((p) => CALL_LIMIT[p.id]) ? `; some providers also ran under their own per-call caps, such as ${listText(providers.filter((p) => CALL_LIMIT[p.id]).map((p) => `${p.label}'s`))} token budget (see Caveats)` : ""}. A task counts only when a script confirms every field of the answer; on crawl, the score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
     "",
     "Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real.",
     "",
@@ -40,7 +40,10 @@ function body(): string {
     for (const r of runs) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task, median time ${timeText(r.agent)} per finished task${CALL_LIMIT_SHORT[r.entry.id] ? `, ${CALL_LIMIT_SHORT[r.entry.id]}` : ""}`);
     const lead = leaders(t)[0];
     const fast = fastest(t);
-    lines.push("", lead ? standingText(lead) : "", ...t.detected.map((d) => `Gap that rules out chance: ${d.reference} finished ${Math.round(-d.difference * 100)} points more tasks than ${d.provider}.`), "");
+    lines.push("", lead ? standingText(lead) : "", ...t.detected.map((d) => {
+        const limited = providers.find((p) => p.label === d.provider && CALL_LIMIT_SHORT[p.id]);
+        return `Gap that rules out chance: ${d.reference} finished ${Math.round(-d.difference * 100)} points more tasks than ${d.provider}${limited ? ` (${limited.label} ${CALL_LIMIT_SHORT[limited.id]})` : ""}.`;
+      }), "");
     if (fast) lines.push(`Shortest median time per finished task, at the precision shown: ${listText(runs.filter((r) => timeText(r.agent) === timeText(fast.agent)).map((r) => r.entry.label))}, ${timeText(fast.agent)}. Time is the original provider call time plus the replayed model time, as a median over finished tasks. No time differences were tested for chance.`, "");
     if (t.controls.none) lines.push(`Control: with no tool, the model alone finished ${doneText(t.controls.none)} ${t.label.toLowerCase()} tasks.`, "");
   }
