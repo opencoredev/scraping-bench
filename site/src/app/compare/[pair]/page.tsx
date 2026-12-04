@@ -9,7 +9,7 @@ import { comparisonBySlug, comparisons, comparisonsWith, costText, listText, pai
 import type { Comparison, Provider, Run } from "@/lib/catalog";
 import { pairAnswer, pairTracks } from "@/lib/answers";
 import { colorOf } from "@/lib/colors";
-import { PROVIDER_NOTES, TESTED_AS, searchedName } from "@/lib/notes";
+import { CALL_LIMIT_SHORT, PROVIDER_NOTES, TESTED_AS, callLimits, searchedName } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { trackRows } from "@/lib/rows";
@@ -42,11 +42,19 @@ export async function generateMetadata({ params }: PageProps<"/compare/[pair]">)
   const c = await comparisonOf(params);
   const figures = pairTracks(c).flatMap((t) => {
     const runs = bothOn(c, t);
-    return runs ? [`${t.label.toLowerCase()} ${formatPct(runs[0].agent.rate)} vs ${formatPct(runs[1].agent.rate)}`] : [];
+    if (!runs) return [];
+    const pct = (r: Run) => {
+      const limit = CALL_LIMIT_SHORT[r.entry.id];
+      return limit ? `${formatPct(r.agent.rate)} (${limit})` : formatPct(r.agent.rate);
+    };
+    return [`${t.label.toLowerCase()} ${pct(runs[0])} vs ${pct(runs[1])}`];
   });
   return pageMetadata({
     title: pairAnswer(c) ? `${searchedName(c.a)} vs ${searchedName(c.b)}: which is better for AI agents?` : `${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`,
-    description: `${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks, same model and limits: ${figures.join(", ")}. Cost per task, time, intervals, and whether the gap is real.`,
+    description:
+      callLimits([c.a, c.b]).length > 0
+        ? `${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks and model: ${figures.join(", ")}. Cost per task, time and intervals.`
+        : `${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks, same model and limits: ${figures.join(", ")}. Cost per task, time, intervals, and whether the gap is real.`,
     path: `/compare/${c.slug}`,
     image: c.shared.length === 1 ? c.shared[0].id : "overview",
   });
@@ -147,6 +155,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
     return tested ? [tested, ...relevant] : relevant;
   });
   const answer = pairAnswer(c);
+  const limits = callLimits([c.a, c.b]);
   const depth = pairDepth(c);
   const alternatives = [c.a, c.b].flatMap((p) => {
     const path = ALTERNATIVES_PAGES[p.id];
@@ -171,13 +180,14 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
         {answer ? (
           <>
-            <p className="text-foreground">{answer.lead}</p>
+            <p className="text-foreground">{[answer.lead, ...limits].join(" ")}</p>
             {answer.rest ? <p>{answer.rest}</p> : null}
           </>
         ) : null}
         <p>
-          <ProviderName p={c.a} /> and <ProviderName p={c.b} /> both ran {sharedNames(c)}, with the same tasks, the same model ({MODEL}), the same prompt and the same limits. A task counts only when a
-          script confirms every answer.{onlyOne.length > 0 ? ` Beyond that, ${listText(onlyOne)}.` : ""}
+          <ProviderName p={c.a} /> and <ProviderName p={c.b} /> both ran {sharedNames(c)}, with the same tasks, the same model ({MODEL})
+          {limits.length > 0 ? ` and the same prompt.${answer ? "" : ` ${limits.join(" ")}`}` : ", the same prompt and the same limits."} A task counts only when a script confirms every
+          answer.{onlyOne.length > 0 ? ` Beyond that, ${listText(onlyOne)}.` : ""}
         </p>
         <p>
           The benchmark tests each provider&apos;s gap to its track&apos;s leader, with 95% intervals from resampling whole sites. It doesn&apos;t test every pair directly, so this page says when a gap is

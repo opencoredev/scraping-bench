@@ -5,7 +5,7 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import type { Faq } from "@/lib/faq";
 import { zeroApiCaveat } from "@/lib/faq";
-import { searchedName } from "@/lib/notes";
+import { CALL_LIMIT, callLimits, PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { MODEL, REPO } from "@/lib/site";
@@ -14,7 +14,7 @@ import { MODEL, REPO } from "@/lib/site";
  * Compare pages that add an at-a-glance table and a few questions with FAQPage JSON-LD, all built from results.json.
  * Added one pair at a time, like PAIR_LEADS, so each change can be evaluated on its own in Search Console.
  */
-const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl"]);
+const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl", "firecrawl-vs-jina", "firecrawl-vs-linkup"]);
 
 /**
  * Tracks this summary leaves out: how the v2 crawl figures were produced is still being checked (issue #29), the same
@@ -101,9 +101,16 @@ function betterFaq(c: Comparison, pairs: Pair[]): Faq | null {
         ? "Neither: they finished the same number of tasks."
         : "The benchmark can't name one.";
   const others = pairs.slice(1).map((p) => lower(p.track));
+  // What each provider was tested as, and its first note on the lead track, so a quoted answer keeps the page's caveats.
+  const scope = [c.a, c.b].flatMap((p) => [
+    TESTED_AS[p.id] ?? null,
+    ...(PROVIDER_NOTES[p.id] ?? []).filter((n) => n.track === first.track.id).slice(0, 1).map((n) => n.text),
+  ]);
   return {
     question: `Is ${searchedName(hi.entry)} better than ${searchedName(lo.entry)} for ${TRACK_JOB[first.track.id]}?`,
-    answer: [opener, answer.lead, others.length > 0 ? `The table above also has ${listText(others)}.` : null].filter((s): s is string => s !== null).join(" "),
+    answer: [opener, answer.lead, ...scope, others.length > 0 ? `The table above also has ${listText(others)}.` : null]
+      .filter((s): s is string => s !== null)
+      .join(" "),
     links: [
       { href: `/${first.track.id}`, label: `Every provider on ${lower(first.track)}` },
       { href: "/methodology", label: "When a gap counts" },
@@ -121,6 +128,7 @@ function cheaperFaq(c: Comparison, pairs: Pair[]): Faq | null {
       `Per finished task: ${parts.join("; ")}.`,
       `Each figure is the provider's original billed cost for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
       "No interval was published for cost, so a small difference isn't a ranking.",
+      ...callLimits([c.a, c.b]),
       caveat || null,
       c.shared.some((t) => LEFT_OUT.has(t.id)) ? LEFT_OUT_NOTE : null,
     ]
@@ -145,6 +153,7 @@ function fasterFaq(c: Comparison, pairs: Pair[]): Faq | null {
       "Each time is the provider's original call time plus the re-measured model time, from one server.",
       later ? `${later.label}'s calls ran on a later day than ${other.label}'s.` : null,
       "No interval was published for time, so a small difference isn't a ranking.",
+      ...callLimits([c.a, c.b]),
       c.shared.some((t) => LEFT_OUT.has(t.id)) ? LEFT_OUT_NOTE : null,
     ]
       .filter((s): s is string => s !== null)
@@ -169,7 +178,12 @@ export function pairDepth(c: Comparison): PairDepth | null {
   const faqs = [betterFaq(c, pairs), cheaperFaq(c, pairs), fasterFaq(c, pairs)].filter((f): f is Faq => f !== null);
   const [first, ...rest] = faqs;
   if (!first) return null;
-  return { rows, notes: c.shared.some((t) => LEFT_OUT.has(t.id)) ? [{ text: LEFT_OUT_NOTE, link: LEFT_OUT_LINK }] : [], faqs: [first, ...rest] };
+  const limitNotes = [c.a, c.b].flatMap((p): GlanceNote[] => {
+    const text = CALL_LIMIT[p.id];
+    return text ? [{ text, link: { href: `/providers/${p.slug}`, label: `How ${p.label} was called` } }] : [];
+  });
+  const leftOut = c.shared.some((t) => LEFT_OUT.has(t.id)) ? [{ text: LEFT_OUT_NOTE, link: LEFT_OUT_LINK }] : [];
+  return { rows, notes: [...limitNotes, ...leftOut], faqs: [first, ...rest] };
 }
 
 /** One line for llms.txt: the pair's tasks done on each shared track, for pages that carry the table. */
@@ -177,5 +191,6 @@ export function pairSummary(c: Comparison): string | null {
   if (!PAIR_DEPTH.has(c.slug)) return null;
   const pairs = pairsOf(c);
   if (pairs.length === 0) return null;
-  return `tasks done, ${pairs.map(({ track, a, b }) => `${lower(track)} ${a.entry.label} ${formatPct(a.agent.rate)} vs ${b.entry.label} ${formatPct(b.agent.rate)} (${gapLabel({ track, a, b }).toLowerCase()})`).join("; ")}`;
+  const done = `tasks done, ${pairs.map(({ track, a, b }) => `${lower(track)} ${a.entry.label} ${formatPct(a.agent.rate)} vs ${b.entry.label} ${formatPct(b.agent.rate)} (${gapLabel({ track, a, b }).toLowerCase()})`).join("; ")}`;
+  return [done, ...callLimits([c.a, c.b])].join(". ");
 }
