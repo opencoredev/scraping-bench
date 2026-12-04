@@ -1,7 +1,7 @@
 import { comparisons, costText, doneText, fastest, intervalText, leaders, listText, providers, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
 import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, absoluteUrl, notTestedText } from "@/lib/site";
-import { PROVIDER_NOTES, RUN_BY, TESTED_AS } from "@/lib/notes";
+import { CALL_LIMIT, CALL_LIMIT_SHORT, PROVIDER_NOTES, RUN_BY, TESTED_AS } from "@/lib/notes";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { CALCULATOR_PATH, CALCULATOR_SUMMARY } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
@@ -18,7 +18,7 @@ function body(): string {
   const lines: string[] = [
     "# scrapingbench",
     "",
-    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same limits. A task counts only when a script confirms every field of the answer; on crawl, the score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
+    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same limits${providers.some((p) => CALL_LIMIT[p.id]) ? `, except ${listText(providers.filter((p) => CALL_LIMIT[p.id]).map((p) => p.label))} (see Caveats)` : ""}. A task counts only when a script confirms every field of the answer; on crawl, the score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
     "",
     "Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real.",
     "",
@@ -37,7 +37,7 @@ function body(): string {
   for (const t of tracks) {
     lines.push(`### ${t.label} (${t.tasks} tasks): ${t.what}`, "");
     const runs = rankedRuns(t);
-    for (const r of runs) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task, median time ${timeText(r.agent)} per finished task`);
+    for (const r of runs) lines.push(`- ${r.entry.label}: ${doneText(r.agent)} tasks done, 95% interval ${intervalText(r.agent)}, ${costText(r.agent)} per finished task, median time ${timeText(r.agent)} per finished task${CALL_LIMIT_SHORT[r.entry.id] ? `, ${CALL_LIMIT_SHORT[r.entry.id]}` : ""}`);
     const lead = leaders(t)[0];
     const fast = fastest(t);
     lines.push("", lead ? standingText(lead) : "", ...t.detected.map((d) => `Gap that rules out chance: ${d.reference} finished ${Math.round(-d.difference * 100)} points more tasks than ${d.provider}.`), "");

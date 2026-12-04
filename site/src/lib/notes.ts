@@ -67,6 +67,9 @@ export const CALL_LIMIT: Partial<Record<string, string>> = JINA_TOKEN_BUDGET
   ? { jina: `Jina Reader ran with a ${JINA_TOKEN_BUDGET}-token budget per call that makes it reject longer pages, so its figures hold for that setting only.` }
   : {};
 
+/** The same limit as a short phrase that fits beside a percentage, e.g. in a meta description or a results row. */
+export const CALL_LIMIT_SHORT: Partial<Record<string, string>> = JINA_TOKEN_BUDGET ? { jina: `under a ${JINA_TOKEN_BUDGET}-token budget per call` } : {};
+
 /** The call-limit sentences for a set of providers, in order, without repeats. */
 export const callLimits = (ps: readonly { id: string }[]): string[] => [...new Set(ps.flatMap((p) => CALL_LIMIT[p.id] ?? []))];
 
