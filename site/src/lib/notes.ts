@@ -59,6 +59,17 @@ const V1_TRACK_NOTES: Partial<Record<TrackId, string>> = {
 export const JINA_TOKEN_BUDGET: string | null =
   results.tracks.find((t) => t.id === "scrape")?.population?.notes.match(/Jina Reader ran under a ([\d,]+)-token rejecting budget/)?.[1] ?? null;
 
+/**
+ * Providers that ran under a call limit the others didn't share, as one sentence a page can put beside a quoted result.
+ * v2: Jina Reader's rejecting token budget, read from results.json (JINA_TOKEN_BUDGET).
+ */
+export const CALL_LIMIT: Partial<Record<string, string>> = JINA_TOKEN_BUDGET
+  ? { jina: `Jina Reader ran with a ${JINA_TOKEN_BUDGET}-token budget per call that makes it reject longer pages, so its figures hold for that setting only.` }
+  : {};
+
+/** The call-limit sentences for a set of providers, in order, without repeats. */
+export const callLimits = (ps: readonly { id: string }[]): string[] => [...new Set(ps.flatMap((p) => CALL_LIMIT[p.id] ?? []))];
+
 /** v2 caveats, each checked against docs/FINDINGS.md for the v2 run ("Browserbase means HTTP Fetch/Search, not a browser-session agent"). */
 const V2_TESTED_AS: Partial<Record<string, string>> = {
   browserbase: "Browserbase here means its HTTP Fetch and Search APIs, not its browser sessions.",

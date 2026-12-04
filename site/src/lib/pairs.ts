@@ -5,7 +5,7 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { COST_PATH } from "@/lib/cost";
 import type { Faq } from "@/lib/faq";
 import { zeroApiCaveat } from "@/lib/faq";
-import { PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
+import { callLimits, PROVIDER_NOTES, searchedName, TESTED_AS } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
 import { MODEL, REPO } from "@/lib/site";
@@ -128,6 +128,7 @@ function cheaperFaq(c: Comparison, pairs: Pair[]): Faq | null {
       `Per finished task: ${parts.join("; ")}.`,
       `Each figure is the provider's original billed cost for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
       "No interval was published for cost, so a small difference isn't a ranking.",
+      ...callLimits([c.a, c.b]),
       caveat || null,
       c.shared.some((t) => LEFT_OUT.has(t.id)) ? LEFT_OUT_NOTE : null,
     ]
@@ -152,6 +153,7 @@ function fasterFaq(c: Comparison, pairs: Pair[]): Faq | null {
       "Each time is the provider's original call time plus the re-measured model time, from one server.",
       later ? `${later.label}'s calls ran on a later day than ${other.label}'s.` : null,
       "No interval was published for time, so a small difference isn't a ranking.",
+      ...callLimits([c.a, c.b]),
       c.shared.some((t) => LEFT_OUT.has(t.id)) ? LEFT_OUT_NOTE : null,
     ]
       .filter((s): s is string => s !== null)
@@ -184,5 +186,6 @@ export function pairSummary(c: Comparison): string | null {
   if (!PAIR_DEPTH.has(c.slug)) return null;
   const pairs = pairsOf(c);
   if (pairs.length === 0) return null;
-  return `tasks done, ${pairs.map(({ track, a, b }) => `${lower(track)} ${a.entry.label} ${formatPct(a.agent.rate)} vs ${b.entry.label} ${formatPct(b.agent.rate)} (${gapLabel({ track, a, b }).toLowerCase()})`).join("; ")}`;
+  const done = `tasks done, ${pairs.map(({ track, a, b }) => `${lower(track)} ${a.entry.label} ${formatPct(a.agent.rate)} vs ${b.entry.label} ${formatPct(b.agent.rate)} (${gapLabel({ track, a, b }).toLowerCase()})`).join("; ")}`;
+  return [done, ...callLimits([c.a, c.b])].join(". ");
 }
