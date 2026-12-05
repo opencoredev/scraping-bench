@@ -42,10 +42,20 @@ export type JobsRow = { provider: Provider; cells: { track: Track; run: Run | nu
 /** Which tracks the reference and each alternative ran, the reference's row first, most tracks first. */
 export type Jobs = { reference: JobsRow; rows: JobsRow[] };
 
+/** One alternative's row on one of a pair of the reference's tracks. */
+export type PairCell = { t: TrackAlternatives; row: AlternativeRow };
+
+/** An alternative that ran both tracks of a pair alongside the reference. */
+export type PairRow = { provider: Provider; cells: [PairCell, PairCell] };
+
+/** Two of the reference's tracks, and every alternative that ran both, in the first track's order. */
+export type TrackPair = { tracks: [TrackAlternatives, TrackAlternatives]; rows: [PairRow, ...PairRow[]] };
+
 /**
  * `caveats` are the reference provider's own notes (what was tested, budgets), which change how every row should be read.
  * `textKept` is only set where the reference is mainly used to turn a URL into text for a model (Jina Reader).
  * `jobs` is only set where the reference is used for every job (Firecrawl: scrape, search, map and crawl).
+ * `pair` is only set where buyers ask about two jobs together (Context.dev: scraping and crawling).
  */
 export type Alternatives = {
   reference: Provider;
@@ -55,6 +65,7 @@ export type Alternatives = {
   caveats: string[];
   textKept: TextKept | null;
   jobs: Jobs | null;
+  pair: TrackPair | null;
 };
 
 /** How one alternative stands against the reference on one track, never claiming more than the benchmark tested. */
@@ -258,9 +269,81 @@ export function jobsResultsText(c: Jobs): string | null {
   return `${lines.join(" ")} Each track's table on this page says which of those gaps rule out chance.${caveat ? ` ${caveat}` : ""}`;
 }
 
-type AlternativesOptions = { textKept: boolean; jobs: boolean };
+/** The alternatives that ran both tracks alongside the reference, or null when the reference didn't run both or nobody else did. */
+function pairFor(byTrack: TrackAlternatives[], ids: readonly [string, string]): TrackPair | null {
+  const first = byTrack.find((t) => t.track.id === ids[0]);
+  const second = byTrack.find((t) => t.track.id === ids[1]);
+  if (!first || !second) return null;
+  const rows = first.rows.flatMap((a): PairRow[] => {
+    const b = second.rows.find((r) => r.run.entry.id === a.run.entry.id);
+    const provider = providerById(a.run.entry.id);
+    return b && provider ? [{ provider, cells: [{ t: first, row: a }, { t: second, row: b }] }] : [];
+  });
+  const [head, ...rest] = rows;
+  return head ? { tracks: [first, second], rows: [head, ...rest] } : null;
+}
 
-function alternativesFor(id: string, path: string, opts: AlternativesOptions = { textKept: false, jobs: false }): Alternatives | null {
+/** How one alternative's gap to the reference reads inside a sentence, never claiming more than the benchmark tested. */
+export function pairGapText({ row, t }: PairCell): string {
+  const gap = row.gap;
+  switch (gap.kind) {
+    case "tied":
+      return "the same tasks done";
+    case "untested":
+      return "not tested head to head";
+    case "tested": {
+      if (!gap.real) return "a gap too small to rule out chance";
+      return row.run.agent.rate > t.reference.agent.rate ? "more tasks done, and the gap rules out chance" : "fewer tasks done, and the gap rules out chance";
+    }
+    default: {
+      const _exhaustive: never = gap;
+      return _exhaustive;
+    }
+  }
+}
+
+/** How buyers name a track's job in a question ("scraping and crawling"). */
+const JOB_NOUNS: Partial<Record<string, string>> = { scrape: "scraping", search: "web search", map: "site mapping", crawl: "crawling" };
+
+const jobNoun = (track: Track): string => JOB_NOUNS[track.id] ?? track.label.toLowerCase();
+
+/** Tied, or tested and too small: the benchmark can't tell this alternative from the reference on that track. */
+const withinChance = ({ row }: PairCell): boolean => row.gap.kind === "tied" || (row.gap.kind === "tested" && !row.gap.real);
+
+/**
+ * Who ran both tracks alongside the reference, each one's tasks done on both against the reference's, and which of them
+ * the benchmark can't separate from the reference on either. Tasks done only: crawl has no end-to-end cost (NO_COST_SUMMARY).
+ */
+export function pairText(p: TrackPair): string {
+  const name = p.tracks[0].reference.entry.label;
+  const lines = p.rows.flatMap((r) =>
+    r.cells.map((c) => `${r.provider.label} on ${c.t.track.label.toLowerCase()}: ${doneText(c.row.run.agent)} against ${name}'s ${doneText(c.t.reference.agent)}, ${pairGapText(c)}.`),
+  );
+  return `${pairWhoText(p)} ${lines.join(" ")} ${pairVerdictText(p)}`;
+}
+
+/** "Scrapfly and Firecrawl ran both scrape and crawl alongside Context.dev." */
+export function pairWhoText(p: TrackPair): string {
+  const [a, b] = p.tracks;
+  const name = a.reference.entry.label;
+  const jobs = `${a.track.label.toLowerCase()} and ${b.track.label.toLowerCase()}`;
+  return p.rows.length === 1
+    ? `${p.rows[0].provider.label} is the only alternative that ran both ${jobs} alongside ${name}.`
+    : `${listText(p.rows.map((r) => r.provider.label))} ran both ${jobs} alongside ${name}.`;
+}
+
+/** Which of them the benchmark can't separate from the reference on either track. */
+export function pairVerdictText(p: TrackPair): string {
+  const name = p.tracks[0].reference.entry.label;
+  const close = p.rows.filter((r) => r.cells.every(withinChance)).map((r) => r.provider.label);
+  return close.length === 0
+    ? `None of them stayed within chance of ${name} on both.`
+    : `The benchmark can't tell ${listText(close)} apart from ${name} on either job.`;
+}
+
+type AlternativesOptions = { textKept: boolean; jobs: boolean; pair: readonly [string, string] | null };
+
+function alternativesFor(id: string, path: string, opts: AlternativesOptions = { textKept: false, jobs: false, pair: null }): Alternatives | null {
   const reference = providerById(id);
   if (!reference) return null;
   const byTrack = tracks.flatMap((t) => onTrack(reference, t) ?? []);
@@ -277,14 +360,16 @@ function alternativesFor(id: string, path: string, opts: AlternativesOptions = {
     caveats,
     textKept: opts.textKept ? textKeptFor(reference) : null,
     jobs: opts.jobs ? jobsFor(reference, tested, byTrack) : null,
+    pair: opts.pair ? pairFor(byTrack, opts.pair) : null,
   };
 }
 
-export const firecrawlAlternatives = (): Alternatives | null => alternativesFor(REFERENCE_ID, ALTERNATIVES_PATH, { textKept: false, jobs: true });
+export const firecrawlAlternatives = (): Alternatives | null => alternativesFor(REFERENCE_ID, ALTERNATIVES_PATH, { textKept: false, jobs: true, pair: null });
 
-export const jinaAlternatives = (): Alternatives | null => alternativesFor(JINA_ID, JINA_ALTERNATIVES_PATH, { textKept: true, jobs: false });
+export const jinaAlternatives = (): Alternatives | null => alternativesFor(JINA_ID, JINA_ALTERNATIVES_PATH, { textKept: true, jobs: false, pair: null });
 
-export const contextDevAlternatives = (): Alternatives | null => alternativesFor(CONTEXT_DEV_ID, CONTEXT_DEV_ALTERNATIVES_PATH);
+/** Buyers ask for Context.dev alternatives "for scraping and crawling" (AEO prompt scrapingbench-021). */
+export const contextDevAlternatives = (): Alternatives | null => alternativesFor(CONTEXT_DEV_ID, CONTEXT_DEV_ALTERNATIVES_PATH, { textKept: false, jobs: false, pair: ["scrape", "crawl"] });
 
 /** Provider id to its alternatives page, for the "compared" section on provider pages. */
 export const ALTERNATIVES_PAGES: Partial<Record<string, string>> = {
@@ -387,12 +472,26 @@ export function alternativesFaqs(a: Alternatives): Faq[] {
         },
       ]
     : [];
+  const pair = a.pair;
+  const both: Faq[] = pair
+    ? [
+        {
+          question: `What is the best ${name} alternative for both ${jobNoun(pair.tracks[0].track)} and ${jobNoun(pair.tracks[1].track)}?`,
+          answer: pairText(pair),
+          links: pair.rows.flatMap((r) => {
+            const c = r.cells[0].row.comparison;
+            return c ? [{ href: `/compare/${c.slug}`, label: `${name} vs ${r.provider.label}` }] : [];
+          }),
+        },
+      ]
+    : [];
   return [
     {
       question: `What is the best ${name} alternative for AI agents?`,
       answer: `${opener} ${best}`,
       links: a.byTrack.map((t) => ({ href: `/${t.track.id}`, label: `${t.track.label} results` })),
     },
+    ...both,
     ...allJobs,
     ...kept,
     {

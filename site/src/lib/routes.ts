@@ -63,7 +63,7 @@ export const COPY_CHANGED: Partial<Record<string, string>> = {
   [JINA_ALTERNATIVES_PATH]: "2026-11-20",
   "/compare": "2026-11-11",
   "/providers/you-com": "2026-11-09",
-  [CONTEXT_DEV_ALTERNATIVES_PATH]: "2026-11-17",
+  [CONTEXT_DEV_ALTERNATIVES_PATH]: "2026-12-05",
   "/providers/context-dev": "2026-11-17",
   "/compare/string-vs-spider": "2026-11-13",
   "/compare/linkup-vs-tinyfish": "2026-12-01",
