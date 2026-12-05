@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
-import { alternativesFaqs, cheaperText, gapText, jobsText, notTestedAlternatives, textKeptText, trailingText } from "@/lib/alternatives";
-import type { Alternatives, Jobs, JobsRow, TextKept, TextKeptRow, TrackAlternatives } from "@/lib/alternatives";
+import { alternativesFaqs, cheaperText, gapText, jobsText, notTestedAlternatives, pairGapText, pairText, pairVerdictText, pairWhoText, textKeptText, trailingText } from "@/lib/alternatives";
+import type { Alternatives, Jobs, JobsRow, TextKept, TextKeptRow, TrackAlternatives, TrackPair } from "@/lib/alternatives";
 import { costText, doneText, intervalText, listText, providerById } from "@/lib/catalog";
 import type { Run } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
@@ -177,6 +177,56 @@ function JobsTable({ j }: { j: Jobs }) {
   );
 }
 
+/** Each alternative that ran both tracks: tasks done on each and its gap to the reference there, the reference's row marked. */
+function PairTable({ p }: { p: TrackPair }) {
+  const [a, b] = p.tracks;
+  const name = a.reference.entry.label;
+  return (
+    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <table className="w-full min-w-[640px] table-fixed text-left text-sm tabular-nums">
+        <caption className="sr-only">{`${a.track.label} and ${b.track.label.toLowerCase()}: ${name} and every alternative that ran both`}</caption>
+        <thead className="text-xs text-muted-foreground">
+          <tr className="border-b border-border">
+            <th scope="col" className="w-[20%] py-2 pr-4 font-normal">Provider</th>
+            {p.tracks.map((t) => (
+              <th key={t.track.id} scope="col" className="py-2 pr-4 font-normal">
+                <Link href={`#${t.track.id}`} className="hover:underline">
+                  {t.track.label}
+                </Link>
+                {` · against ${name}`}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="border-b border-border/60 bg-muted/40">
+            <th scope="row" className="py-2.5 pr-4 font-medium">
+              <ProviderCell run={a.reference} />
+            </th>
+            {p.tracks.map((t) => (
+              <td key={t.track.id} className="py-2.5 pr-4">
+                {doneText(t.reference.agent)} <span className="text-muted-foreground">· reference</span>
+              </td>
+            ))}
+          </tr>
+          {p.rows.map((r) => (
+            <tr key={r.provider.id} className="border-b border-border/60">
+              <th scope="row" className="py-2.5 pr-4 font-medium">
+                <ProviderCell run={r.cells[0].row.run} />
+              </th>
+              {r.cells.map((c) => (
+                <td key={c.t.track.id} className="py-2.5 pr-4">
+                  {doneText(c.row.run.agent)} <span className="text-muted-foreground">· {pairGapText(c)}</span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** The whole page for one provider's alternatives: answer first, one table per shared track, then short answers. */
 export function AlternativesPage({ data }: { data: Alternatives }) {
   const name = data.reference.label;
@@ -207,6 +257,13 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
           only when a script confirms every field of the answer. The benchmark tests each provider&apos;s gap to its track&apos;s leader, so this page says when a gap to {name} is real, when it&apos;s too
           small, and when the two weren&apos;t tested head to head.
         </p>
+        {data.pair ? (
+          <p className="text-foreground">
+            If you need one API for {data.pair.tracks[0].track.label.toLowerCase()} and {data.pair.tracks[1].track.label.toLowerCase()}, the{" "}
+            <TextLink href="#both">{`${data.pair.tracks[0].track.label.toLowerCase()} and ${data.pair.tracks[1].track.label.toLowerCase()} table`}</TextLink> shows every alternative that
+            ran both. {pairWhoText(data.pair)} {pairVerdictText(data.pair)}
+          </p>
+        ) : null}
         {data.jobs ? (
           <p>
             If you want one API for every job you use {name} for, the <TextLink href="#jobs">jobs table</TextLink> shows which tracks each alternative ran. {jobsText(data.jobs)}
@@ -228,6 +285,23 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
           <p className="mt-5 max-w-prose text-sm text-pretty text-muted-foreground">
             Each cell is tasks done on that track, with the same tasks, model and limits for every provider. Which gaps to {name} rule out chance is in each track&apos;s table below.
           </p>
+        </Section>
+      ) : null}
+
+      {data.pair ? (
+        <Section
+          id="both"
+          title={`${data.pair.tracks[0].track.label} and ${data.pair.tracks[1].track.label.toLowerCase()}`}
+          note={`the alternatives that ran both alongside ${name}, and their gap on each`}
+        >
+          <PairTable p={data.pair} />
+          <div className="mt-5 max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
+            <p>{pairText(data.pair)}</p>
+            <p>
+              Each cell is tasks done on that track, with the same tasks and model for every provider. The benchmark tests each provider&apos;s gap to its track&apos;s leader, so a gap to {name}{" "}
+              that wasn&apos;t part of those tests reads &quot;not tested head to head&quot;.
+            </p>
+          </div>
         </Section>
       ) : null}
 
