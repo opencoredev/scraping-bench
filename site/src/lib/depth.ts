@@ -50,6 +50,21 @@ function jinaDepth(p: Provider): ProviderDepth | null {
   const done = doneAt ? `, the ${doneAt.end === "low" ? "fewest" : "most"} on scrape` : "";
   const cost = costAt ? `, the ${costAt.end === "low" ? "lowest" : "highest"} on scrape` : "";
 
+  // How the prefix works, from https://jina.ai/reader/ (read 2026-12-06), and what this benchmark sent (src/adapters/jina.ts).
+  const prefix: Faq = {
+    question: "How does the r.jina.ai URL prefix work?",
+    answer: [
+      "Put r.jina.ai/ in front of the full page URL and send a GET request: https://r.jina.ai/https://www.example.com returns that page as LLM-friendly text, with its main content converted to Markdown.",
+      "Add the header Accept: application/json to get JSON instead, with the page's URL, title and Markdown content in one object.",
+      "An API key raises the rate limit; this benchmark sent it as a Bearer token in the Authorization header.",
+      "Every scrape call in this benchmark used the prefix, with the settings in the next answer.",
+    ].join(" "),
+    links: [
+      { href: "https://jina.ai/reader/", label: "Jina's Reader docs" },
+      { href: "/scrape", label: "All scrape results" },
+    ],
+  };
+
   const called: Faq = {
     question: "How was the Jina Reader API called in this benchmark?",
     answer: [
@@ -100,7 +115,7 @@ function jinaDepth(p: Provider): ProviderDepth | null {
 
   return {
     description: `Is the Jina Reader API (r.jina.ai) free, and how did it do as an AI agent's scrape tool? ${agent.successes} of ${agent.tasks} tasks (${formatPct(agent.rate)}) at ${costText(agent)} per finished task, under a ${budget}-token budget.`,
-    faqs: [called, free, markdown],
+    faqs: [prefix, called, free, markdown],
   };
 }
 

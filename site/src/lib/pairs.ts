@@ -14,7 +14,7 @@ import { MODEL, REPO } from "@/lib/site";
  * Compare pages that add an at-a-glance table and a few questions with FAQPage JSON-LD, all built from results.json.
  * Added one pair at a time, like PAIR_LEADS, so each change can be evaluated on its own in Search Console.
  */
-const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl", "firecrawl-vs-jina", "firecrawl-vs-linkup"]);
+const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl", "firecrawl-vs-jina", "firecrawl-vs-linkup", "firecrawl-vs-browserbase"]);
 
 /**
  * Tracks this summary leaves out: how the v2 crawl figures were produced is still being checked (issue #29), the same
