@@ -24,6 +24,12 @@ const LEFT_OUT: ReadonlySet<TrackId> = new Set(["crawl"]);
 const LEFT_OUT_NOTE = "Crawl isn't in this summary: how the v2 crawl figures were produced is still being checked in issue #29.";
 const LEFT_OUT_LINK = { href: `${REPO}/issues/29`, label: "Issue #29" };
 
+/**
+ * Providers whose API cost is a list-price equivalent, not a recorded charge: Browserbase reports no usage or spend, so
+ * src/adapters/browserbase.ts prices each call at its published rate (results/campaign-v2/reconciliation.md, "list USD").
+ */
+const LIST_PRICED: ReadonlySet<string> = new Set(["browserbase"]);
+
 /** Providers whose calls ran on a later day than the rest of the v2 run: String joined on 2026-10-24. */
 const LATER_RUN: ReadonlySet<string> = new Set(["string"]);
 
@@ -122,11 +128,13 @@ function cheaperFaq(c: Comparison, pairs: Pair[]): Faq | null {
   const parts = pairs.flatMap((p) => measureSentence({ p, text: (r) => costText(r.agent), value: (r) => r.agent.costPerSuccessUsd, less: "cost less" }) ?? []);
   if (parts.length === 0) return null;
   const caveat = zeroApiCaveat(pairs.flatMap((p) => [p.a, p.b]));
+  const listPriced = [c.a, c.b].filter((p) => LIST_PRICED.has(p.id));
   return {
     question: `Which is cheaper per finished task, ${searchedName(c.a)} or ${searchedName(c.b)}?`,
     answer: [
       `Per finished task: ${parts.join("; ")}.`,
-      `Each figure is the provider's original billed cost for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
+      `Each figure is the provider's ${listPriced.length > 0 ? "API cost" : "original billed cost"} for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
+      ...listPriced.map((p) => `${p.label} reports no charge per call, so its API cost is each call priced at ${p.label}'s published list rate, also an estimate.`),
       "No interval was published for cost, so a small difference isn't a ranking.",
       ...callLimits([c.a, c.b]),
       caveat || null,
