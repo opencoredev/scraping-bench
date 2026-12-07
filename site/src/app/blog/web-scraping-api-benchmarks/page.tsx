@@ -53,11 +53,11 @@ const BENCHMARKS: readonly Benchmark[] = [
     url: "https://github.com/context-dot-dev/trace-benchmark",
     runBy: "Context.dev, which is one of the four providers it tests; the page says so",
     apis: "4 (Context.dev, Exa, Firecrawl, Keenable)",
-    pass: "Useful content from the requested page came back (protocol v5), graded by a provider-blind automated judge",
-    sample: "Fresh pages every Friday: 2,527 pages in the November 6, 2026 sample",
+    pass: "Real page data loaded instead of a block, error, login screen or empty shell (protocol v6, page access), graded by a provider-blind automated judge",
+    sample: "Fresh pages every Friday: 2,494 pages in the November 27, 2026 sample",
     uncertainty: "Yes: 95% confidence intervals on scores, and exact McNemar tests for paired comparisons",
     open: "Code is MIT licensed; page-level outcomes can be downloaded, raw scraped text can't",
-    latest: "Weekly; latest published sample November 6, 2026",
+    latest: "Weekly; latest completed sample November 27, 2026",
   },
   {
     name: "Web Data Frontier Benchmark",
@@ -66,7 +66,7 @@ const BENCHMARKS: readonly Benchmark[] = [
     apis: "17",
     pass: "The response body contains a marker that appears only on the real page; a captcha page or an empty JavaScript shell fails",
     sample: "100 bot-protected sites, 5 attempts each: 8,500 live requests",
-    uncertainty: "No: success rates and rankings only",
+    uncertainty: "No: success rates, latency and rankings, without intervals",
     open: "Harness, target list, pass criteria and every provider's adapter are public",
     latest: "Run completed November 20, 2026",
   },
@@ -97,33 +97,33 @@ const BENCHMARKS: readonly Benchmark[] = [
     url: "https://scrapeway.com/",
     runBy: "Not named on the page, which says \"No affiliate links. No sponsors.\"",
     apis: "6 in the November 2026 report",
-    pass: "Success rate, speed and cost per 1,000 requests; the page doesn't define success",
+    pass: "The response contains the content expected for that page type; it also reports speed and cost per 1,000 successful requests",
     sample: "15 targets, 110,529 requests",
     uncertainty: "No",
-    open: "Not stated on the page",
+    open: "Methodology is public; the exact target URLs aren't published",
     latest: "Monthly; latest report November 1 to December 1, 2026",
   },
   {
-    name: "AIMultiple web scraping APIs",
-    url: "https://aimultiple.com/web-scraping-apis",
+    name: "AIMultiple web unblocking benchmark",
+    url: "https://aimultiple.com/web-unblockers",
     runBy: "AIMultiple, a research firm that lists Bright Data, Oxylabs, Decodo, Apify, SerpApi and Zyte as subscribers to its scraping benchmarking services",
-    apis: "4 in the web unblocking test; other tests use other sets",
-    pass: "Correct text is present on the extracted page (web unblocking test)",
-    sample: "260,000 requests across the top 10,000 domains (web unblocking test)",
-    uncertainty: "No",
-    open: "Summary data can be downloaded; granular data is paid",
-    latest: "Updated October 22, 2026",
+    apis: "4 (Bright Data, Firecrawl, Nimble, Zyte)",
+    pass: "Correct text is present on the extracted page",
+    sample: "260,000 requests across the top 10,000 domains",
+    uncertainty: "Yes, on its anti-bot chart: 95% confidence intervals for each provider against five anti-bot vendors",
+    open: "Summary data can be downloaded from its web scraping APIs page; granular data is paid",
+    latest: "Updated October 27, 2026",
   },
   {
-    name: "OpenBenchmarks web search",
-    url: "https://openbenchmarks.com/web-search/most-accurate-search-api-for-llm-agents",
-    runBy: "Not named on the page, which calls itself an independent benchmark",
-    apis: "Web search APIs, including Exa and Tavily",
-    pass: "Extracted-answer accuracy on factual lookups; grounded task completion on documentation tickets",
+    name: "Openbenchmarks web search",
+    url: "https://openbenchmarks.com/web-search",
+    runBy: "Openbenchmarks, which describes itself as an independent benchmarking company",
+    apis: "15 web search API vendors, including Exa and Tavily",
+    pass: "Extracted-answer accuracy on factual lookups; grounded task completion on documentation tickets; F1 on multi-hop questions",
     sample: "300 factual questions, 100 documentation tickets, 45 multi-hop questions",
-    uncertainty: "Partly: mean ± SD over three runs on two of its tasks; none on factual lookup",
-    open: "The page says it has open source code and a public dataset sample",
-    latest: "No date on the page",
+    uncertainty: "No intervals: it reports mean ± standard deviation over three runs on two of its three tasks, and none on factual lookup",
+    open: "Harness, scoring and vendor runners are open source; a public dataset sample",
+    latest: "Last measured December 2, 2026",
   },
 ];
 
@@ -145,12 +145,12 @@ const withIntervals = BENCHMARKS.filter((b) => b.uncertainty.startsWith("Yes"));
 const faqs: Faq[] = [
   {
     question: "Are there independent benchmarks of web scraping APIs?",
-    answer: `A few, but most public ones are run by a company that sells one of the APIs it tests. Of the ${BENCHMARKS.length} benchmarks here, TRACE (Context.dev), the Web Data Frontier Benchmark (String) and WebCrawlerAPI's scrape quality benchmark are run by a tested vendor and say so. scrapingbench is run by Leo, who sells no web data API. ScrapingTest, Scrapeway and OpenBenchmarks call themselves independent but don't name who runs them.`,
+    answer: `Yes, several. Of the ${BENCHMARKS.length} benchmarks here, three are run by a company whose own API is in the test, and each says so: TRACE (Context.dev), the Web Data Frontier Benchmark (String) and WebCrawlerAPI's scrape quality benchmark. scrapingbench is run by Leo, who sells no web data API; AIMultiple and Openbenchmarks are research and benchmarking companies; ScrapingTest and Scrapeway call themselves independent but don't name who runs them.`,
     links: [{ href: "/methodology", label: "How scrapingbench is run" }],
   },
   {
     question: "Which web scraping API benchmarks report confidence intervals?",
-    answer: `On ${checked}, ${withIntervals.length} of the ${BENCHMARKS.length} did: ${listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))}. scrapingbench gives a 95% interval for every score and every gap to a track's leader; TRACE gives 95% intervals and exact McNemar tests. OpenBenchmarks reports a spread over three runs on two of its search tasks. The rest publish success rates without intervals.`,
+    answer: `On ${checked}, ${withIntervals.length} of the ${BENCHMARKS.length} did: ${listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))}. scrapingbench gives a 95% interval for every score and every gap to a track's leader; TRACE gives 95% intervals and exact McNemar tests; AIMultiple shows 95% intervals on its anti-bot chart. Openbenchmarks reports a standard deviation over three runs on two of its search tasks. The rest publish results without intervals.`,
     links: [{ href: NOISE_PATH, label: "Every scrapingbench gap with its interval" }],
   },
   {
@@ -168,6 +168,9 @@ const faqs: Faq[] = [
 
 const sources: Source[] = [
   ...BENCHMARKS.filter((b) => b.url.startsWith("https://")).map((b) => ({ label: `${b.name} (checked ${checked})`, url: b.url })),
+  { label: `TRACE latest results (checked ${checked})`, url: "https://trace.context.dev/results.md" },
+  { label: `Scrapeway methodology (checked ${checked})`, url: "https://scrapeway.com/methodology" },
+  { label: `AIMultiple web scraping APIs (checked ${checked})`, url: "https://aimultiple.com/web-scraping-apis" },
   { label: "scrapingbench methodology and v2 corrections (METHODOLOGY.md)", url: `${REPO}/blob/main/docs/METHODOLOGY.md` },
 ];
 
@@ -183,8 +186,8 @@ export default function BenchmarksPostPage() {
       <PageIntro title={POST.title}>
         <Byline post={POST} prices={false} />
         <p className="text-foreground">
-          There are several public web scraping API benchmarks, but most are run by a company that sells one of the APIs being tested. Of the {numberWord(BENCHMARKS.length)} below, {numberWord(withIntervals.length)} report a 95%
-          confidence interval: scrapingbench and Context.dev&apos;s TRACE.
+          There are several public web scraping API benchmarks, and three of the {numberWord(BENCHMARKS.length)} below are run by a company whose own API is in the test. {numberWord(withIntervals.length).replace(/^./, (c) => c.toUpperCase())} report
+          95% confidence intervals: {listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))}.
         </p>
         <ul className="list-disc space-y-1 pl-5 marker:text-muted-foreground/50">
           <li>
@@ -239,7 +242,7 @@ export default function BenchmarksPostPage() {
           </table>
         </div>
         <p className="mt-3 max-w-prose text-xs text-pretty text-muted-foreground">
-          Every row except scrapingbench&apos;s is what that benchmark&apos;s own page said on {checked}. scrapingbench&apos;s row is built from its results data. OpenBenchmarks tests search APIs, not scraping; it&apos;s here
+          Every row except scrapingbench&apos;s is what that benchmark&apos;s own page said on {checked}. scrapingbench&apos;s row is built from its results data. Openbenchmarks tests search APIs, not scraping; it&apos;s here
           because agents use both.
         </p>
       </Section>
@@ -259,7 +262,7 @@ export default function BenchmarksPostPage() {
           <p>
             <KindLabel kind="editorial" />
             An interval matters most when the sample is small. {firstTrack ? `With ${firstTrack.tasks} ${firstTrack.label.toLowerCase()} tasks, one task moves a score by ${(100 / firstTrack.tasks).toFixed(1)} points, ` : "On a small task set, one task moves a score by several points, "}
-            so two APIs a few points apart are often indistinguishable. A weekly sample of thousands of pages, like TRACE&apos;s, narrows the interval to about 1.5 points either way.
+            so two APIs a few points apart are often indistinguishable. A weekly sample of thousands of pages, like TRACE&apos;s, narrows it: its November 27 sample shows intervals of 0.7 to 1.1 points either way.
           </p>
         </Prose>
       </Section>
@@ -308,7 +311,7 @@ export default function BenchmarksPostPage() {
               <strong>A monthly series.</strong> Scrapeway reports every month, so you can watch a provider change over time.
             </li>
             <li>
-              <strong>APIs scrapingbench didn&apos;t test.</strong> {NOT_TESTED} have no scrapingbench numbers. TRACE, OpenBenchmarks and AIMultiple each test some of them.
+              <strong>APIs scrapingbench didn&apos;t test.</strong> {NOT_TESTED} have no scrapingbench numbers. TRACE, Openbenchmarks and AIMultiple each test some of them.
             </li>
           </ul>
           <p>
