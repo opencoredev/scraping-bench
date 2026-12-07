@@ -24,6 +24,8 @@ const taskText = listText(tracks.map((t) => `${t.tasks} ${t.label.toLowerCase()}
 
 type Benchmark = {
   name: string;
+  /** How prose names it, where that differs from the table name. */
+  short?: string;
   url: string;
   /** Who runs it, and whether they sell an API the benchmark tests, as the benchmark's own page says. */
   runBy: string;
@@ -39,6 +41,7 @@ type Benchmark = {
 const BENCHMARKS: readonly Benchmark[] = [
   {
     name: "scrapingbench (this site)",
+    short: "scrapingbench",
     url: "/methodology",
     runBy: "Leo, who sells no web data API",
     apis: `${providers.length} web data APIs`,
@@ -105,6 +108,7 @@ const BENCHMARKS: readonly Benchmark[] = [
   },
   {
     name: "AIMultiple web unblocking benchmark",
+    short: "AIMultiple's web unblocking benchmark",
     url: "https://aimultiple.com/web-unblockers",
     runBy: "AIMultiple, a research firm that lists Bright Data, Oxylabs, Decodo, Apify, SerpApi and Zyte as subscribers to its scraping benchmarking services",
     apis: "4 (Bright Data, Firecrawl, Nimble, Zyte)",
@@ -127,7 +131,9 @@ const BENCHMARKS: readonly Benchmark[] = [
   },
 ];
 
-const FIELDS: readonly { key: Exclude<keyof Benchmark, "name" | "url">; label: string }[] = [
+const shortName = (b: Benchmark): string => b.short ?? b.name;
+
+const FIELDS: readonly { key: Exclude<keyof Benchmark, "name" | "url" | "short">; label: string }[] = [
   { key: "runBy", label: "Run by" },
   { key: "apis", label: "APIs tested" },
   { key: "pass", label: "What counts as a pass" },
@@ -150,7 +156,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Which web scraping API benchmarks report confidence intervals?",
-    answer: `On ${checked}, ${withIntervals.length} of the ${BENCHMARKS.length} did: ${listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))}. scrapingbench gives a 95% interval for every score and every gap to a track's leader; TRACE gives 95% intervals and exact McNemar tests; AIMultiple shows 95% intervals on its anti-bot chart. Openbenchmarks reports a standard deviation over three runs on two of its search tasks. The rest publish results without intervals.`,
+    answer: `On ${checked}, ${withIntervals.length} of the ${BENCHMARKS.length} did: ${listText(withIntervals.map((b) => shortName(b)))}. scrapingbench gives a 95% interval for every score and every gap to a track's leader; TRACE gives 95% intervals and exact McNemar tests; AIMultiple shows 95% intervals on its anti-bot chart. Openbenchmarks reports a standard deviation over three runs on two of its search tasks. The rest publish results without intervals.`,
     links: [{ href: NOISE_PATH, label: "Every scrapingbench gap with its interval" }],
   },
   {
@@ -187,7 +193,7 @@ export default function BenchmarksPostPage() {
         <Byline post={POST} prices={false} />
         <p className="text-foreground">
           There are several public web scraping API benchmarks, and three of the {numberWord(BENCHMARKS.length)} below are run by a company whose own API is in the test. {numberWord(withIntervals.length).replace(/^./, (c) => c.toUpperCase())} report
-          95% confidence intervals: {listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))}.
+          95% confidence intervals: {listText(withIntervals.map((b) => shortName(b)))}.
         </p>
         <ul className="list-disc space-y-1 pl-5 marker:text-muted-foreground/50">
           <li>
@@ -250,7 +256,7 @@ export default function BenchmarksPostPage() {
       <Section title="Which web scraping API benchmarks report confidence intervals?" id="intervals">
         <Prose>
           <p className="text-foreground">
-            {listText(withIntervals.map((b) => b.name.replace(" (this site)", "")))} do. The others publish success rates without an interval, so a reader can&apos;t tell whether a gap of a few points would hold on
+            {listText(withIntervals.map((b) => shortName(b)))} do. The others publish success rates without an interval, so a reader can&apos;t tell whether a gap of a few points would hold on
             another sample of sites.
           </p>
           <p>
