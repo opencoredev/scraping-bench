@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
 import { Byline, FaqJsonLd, FaqList, KindKey, KindLabel, OtherPosts, Prose, ScrollHint, SourceList } from "@/components/site/post";
-import { BENCHMARK_GUIDE_POST as POST, BLOG_PATH, blogPostingJsonLd } from "@/lib/blog";
+import { BENCHMARKS_POST, BENCHMARK_GUIDE_POST as POST, BLOG_PATH, blogPostingJsonLd } from "@/lib/blog";
 import { listText, tracks } from "@/lib/catalog";
 import type { Faq } from "@/lib/faq";
 import type { Source } from "@/lib/guides";
@@ -290,7 +290,8 @@ export default function BenchmarkGuidePage() {
           <p>
             <KindLabel kind="measured" />
             scrapingbench compares each provider with its track&apos;s leader by a bootstrap that redraws whole sites, and labels the comparisons exploratory and unadjusted. Every gap and its interval is
-            on <TextLink href={NOISE_PATH}>why most gaps are noise</TextLink>.
+            on <TextLink href={NOISE_PATH}>why most gaps are noise</TextLink>. Few public scraping benchmarks report an interval at all; the{" "}
+            <TextLink href={BENCHMARKS_POST.path}>web scraping API benchmarks compared</TextLink> post lists which do.
           </p>
         </Prose>
       </Section>

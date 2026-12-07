@@ -64,8 +64,22 @@ export const BENCHMARK_GUIDE_POST: Post = {
   tracks: ["scrape", "search", "map", "crawl"],
 };
 
+/** The date the benchmarks post's facts about other benchmarks were read from their own pages. */
+export const BENCHMARKS_CHECKED = "2026-12-07";
+
+export const BENCHMARKS_POST: Post = {
+  slug: "web-scraping-api-benchmarks",
+  path: `${BLOG_PATH}/web-scraping-api-benchmarks`,
+  title: "Web scraping API benchmarks in 2026: who runs them and which report confidence intervals",
+  metaTitle: "Web scraping API benchmarks in 2026, compared",
+  description: "Eight public benchmarks of web scraping and search APIs, checked December 7, 2026: who runs each, what counts as a pass, the sample, and which report confidence intervals.",
+  published: BENCHMARKS_CHECKED,
+  modified: BENCHMARKS_CHECKED,
+  tracks: ["scrape", "search", "map", "crawl"],
+};
+
 /** Newest first. */
-export const posts: readonly Post[] = [BENCHMARK_GUIDE_POST, WEB_DATA_APIS_POST, SCRAPING_APIS_POST];
+export const posts: readonly Post[] = [BENCHMARKS_POST, BENCHMARK_GUIDE_POST, WEB_DATA_APIS_POST, SCRAPING_APIS_POST];
 
 export const postsFor = (track: TrackId): Post[] => posts.filter((p) => p.tracks.includes(track));
 

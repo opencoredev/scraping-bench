@@ -4,6 +4,7 @@ import { tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
 import { AUTHOR, COST_PATH, MODEL, NOISE_PATH, REPO, RESULTS_JSON, notTestedText, pageMetadata } from "@/lib/site";
 import { RUN_BY } from "@/lib/notes";
+import { BENCHMARKS_POST } from "@/lib/blog";
 
 /**
  * The grading method, shared by every edition. Sections marked v1 describe the v1 run (wb-20261017-final) and only
@@ -179,6 +180,7 @@ export default function MethodologyPage() {
             ? "None does on this run."
             : `${gapCount} ${gapCount === 1 ? "gap does" : "gaps do"} on this run; each track's page lists them.`}{" "}
           <TextLink href={NOISE_PATH}>Every comparison with its interval, and why most gaps are noise</TextLink>.
+          {" "}<TextLink href={BENCHMARKS_POST.path}>How other web scraping API benchmarks report uncertainty</TextLink>.
         </p>
       </Section>
 
