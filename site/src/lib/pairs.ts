@@ -28,10 +28,10 @@ const LEFT_OUT_LINK = { href: `${REPO}/issues/29`, label: "Issue #29" };
  * Providers whose API cost is a list-price equivalent, not a recorded charge: Browserbase reports no usage or spend, so
  * src/adapters/browserbase.ts prices each call at its published rate (results/campaign-v2/reconciliation.md, "list USD").
  */
-const LIST_PRICED: ReadonlySet<string> = new Set(["browserbase"]);
+export const LIST_PRICED: ReadonlySet<string> = new Set(["browserbase"]);
 
 /** Providers whose calls ran on a later day than the rest of the v2 run: String joined on 2026-10-24. */
-const LATER_RUN: ReadonlySet<string> = new Set(["string"]);
+export const LATER_RUN: ReadonlySet<string> = new Set(["string"]);
 
 const lower = (t: Track) => t.label.toLowerCase();
 

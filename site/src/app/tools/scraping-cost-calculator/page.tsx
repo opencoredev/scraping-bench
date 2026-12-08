@@ -4,6 +4,7 @@ import { CostCalculator } from "@/components/site/cost-calculator";
 import { CALCULATOR_PATH, calculatorFaqs, calculatorTracks, leftOutNotes } from "@/lib/calculator";
 import { listText } from "@/lib/catalog";
 import { COST_PATH } from "@/lib/cost";
+import { PICKER_PATH } from "@/lib/picker";
 import { COPY_CHANGED } from "@/lib/routes";
 import { MODEL, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
@@ -83,7 +84,8 @@ export default function ScrapingCostCalculatorPage() {
         </div>
         <p className="mt-6 max-w-prose text-sm text-pretty text-muted-foreground">
           Every provider&apos;s cost on every track is on the <TextLink href="/providers">providers</TextLink> page, and how tasks are graded is on the{" "}
-          <TextLink href="/methodology">methodology</TextLink> page.
+          <TextLink href="/methodology">methodology</TextLink> page. When tasks done or speed matters more than cost, the{" "}
+          <TextLink href={PICKER_PATH}>scraping API picker</TextLink> orders the same providers by either.
         </p>
       </Section>
     </PageShell>

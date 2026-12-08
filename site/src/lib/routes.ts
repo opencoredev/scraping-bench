@@ -2,6 +2,7 @@ import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PAT
 import { comparisons, providers, tracks } from "@/lib/catalog";
 import { BLOG_PATH, posts } from "@/lib/blog";
 import { CALCULATOR_PATH } from "@/lib/calculator";
+import { PICKER_PATH } from "@/lib/picker";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH } from "@/lib/site";
 
@@ -20,6 +21,7 @@ export const indexablePaths: readonly string[] = [
   "/methodology",
   COST_PATH,
   CALCULATOR_PATH,
+  PICKER_PATH,
   NOISE_PATH,
   "/faq",
   BLOG_PATH,
@@ -54,6 +56,7 @@ export const COPY_CHANGED: Partial<Record<string, string>> = {
   "/faq": "2026-12-02",
   [COST_PATH]: "2026-11-17",
   [CALCULATOR_PATH]: "2026-12-02",
+  [PICKER_PATH]: "2026-12-08",
   "/providers/spider": "2026-10-31",
   [NOISE_PATH]: "2026-11-01",
   "/providers/jina": "2026-12-06",
