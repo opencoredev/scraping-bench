@@ -14,6 +14,7 @@ import type { Track } from "@/lib/results";
 import { NOT_TESTED, SITE_URL, pageMetadata } from "@/lib/site";
 import { postsFor } from "@/lib/blog";
 import { CALCULATOR_PATH, calculatorTracks } from "@/lib/calculator";
+import { PICKER_PATH } from "@/lib/picker";
 
 export const dynamicParams = false;
 
@@ -102,6 +103,9 @@ export default async function TrackPage({ params }: PageProps<"/[track]">) {
             What each provider would cost at your monthly volume: <TextLink href={CALCULATOR_PATH}>scraping API cost calculator</TextLink>.
           </p>
         ) : null}
+        <p className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground">
+          Which {track.label.toLowerCase()} provider fits when tasks done, speed or cost matters most: <TextLink href={PICKER_PATH}>scraping API picker</TextLink>.
+        </p>
       </Section>
 
       {questions.length > 0 ? (
