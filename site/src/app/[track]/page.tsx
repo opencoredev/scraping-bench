@@ -104,7 +104,8 @@ export default async function TrackPage({ params }: PageProps<"/[track]">) {
           </p>
         ) : null}
         <p className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground">
-          Which {track.label.toLowerCase()} provider fits when tasks done, speed or cost matters most: <TextLink href={PICKER_PATH}>scraping API picker</TextLink>.
+          {track.id === "crawl" ? "Crawl providers in order of tasks done, with who is too close to call" : `Which ${track.label.toLowerCase()} provider fits when tasks done, speed or cost matters most`}:{" "}
+          <TextLink href={PICKER_PATH}>scraping API picker</TextLink>.
         </p>
       </Section>
 

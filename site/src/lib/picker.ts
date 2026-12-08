@@ -1,4 +1,4 @@
-import { costText, detectedGap, doneText, intervalText, leaders, providerById, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
+import { costText, doneText, intervalText, leaders, providerById, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
 import type { Run, TrackId } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
 import { zeroApiCaveat } from "@/lib/faq";
@@ -25,22 +25,27 @@ export type Priority = "done" | "speed" | "cost";
 const LEFT_OUT: Partial<Record<TrackId, { priorities: readonly Priority[]; note: string }>> = {
   crawl: {
     priorities: ["speed", "cost"],
-    note: `Crawl can only be ordered by tasks done: how the v2 crawl cost and time figures were produced is still being checked (${REPO}/issues/29).`,
+    note: `Crawl's tasks done grade the returned URLs only; how well the HTML titles matched is reported separately (${REPO}/blob/main/docs/MEASURE-v2.md). Crawl can only be ordered by tasks done: how the v2 crawl cost and time figures were produced is still being checked (${REPO}/issues/29).`,
   },
 };
 
 /**
- * Where a provider stands on tasks done. The benchmark only tests each provider's gap to its track's sole leader, so a
- * shared lead leaves the rest untested.
+ * Where a provider stands on tasks done, from the track's published paired comparisons (population.comparisons): each
+ * provider against the track's reference leader, resolved when the 95% interval excludes zero. With a shared lead the
+ * reference is one of the leaders, named in the row.
  */
-export type Standing = { kind: "lead"; shared: boolean } | { kind: "close" } | { kind: "behind"; points: number } | { kind: "untested" };
+export type Standing =
+  | { kind: "lead"; shared: boolean }
+  | { kind: "close"; reference: string }
+  | { kind: "behind"; reference: string; points: number }
+  | { kind: "unpublished" };
 
 function standingOf(track: Track, run: Run): Standing {
   const top = leaders(track);
   if (top.some((r) => r.entry.id === run.entry.id)) return { kind: "lead", shared: top.length > 1 };
-  if (top.length > 1) return { kind: "untested" };
-  const gap = detectedGap(track, run.entry.label);
-  return gap ? { kind: "behind", points: Math.round(-gap.difference * 100) } : { kind: "close" };
+  const c = track.population?.comparisons.find((x) => x.provider === run.entry.label);
+  if (!c) return { kind: "unpublished" };
+  return c.resolved && c.difference !== null ? { kind: "behind", reference: c.reference, points: Math.round(-c.difference * 100) } : { kind: "close", reference: c.reference };
 }
 
 function standingLabel(s: Standing): string {
@@ -48,11 +53,11 @@ function standingLabel(s: Standing): string {
     case "lead":
       return s.shared ? "Tied for most tasks done" : "Most tasks done";
     case "close":
-      return "Too close to call with the leader";
+      return `Too close to call with ${s.reference}`;
     case "behind":
-      return `Behind the leader by ${s.points} points (gap clears chance)`;
-    case "untested":
-      return "Not tested against the leaders (shared lead)";
+      return `Behind ${s.reference} by ${s.points} points (interval excludes zero)`;
+    case "unpublished":
+      return "No published comparison with the leader";
     default: {
       const _exhaustive: never = s;
       return _exhaustive;
@@ -92,7 +97,8 @@ export type PickerTrack = {
   notes: readonly string[];
 };
 
-const rowOf = (track: Track, run: Run): PickerRow => {
+/** Cost and time are left out of a row entirely (not just hidden) when the track can't be ordered by them. */
+const rowOf = (track: Track, run: Run, priorities: readonly Priority[]): PickerRow => {
   const p = providerById(run.entry.id);
   const standing = standingOf(track, run);
   return {
@@ -105,10 +111,10 @@ const rowOf = (track: Track, run: Run): PickerRow => {
     interval: intervalText(run.agent),
     standing: standing.kind,
     standingText: standingLabel(standing),
-    costUsd: run.agent.costPerSuccessUsd,
-    cost: costText(run.agent),
-    medianMs: run.agent.medianMs,
-    time: timeText(run.agent),
+    costUsd: priorities.includes("cost") ? run.agent.costPerSuccessUsd : null,
+    cost: priorities.includes("cost") ? costText(run.agent) : "",
+    medianMs: priorities.includes("speed") ? run.agent.medianMs : null,
+    time: priorities.includes("speed") ? timeText(run.agent) : "",
   };
 };
 
@@ -129,7 +135,7 @@ export const pickerTracks: readonly PickerTrack[] = tracks.flatMap((t) => {
   if (!first) return [];
   const skip = LEFT_OUT[t.id]?.priorities ?? [];
   const priorities: [Priority, ...Priority[]] = ["done", ...ALL.filter((p) => p !== "done" && !skip.includes(p))];
-  return [{ id: t.id, label: t.label, tasks: t.tasks, what: t.what, priorities, rows: runs.map((r) => rowOf(t, r)), lead: standingText(first), notes: notesOf(t, runs, priorities) }];
+  return [{ id: t.id, label: t.label, tasks: t.tasks, what: t.what, priorities, rows: runs.map((r) => rowOf(t, r, priorities)), lead: standingText(first), notes: notesOf(t, runs, priorities) }];
 });
 
 const providerCount = new Set(pickerTracks.flatMap((t) => t.rows.map((r) => r.id))).size;
@@ -151,12 +157,12 @@ export const pickerFaqs: readonly Faq[] = [
   },
   {
     question: "How does the picker decide what's too close to call?",
-    answer: `Each provider is compared with its track's leader on the same tasks, with a 95% interval from a bootstrap that resamples whole sites. If that interval includes zero, the picker marks the provider too close to call; if it excludes zero, the gap is real and the provider is marked behind. When two providers tie for the lead, no gap was tested, so the rest are marked as not tested against the leaders. Cost and time have no intervals, so ordering by them shows the measured order, not a ranking.`,
+    answer: `Each provider is compared with its track's leader on the same tasks, with a 95% interval from a bootstrap that resamples whole sites. If that interval includes zero, the picker marks the provider too close to call with the leader; if it excludes zero, the provider is marked behind by the measured gap. When two providers tie for the lead, the comparison is with the leader the benchmark used, named in the row. Cost and time have no intervals, so ordering by them shows the measured order, not a ranking.`,
     links: [{ href: "/methodology", label: "How tasks are graded" }],
   },
   {
     question: "What do speed and cost mean here?",
-    answer: `Speed is the median time per finished task: the provider's original call time plus the re-measured time for ${MODEL} to read the response, from one server. Cost is cost per finished task: API and model spend on the track, failed tasks included, divided by the tasks the agent got right, with the model's spend at list price. Everything ran on free plans.`,
+    answer: `Speed is the median time per task over the tasks each provider finished: its original call time plus the re-measured time for every ${MODEL} turn, from one server. Cost is cost per finished task: API and model spend on the track, failed tasks included, divided by the tasks the agent got right, with the model's spend at list price. Everything ran on free plans.`,
     links: [
       { href: COST_PATH, label: "What cost per finished task means" },
       { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },

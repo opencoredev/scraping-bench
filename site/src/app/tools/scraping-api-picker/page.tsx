@@ -48,8 +48,8 @@ export default function ScrapingApiPickerPage() {
       />
       <PageIntro title="Which scraping API should your AI agent use?">
         <p className="text-foreground">
-          Pick the job and what matters most to see the {providerCount} tested web data APIs in order. Every row is a measured result: an agent ({MODEL}) was given each API as its only tool
-          and graded on whether it finished the task.
+          Pick the job and what matters most to see the {providerCount} tested web data APIs in order. Every row is a measured result: the same agent ({MODEL}, same prompt and limits) used each API as its
+          only source of web data and was graded on whether it finished the task.
         </p>
         <p>
           Most lists name one winner. On most jobs this run can&apos;t separate the top few, so the picker says when a gap is{" "}
