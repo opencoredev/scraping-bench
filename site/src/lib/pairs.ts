@@ -14,7 +14,15 @@ import { MODEL, REPO } from "@/lib/site";
  * Compare pages that add an at-a-glance table and a few questions with FAQPage JSON-LD, all built from results.json.
  * Added one pair at a time, like PAIR_LEADS, so each change can be evaluated on its own in Search Console.
  */
-const PAIR_DEPTH: ReadonlySet<string> = new Set(["firecrawl-vs-context-dev", "string-vs-firecrawl", "firecrawl-vs-jina", "firecrawl-vs-linkup", "firecrawl-vs-browserbase"]);
+const PAIR_DEPTH: ReadonlySet<string> = new Set([
+  "firecrawl-vs-context-dev",
+  "string-vs-firecrawl",
+  "firecrawl-vs-jina",
+  "firecrawl-vs-linkup",
+  "firecrawl-vs-browserbase",
+  "firecrawl-vs-spider",
+  "firecrawl-vs-scrapfly",
+]);
 
 /**
  * Tracks this summary leaves out: how the v2 crawl figures were produced is still being checked (issue #29), the same
@@ -133,7 +141,7 @@ function cheaperFaq(c: Comparison, pairs: Pair[]): Faq | null {
     question: `Which is cheaper per finished task, ${searchedName(c.a)} or ${searchedName(c.b)}?`,
     answer: [
       `Per finished task: ${parts.join("; ")}.`,
-      `Each figure is the provider's ${listPriced.length > 0 ? "API cost" : "original billed cost"} for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
+      `Each figure is the provider's API cost (reported charge or list-price estimate) for the calls the measurement used plus ${MODEL}'s model spend at list price (an estimate), failed attempts included, divided by tasks done. The calls ran on free plans from one server.`,
       ...listPriced.map((p) => `${p.label} reports no charge per call, so its API cost is each call priced at ${p.label}'s published list rate, also an estimate.`),
       "No interval was published for cost, so a small difference isn't a ranking.",
       ...callLimits([c.a, c.b]),
