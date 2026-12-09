@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
-import { tracks } from "@/lib/catalog";
+import { doneText, providers, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
 import { AUTHOR, COST_PATH, MODEL, NOISE_PATH, REPO, RESULTS_JSON, notTestedText, pageMetadata } from "@/lib/site";
 import { RUN_BY } from "@/lib/notes";
@@ -9,13 +9,14 @@ import { BENCHMARKS_POST } from "@/lib/blog";
 /**
  * The grading method, shared by every edition. Sections marked v1 describe the v1 run (wb-20261017-final) and only
  * render when the headline data is v1; for v2 the page links to docs/MEASURE-v2.md, the rules every v2 number is measured by.
- * Limits, task counts, sources and gaps come from results.json.
+ * Limits, task counts, controls, sources and gaps come from results.json.
  */
 const V1 = results.campaignVersion === 1;
+const ROWS_JSONL = `${REPO}/blob/main/results/measure-v2-string/rows.jsonl`;
 
 export const metadata: Metadata = pageMetadata({
   title: "How scraping-bench grades web data APIs",
-  description: `Every task is pass or fail, decided by a script, not a model. How ${MODEL} uses each API, what counts as a match, where answer keys come from, and when a gap between providers counts.`,
+  description: `How scrapingbench grades ${providers.length} web data APIs with ${MODEL}: script-checked JSON answers, controls, task sets, and site-clustered 95% confidence intervals.`,
   path: "/methodology",
 });
 
@@ -47,11 +48,21 @@ const prose = "max-w-prose space-y-3 text-sm text-pretty text-muted-foreground";
 
 export default function MethodologyPage() {
   const gapCount = tracks.reduce((n, t) => n + t.detected.length, 0);
+  const noneControls = tracks.flatMap((t) => (t.controls.none ? [{ label: t.label.toLowerCase(), score: t.controls.none }] : []));
+  const oracleControls = tracks.flatMap((t) => (t.controls.oracle ? [{ label: t.label.toLowerCase(), tasks: t.tasks, score: t.controls.oracle }] : []));
+  const withPopulation = tracks.filter((t) => t.population !== null);
+
   return (
     <PageShell>
       <Breadcrumbs trail={[{ name: "Methodology", path: "/methodology" }]} />
       <PageIntro title="How scraping-bench grades">
         <p>Every task is pass or fail, and a script decides it. {MODEL} only does the task; no model grades anything.</p>
+        <p>
+          This {V1 ? "v1" : "v2"} run tests {providers.length} web data APIs across {tracks.length} tracks ({tracks.map((t) => `${t.label.toLowerCase()} ${t.tasks}`).join(", ")} core tasks);{" "}
+          {gapCount === 0
+            ? "no gap between providers rules out chance."
+            : `${gapCount} ${gapCount === 1 ? "gap rules" : "gaps rule"} out chance on a 95% site-clustered bootstrap interval.`}
+        </p>
       </PageIntro>
 
       <Section title="One task">
@@ -66,9 +77,22 @@ export default function MethodologyPage() {
             , and the provider behind it is the only thing that changes.
           </li>
           <li>It may call the tool a fixed number of times, within a time and dollar limit per task: {tracks.map((t) => `${t.label.toLowerCase()} ${limitText(t)}`).join("; ")}.</li>
-          {V1 ? null : <li>Long responses arrive in pages of 32 KB, and the model can read every page, so a long response costs more tokens but never hides the answer.</li>}
+          {V1 ? null : (
+            <li>
+              Long responses arrive in pages of 32 KB, and the model can call <code className="font-mono text-[13px] text-foreground">read_more</code> up to 256 KB of tool text and 12 model turns per task,
+              so a long response costs more tokens instead of cutting the answer off.
+            </li>
+          )}
           <li>It answers in JSON with the named fields the task asks for.</li>
-          <li>A script compares each field with the answer key. The task passes only if every field matches, the run stayed inside its limits and nothing errored.</li>
+          {V1 ? (
+            <li>A script compares each field with the answer key. The task passes only if every field matches, the run stayed inside its limits and nothing errored.</li>
+          ) : (
+            <li>
+              A script extracts the single top-level JSON object whose keys match the requested fields and compares each graded field with the answer key. On crawl, the headline score grades only the page URLs;
+              page titles are reported separately. A provider error doesn&apos;t automatically fail a task: retries after an error stay in the replay with their cost, and the task passes if the model returns
+              matching graded fields within the turn and 256 KB reading limits.
+            </li>
+          )}
         </ol>
       </Section>
 
@@ -95,6 +119,43 @@ export default function MethodologyPage() {
           The rules are in <Ext href={`${REPO}/blob/main/src/grade/index.ts`}>src/grade/index.ts</Ext>, with tests beside it.
         </p>
       </Section>
+
+      {!V1 && withPopulation.length > 0 ? (
+        <Section title="Task sets" note="headline scores use identical core IDs">
+          <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+            <table className="w-full min-w-[520px] text-left text-sm tabular-nums">
+              <thead className="text-xs text-muted-foreground">
+                <tr className="border-b border-border">
+                  <th scope="col" className="py-2 pr-6 font-normal">Track</th>
+                  <th scope="col" className="py-2 pr-6 font-normal">Core tasks (headline)</th>
+                  <th scope="col" className="py-2 pr-6 font-normal">Core sites</th>
+                  <th scope="col" className="py-2 pr-6 font-normal">Retained full set</th>
+                  <th scope="col" className="py-2 font-normal">Full sites</th>
+                </tr>
+              </thead>
+              <tbody>
+                {withPopulation.map((t) => (
+                  <tr key={t.id} className="border-b border-border/60">
+                    <th scope="row" className="py-2.5 pr-6 font-medium">
+                      <TextLink href={`/${t.id}`}>{t.label}</TextLink>
+                    </th>
+                    <td className="py-2.5 pr-6 text-muted-foreground">{t.tasks}</td>
+                    <td className="py-2.5 pr-6 text-muted-foreground">{t.population?.coreClusters ?? "—"}</td>
+                    <td className="py-2.5 pr-6 text-muted-foreground">{t.population?.fullTasks ?? "—"}</td>
+                    <td className="py-2.5 text-muted-foreground">{t.population?.fullClusters ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {results.runId === "wb-v2" ? (
+            <p className={`${prose} mt-4`}>
+              Headline agent scores run on the shared core sets, with identical task IDs for every provider in a track. Full sets are descriptive only and do not pick the reference provider. On wb-v2,
+              scrape and search each froze 300 full tasks (scrape: 296 live pages and four browser-verified JavaScript fixtures); two source errors on scrape and two confirmed answer-key drift exclusions on search left 298 retained tasks on each.
+            </p>
+          ) : null}
+        </Section>
+      ) : null}
 
       {V1 ? (
       <Section title="Where the answer keys come from">
@@ -142,10 +203,20 @@ export default function MethodologyPage() {
       <Section title="Controls">
         <ul className={`${prose} list-disc pl-5 marker:text-muted-foreground/50`}>
           <li>
-            <span className="text-foreground">Model alone</span>: no tool. Shows what the model already knows.
+            <span className="text-foreground">Model alone</span>: no tool. Shows what {MODEL} already knows.
+            {noneControls.length > 0 ? ` On this run: ${noneControls.map((c) => `${c.label} ${doneText(c.score)}`).join("; ")}.` : ""}
           </li>
           <li>
-            <span className="text-foreground">Correct page given</span>: the right page, fetched independently, is handed to the model. The ceiling for scrape.
+            <span className="text-foreground">Correct page given</span>: the right page, fetched independently, is handed to the model as its only tool response. The ceiling for scrape.
+            {oracleControls.length > 0
+              ? ` ${oracleControls
+                  .map((c) => {
+                    const skipped = c.tasks - c.score.tasks;
+                    const note = !V1 && skipped > 0 ? ` (${skipped} of the ${c.tasks} core pages lacked usable reference text fetched the day after the run, so ${c.score.tasks} retained core tasks were graded)` : "";
+                    return `On this run's ${c.label} core: ${doneText(c.score)}${note}.`;
+                  })
+                  .join(" ")}`
+              : ""}
           </li>
         </ul>
       </Section>
@@ -185,10 +256,23 @@ export default function MethodologyPage() {
       </Section>
 
       <Section title="Who runs it">
-        <p className={prose}>
-          {RUN_BY} Leo is on X as <Ext href={AUTHOR.sameAs[0]}>{AUTHOR.handle}</Ext>, and the tasks, grader, harness and every result row are MIT licensed on{" "}
-          <Ext href={REPO}>GitHub</Ext>, so anyone can check or rerun them.
-        </p>
+        <div className={prose}>
+          <p>
+            {RUN_BY} Leo is on X as <Ext href={AUTHOR.sameAs[0]}>{AUTHOR.handle}</Ext>. This benchmark is unrelated to ScrapeBench, a legal-compliance dataset on Hugging Face.
+          </p>
+          <p>
+            The tasks, grader, harness and published results (<Ext href={RESULTS_JSON}>results.json</Ext>
+            {V1 ? null : (
+              <>
+                {" "}and <Ext href={ROWS_JSONL}>rows.jsonl</Ext>
+              </>
+            )}
+            ) are MIT licensed on <Ext href={REPO}>GitHub</Ext>, so anyone can inspect the rules and rows or run the harness on fresh provider calls.
+            {V1
+              ? null
+              : ` A fresh run tests each API as it behaves that day; replaying the exact published ${results.runId} measurement requires the stored third-party page responses and model replay cache, which stay private because they hold full copies of third-party pages.`}
+          </p>
+        </div>
       </Section>
 
       <Section title="What was left out">
