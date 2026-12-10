@@ -61,7 +61,7 @@ export const COPY_CHANGED: Partial<Record<string, string>> = {
   [NOISE_PATH]: "2026-11-01",
   "/providers/jina": "2026-12-06",
   "/providers/firecrawl": "2026-11-27",
-  "/providers/string": "2026-11-05",
+  "/providers/string": "2026-12-10",
   "/providers/scrapfly": "2026-11-22",
   [JINA_ALTERNATIVES_PATH]: "2026-11-20",
   "/compare": "2026-11-11",

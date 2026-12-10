@@ -10,7 +10,7 @@ import { SCRAPING_APIS_POST, WEB_DATA_APIS_POST } from "@/lib/blog";
 
 export const metadata: Metadata = pageMetadata({
   title: `${providers.length} AI scraping and web data APIs, compared`,
-  description: `${providers.length} AI scraping and web data APIs, each tested by an AI agent on scrape, search, map or crawl: ${providers.map((p) => p.label).join(", ")}. Tasks done and cost per finished task for each.`,
+  description: `${providers.length} AI scraping and web data APIs, each tested by an AI agent on scrape, search, map or crawl, with tasks done and cost per finished task for each.`,
   path: "/providers",
 });
 
