@@ -446,10 +446,10 @@ function stringDepth(p: Provider): ProviderDepth | null {
   const cost: Faq = {
     question: "What does the String API cost per finished task?",
     answer: [
-      `Per finished task, String cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
-      "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
-      "The API share follows String's own billing: each billed response names its request type, priced at the Starter plan rates String's pricing page listed on October 24, 2026, and a sitemap job counts the cost String reported for it. The test account ran on free credits.",
-      `Model cost is a list-price estimate for ${MODEL}. String's pricing page has its current rates.`,
+      `Per finished task, String cost ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}.`,
+      "That is the API charges for the calls the agent's answers were replayed from plus the replay's model cost, over a track's core tasks, failed tasks included, divided by the tasks the agent finished; a repeat of a call that had already succeeded in the same task isn't counted.",
+      "The API charges follow String's own billing, at the Starter plan rates String's pricing page listed on October 24, 2026: a Fetch call is priced by the request type String's response header names (no header, no charge), a Search call at the search rate for each results page String reports (one when it reports none), and a sitemap job at the cost String reported for it. The test account ran on free credits.",
+      `Model cost is a list-price estimate for ${MODEL}. The costs have no intervals, so a small difference between providers isn't a ranking. String's pricing page has its current rates.`,
     ].join(" "),
     links: [
       { href: COST_PATH, label: "What cost per finished task means" },
@@ -460,7 +460,7 @@ function stringDepth(p: Provider): ProviderDepth | null {
   const own: Faq = {
     question: "How is this benchmark different from String's own benchmark?",
     answer: [
-      `String publishes its own benchmark, the Web Data Frontier Benchmark. When this site read it on ${dateText(BENCHMARKS_CHECKED)}, it sent 17 providers to 100 bot-protected sites and counted a pass when the response held a marker from the real page, with no confidence intervals.`,
+      `String publishes its own benchmark, the Web Data Frontier Benchmark. When this site read it on ${dateText(BENCHMARKS_CHECKED)}, it sent 17 providers to 100 bot-protected sites and counted a pass only when a successful response held a marker that appears only on the real page (an error status, a timeout or a body without the marker failed), with no confidence intervals.`,
       `This benchmark asks a different question: whether an AI agent, ${MODEL}, finished a task with String as its only tool, graded by a script, mostly on documentation pages, with a 95% interval on every score.`,
       "The sites and the pass rule differ, and the provider lists only partly overlap, so the two sets of numbers can't be compared directly.",
     ].join(" "),
