@@ -5,6 +5,7 @@ import { providerAnswer } from "@/lib/answers";
 import { JINA_TOKEN_BUDGET, PROVIDER_NOTES } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH } from "@/lib/alternatives";
+import { BENCHMARKS_CHECKED, BENCHMARKS_POST, dateText } from "@/lib/blog";
 import { COST_PATH, MODEL, NOISE_PATH } from "@/lib/site";
 
 /**
@@ -416,6 +417,65 @@ function scrapflyDepth(p: Provider): ProviderDepth | null {
   };
 }
 
+/**
+ * String, for "string api" and the String vs Firecrawl prompt (AEO scrapingbench-025): how its Fetch, Search and Sitemap
+ * APIs were called (src/adapters/string.ts, run by scripts/v2-string.mjs at default settings), what it cost per finished
+ * task, and how this benchmark differs from String's own (read on BENCHMARKS_CHECKED, as in the benchmarks post).
+ */
+function stringDepth(p: Provider): ProviderDepth | null {
+  const [first, ...others] = p.runs;
+  if (!first) return null;
+  const runs: [Run, ...Run[]] = [first, ...others];
+
+  const called: Faq = {
+    question: "How was the String API called in this benchmark?",
+    answer: [
+      "Through String's Fetch, Search and Sitemap APIs (Web Access v1) at their default settings, with no SDK and no client retries.",
+      "Scrape was one POST to /v1/fetch with the page URL, asking for Markdown, with no main-content-only or JavaScript options set; if String reported an error status for the page, the call counted as failed.",
+      "Search was one POST to /v1/search with the query, and the agent got the results up to the number it asked for, which the benchmark capped at 10, each with a title and snippet but no page text.",
+      "Map was one sitemap job per call: a POST to /v1/sitemap with the site URL, the task's section of the site as the path prefix, a page limit and a $0.12 spending cap, then the job was approved, polled until it finished and its URLs were read back, leaving out the sitemap files themselves.",
+      "Crawl wasn't run.",
+      `The agent, ${MODEL}, got the same tasks, prompt and limits as every other provider on each track. String joined the run later, so its calls ran on a later day than the other providers'.`,
+    ].join(" "),
+    links: [
+      { href: "/methodology", label: "How the benchmark works" },
+      { href: "/compare/string-vs-firecrawl", label: "String vs Firecrawl, track by track" },
+    ],
+  };
+
+  const cost: Faq = {
+    question: "What does the String API cost per finished task?",
+    answer: [
+      `Per finished task, String cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
+      "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
+      "The API share follows String's own billing: each billed response names its request type, priced at the Starter plan rates String's pricing page listed on October 24, 2026, and a sitemap job counts the cost String reported for it. The test account ran on free credits.",
+      `Model cost is a list-price estimate for ${MODEL}. String's pricing page has its current rates.`,
+    ].join(" "),
+    links: [
+      { href: COST_PATH, label: "What cost per finished task means" },
+      { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },
+    ],
+  };
+
+  const own: Faq = {
+    question: "How is this benchmark different from String's own benchmark?",
+    answer: [
+      `String publishes its own benchmark, the Web Data Frontier Benchmark. When this site read it on ${dateText(BENCHMARKS_CHECKED)}, it sent 17 providers to 100 bot-protected sites and counted a pass when the response held a marker from the real page, with no confidence intervals.`,
+      `This benchmark asks a different question: whether an AI agent, ${MODEL}, finished a task with String as its only tool, graded by a script, mostly on documentation pages, with a 95% interval on every score.`,
+      "The sites and the pass rule differ, and the provider lists only partly overlap, so the two sets of numbers can't be compared directly.",
+    ].join(" "),
+    links: [
+      { href: BENCHMARKS_POST.path, label: "Public scraping API benchmarks, side by side" },
+      { href: "https://usestring.ai/benchmark", label: "String's benchmark" },
+    ],
+  };
+
+  return {
+    description: `String's Fetch, Search and Sitemap APIs as an AI agent's tool: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${formatPct(r.agent.rate)}`))} of tasks done. How they were called, cost and caveats.`,
+    faqs: [called, cost, own],
+  };
+}
+
 const DEPTH: Partial<Record<string, (p: Provider) => ProviderDepth | null>> = {
   scrapfly: scrapflyDepth,
   tinyfish: tinyfishDepth,
@@ -424,6 +484,7 @@ const DEPTH: Partial<Record<string, (p: Provider) => ProviderDepth | null>> = {
   contextdev: contextDevDepth,
   linkup: linkupDepth,
   browserbase: browserbaseDepth,
+  string: stringDepth,
 };
 
 export const providerDepth = (p: Provider): ProviderDepth | null => DEPTH[p.id]?.(p) ?? null;
