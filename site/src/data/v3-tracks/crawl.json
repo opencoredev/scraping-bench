@@ -1,0 +1,113 @@
+{
+  "profile": "v3-tracks",
+  "track": "crawl",
+  "campaign": "20261128d",
+  "runId": "wb-v3t-crawl-20261128d-core",
+  "frozenTasks": 12,
+  "eligibleTasks": 10,
+  "scoredTasks": 10,
+  "sharedTasks": 10,
+  "agentRunsDropped": 0,
+  "agentSharedRuns": 30,
+  "excludedWindows": [],
+  "keyDriftSinceFreeze": 0,
+  "controls": {
+    "noTool": 0,
+    "correctPage": 0.8333333333333334,
+    "dropped": 2
+  },
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "note": null,
+      "tasks": 10,
+      "raw": {
+        "successes": 5,
+        "rate": 0.5
+      },
+      "rawShared": {
+        "successes": 5,
+        "tasks": 10,
+        "rate": 0.5
+      },
+      "agentShared": 0.5,
+      "agent": {
+        "perSeed": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "latencyMs": {
+        "p50": 12425.271573999955,
+        "p95": 20841.56446000001
+      },
+      "errorRate": 0,
+      "spendUsd": 0.231,
+      "ledgerUsd": 0.23099999999999998,
+      "unrecordedUsd": 0,
+      "credits": 105,
+      "calls": 10,
+      "usdPerSolvedRawTask": 0.046200000000000005
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "note": null,
+      "tasks": 10,
+      "raw": {
+        "successes": 4,
+        "rate": 0.4
+      },
+      "rawShared": {
+        "successes": 4,
+        "tasks": 10,
+        "rate": 0.4
+      },
+      "agentShared": 0.8666666666666667,
+      "agent": {
+        "perSeed": [
+          0.8,
+          0.9,
+          0.9
+        ],
+        "mean": 0.8666666666666667,
+        "min": 0.8,
+        "max": 0.9
+      },
+      "latencyMs": {
+        "p50": 12957.653738000023,
+        "p95": 29840.245270999992
+      },
+      "errorRate": 0,
+      "spendUsd": 0.515,
+      "ledgerUsd": 1.4999999999999998,
+      "unrecordedUsd": 0,
+      "credits": 103,
+      "calls": 10,
+      "usdPerSolvedRawTask": 0.12875
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "string",
+      "reason": "no crawl endpoint (fetch and sitemap only)"
+    },
+    {
+      "provider": "linkup",
+      "reason": "no crawl endpoint"
+    },
+    {
+      "provider": "tinyfish",
+      "reason": "no crawl endpoint"
+    },
+    {
+      "provider": "browserbase",
+      "reason": "no crawl endpoint"
+    }
+  ]
+}

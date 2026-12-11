@@ -2,6 +2,7 @@ import { cheapest, comparisonsWith, costText, detectedGap, leaders, listText, pa
 import type { Comparison, Provider, Run, TrackId } from "@/lib/catalog";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
+import { V2_WHEN } from "@/lib/site";
 
 /**
  * Answer-first openings for provider pages: the sentence someone searching "<provider> review" wants, built from results.json.
@@ -133,12 +134,12 @@ function referenceSentences(p: Provider): { text: string[]; comparison: Comparis
     .filter((s): s is string => s !== null)
     .join(" ");
   return {
-    text: [`Against ${ref.label}, on the same tasks: ${figures.join("; ")}. ${verdict}`],
+    text: [`Against ${ref.label} in ${V2_WHEN}, on the same tasks: ${figures.join("; ")}. ${verdict}`],
     comparison: comparisonsWith(p).find((c) => c.a.id === ref.id || c.b.id === ref.id),
   };
 }
 
-/** `summary` is what the provider did; `versus` sets it against the reference provider, when both ran a track. */
+/** `summary` is what the provider did in v2, its first sentence labelled as such; `versus` sets it against the reference provider, when both ran a track. */
 export type ProviderAnswer = { summary: [string, ...string[]]; versus: string[]; comparison: Comparison | undefined };
 
 /** The opening answer for a provider page, or null for pages that keep the default intro. */
@@ -148,7 +149,7 @@ export function providerAnswer(p: Provider): ProviderAnswer | null {
   const found = [lead, ...clearedSentences(p), ...costSentences(p, lead ? "It" : p.label)].filter((s): s is string => s !== null);
   const [first, ...rest] = found.length > 0 ? found : standingSentences(p);
   const ref = referenceSentences(p);
-  return first ? { summary: [first, ...rest], versus: ref.text, comparison: ref.comparison } : null;
+  return first ? { summary: [`In ${V2_WHEN}, ${first}`, ...rest], versus: ref.text, comparison: ref.comparison } : null;
 }
 
 /**
@@ -206,8 +207,8 @@ function leadSentences(track: Track, a: Run, b: Run): string {
   const of = (r: Run) => `${r.agent.successes} of ${r.agent.tasks}`;
   const done =
     hi.agent.successes === lo.agent.successes
-      ? `On ${lower(track)}, ${a.entry.label} and ${b.entry.label} both finished ${of(a)} tasks (${formatPct(a.agent.rate)}).`
-      : `On ${lower(track)}, ${hi.entry.label} finished ${of(hi)} tasks (${formatPct(hi.agent.rate)}) and ${lo.entry.label} ${of(lo)} (${formatPct(lo.agent.rate)}).`;
+      ? `On ${lower(track)} in ${V2_WHEN}, ${a.entry.label} and ${b.entry.label} both finished ${of(a)} tasks (${formatPct(a.agent.rate)}).`
+      : `On ${lower(track)} in ${V2_WHEN}, ${hi.entry.label} finished ${of(hi)} tasks (${formatPct(hi.agent.rate)}) and ${lo.entry.label} ${of(lo)} (${formatPct(lo.agent.rate)}).`;
   const priced = [a, b].filter((r) => r.agent.costPerSuccessUsd !== null).sort((x, y) => (x.agent.costPerSuccessUsd ?? 0) - (y.agent.costPerSuccessUsd ?? 0));
   const [cheap, dear] = priced;
   const cost =
@@ -226,7 +227,7 @@ function restSentences(pairs: readonly { track: Track; a: Run; b: Run }[]): stri
   const untested = pairs.flatMap(({ track, a, b }) => (pairGap(track, a, b).kind === "untested" && neitherDetected(track, a, b) ? [lower(track)] : []));
   const elsewhere = pairs.flatMap(({ track, a, b }) => (pairGap(track, a, b).kind === "untested" && !neitherDetected(track, a, b) ? [`On ${lower(track)}: ${pairVerdict(track, a, b)}`] : []));
   return [
-    `On the other ${pairs.length === 1 ? "track" : "tracks"} both ran, tasks done were: ${figures.join("; ")}.`,
+    `On the other ${pairs.length === 1 ? "track" : "tracks"} both ran in ${V2_WHEN}, tasks done were: ${figures.join("; ")}.`,
     tied.length > 0 ? `They finished the same number of ${listText(tied)} tasks.` : null,
     real.length > 0 ? `The ${listText(real)} ${real.length === 1 ? "gap clears" : "gaps clear"} chance.` : null,
     noise.length > 0 ? `The ${listText(noise)} ${noise.length === 1 ? "gap is" : "gaps are"} too small to rule out chance.` : null,

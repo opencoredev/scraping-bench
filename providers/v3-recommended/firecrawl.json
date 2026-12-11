@@ -1,0 +1,18 @@
+{
+  "provider": "firecrawl",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {},
+  "maxCallUsd": {
+    "usd": 0.025,
+    "note": "Same as the default lane."
+  },
+  "why": "Firecrawl's docs recommend proxy 'auto', which is already its default; no other scrape option is recommended for a single page, so this lane repeats the default request and is not run again.",
+  "conditional": [
+    "waitFor adds a fixed delay for slow pages; the docs give no recommended value"
+  ],
+  "sources": [
+    "https://docs.firecrawl.dev/features/enhanced-mode",
+    "https://docs.firecrawl.dev/api-reference/endpoint/scrape"
+  ]
+}

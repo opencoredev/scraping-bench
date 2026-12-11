@@ -5,11 +5,17 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { PICKER_PATH } from "@/lib/picker";
 import { COST_PATH } from "@/lib/cost";
 import { NOISE_PATH } from "@/lib/site";
+import { v3, V3_PATH } from "@/lib/v3";
 
-/** Every indexable path, for the sitemap, llms.txt and IndexNow. /export is left out on purpose. */
+/**
+ * Every indexable path, for the sitemap, llms.txt and IndexNow. /export is left out on purpose, and /v3 while it
+ * shows pilot data (its page is noindex until the core results replace them).
+ */
 export const indexablePaths: readonly string[] = [
   "/",
   "/v1",
+  "/v21",
+  ...(v3.phase === "core" ? [V3_PATH] : []),
   ...tracks.map((t) => `/${t.id}`),
   "/providers",
   ...providers.map((p) => `/providers/${p.slug}`),
@@ -24,6 +30,7 @@ export const indexablePaths: readonly string[] = [
   PICKER_PATH,
   NOISE_PATH,
   "/faq",
+  "/updates",
   BLOG_PATH,
   ...posts.map((p) => p.path),
 ];
@@ -41,7 +48,7 @@ export const RUN_PUBLISHED: Partial<Record<string, string>> = {
  * Pages whose copy changed after the run they show, with the date of that change (YYYY-MM-DD).
  * The sitemap uses the later of this and the run date, so lastmod tracks real content changes.
  */
-export const COPY_CHANGED: Partial<Record<string, string>> = {
+const COPY_EDITS: Partial<Record<string, string>> = {
   "/": "2026-11-17",
   "/map": "2026-12-02",
   "/v1": "2026-10-29",
@@ -88,4 +95,20 @@ export const COPY_CHANGED: Partial<Record<string, string>> = {
   "/providers": "2026-11-23",
   [BLOG_PATH]: "2026-11-19",
   ...Object.fromEntries(posts.map((p) => [p.path, p.modified])),
+};
+
+// Every page built from v2 labelled its figures v2 and gained the v3.1 scrape line on this date; the home page, /v1, /v21 and /v3 keep their own.
+const V2_LABELLED = "2026-11-25";
+
+export const COPY_CHANGED: Partial<Record<string, string>> = {
+  ...COPY_EDITS,
+  // Each page keeps the later of its own copy date and the v2 relabel, so a later edit is never dated back.
+  ...Object.fromEntries(
+    indexablePaths
+      .filter((p) => !["/", "/v1", "/v21", V3_PATH].includes(p))
+      .map((p) => {
+        const own = COPY_EDITS[p];
+        return [p, own !== undefined && own > V2_LABELLED ? own : V2_LABELLED];
+      }),
+  ),
 };

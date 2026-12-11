@@ -14,7 +14,8 @@ import { scrapfly } from './scrapfly.ts';
 import { you } from './you.ts';
 import { browserbase } from './browserbase.ts';
 import { string } from './string.ts';
-export const adapters: Readonly<Record<ProviderId, Adapter>> = { contextdev, firecrawl, tinyfish, exa, tavily, parallel, jina, spider, linkup, perplexity, brightdata, scrapfly, browserbase, you, string };
+import { enforceScrapeLane } from './lanes.ts';
+export const adapters: Readonly<Record<ProviderId, Adapter>> = { contextdev, firecrawl, tinyfish, exa, tavily, parallel, jina, spider, linkup, perplexity, brightdata: enforceScrapeLane(brightdata), scrapfly, browserbase, you: enforceScrapeLane(you), string };
 export const registry = adapters;
 export const providerIds = Object.keys(adapters);
 export const requiredEnv: Readonly<Record<ProviderId, readonly string[]>> = {

@@ -1,0 +1,140 @@
+[
+  {
+    "provider": "firecrawl",
+    "at": "2026-11-09T13:02:33.846Z",
+    "data": {
+      "data": {
+        "remainingCredits": 1000
+      }
+    }
+  },
+  {
+    "provider": "linkup",
+    "at": "2026-11-09T13:02:34.090Z",
+    "data": {
+      "balance": 15.797
+    }
+  },
+  {
+    "provider": "tinyfish",
+    "at": "2026-11-09T13:02:34.548Z",
+    "data": {
+      "available_balance": "3.6",
+      "rates": {
+        "meters": [
+          {
+            "label": "TinyFish Agent",
+            "unit_amount": "0.016",
+            "per": "step"
+          },
+          {
+            "label": "TinyFish Answer",
+            "unit_amount": "0",
+            "per": "answer"
+          },
+          {
+            "label": "TinyFish Browser",
+            "unit_amount": "0.002",
+            "per": "minute"
+          },
+          {
+            "label": "TinyFish Enrich (Company_profile)",
+            "unit_amount": "0",
+            "per": "unit"
+          },
+          {
+            "label": "TinyFish Fetch (Builder)",
+            "unit_amount": "0.001",
+            "per": "url"
+          },
+          {
+            "label": "TinyFish Fetch (Hobby)",
+            "unit_amount": "0",
+            "per": "url"
+          },
+          {
+            "label": "TinyFish Monitor",
+            "unit_amount": "0.005",
+            "per": "run"
+          },
+          {
+            "label": "TinyFish Research (Deep)",
+            "unit_amount": "2",
+            "per": "run"
+          },
+          {
+            "label": "TinyFish Research (Max)",
+            "unit_amount": "3",
+            "per": "run"
+          },
+          {
+            "label": "TinyFish Router",
+            "unit_amount": "0",
+            "per": "unit"
+          },
+          {
+            "label": "TinyFish Search (Builder)",
+            "unit_amount": "0.005",
+            "per": "query"
+          },
+          {
+            "label": "TinyFish Search (Hobby)",
+            "unit_amount": "0",
+            "per": "query"
+          },
+          {
+            "label": "TinyFish Set",
+            "unit_amount": "0.1",
+            "per": "row"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "provider": "spider",
+    "at": "2026-11-09T13:02:34.737Z",
+    "data": {
+      "data": {
+        "credits": 1133.126072
+      }
+    }
+  },
+  {
+    "provider": "scrapfly",
+    "at": "2026-11-09T13:02:35.255Z",
+    "data": {
+      "subscription": {
+        "usage": {
+          "scrape": {
+            "remaining": 41
+          }
+        }
+      }
+    }
+  },
+  {
+    "provider": "you",
+    "at": "2026-11-09T13:02:35.255Z",
+    "error": "Not measured: owner cancelled further You.com API calls after collected campaign rows; no final probe performed."
+  },
+  {
+    "provider": "contextdev",
+    "at": "2026-11-09T13:02:35.971Z",
+    "data": {
+      "key_metadata": {
+        "credits_consumed": 1,
+        "credits_remaining": 61727
+      }
+    }
+  },
+  {
+    "provider": "jina",
+    "at": "2026-11-09T13:02:36.375Z",
+    "data": {
+      "data": {
+        "balanceLeft": 1222703
+      }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { Byline, FaqJsonLd, FaqList, KindKey, KindLabel, OtherPosts, Prose, ScrollHint, SourceList } from "@/components/site/post";
 import { BLOG_PATH, SCRAPING_APIS_POST as POST, WEB_DATA_APIS_POST, blogPostingJsonLd, numberWord } from "@/lib/blog";
 import { cheapest, costText, doneText, intervalText, listText, providerById } from "@/lib/catalog";
@@ -26,7 +26,8 @@ import {
 } from "@/lib/guides";
 import type { Source } from "@/lib/guides";
 import { ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
-import { MODEL, NOISE_PATH, REPO, SITE_URL, pageMetadata } from "@/lib/site";
+import { MODEL, NOISE_PATH, REPO, SITE_URL, V2_TAG, V2_WHEN, V3_NAME, V3_SUMMARY, pageMetadata } from "@/lib/site";
+import { V3_PATH } from "@/lib/v3";
 
 const IMAGE = "/og/scrape.png";
 
@@ -43,7 +44,7 @@ const below = scrapingPicks.filter(belowTop);
 function shortAnswer(): string[] {
   const counts = listText(scrapeTopGroup.map((r) => `${r.agent.successes}`));
   return [
-    `${names(scrapeTopGroup)} finished the most scrape tasks in our benchmark: ${counts} of ${t.tasks}. Their gaps to ${leader?.entry.label} are too small to rule out chance, so read them as one top group rather than a ranking.`,
+    `${names(scrapeTopGroup)} finished the most scrape tasks in our ${V2_WHEN} benchmark: ${counts} of ${t.tasks}. Their gaps to ${leader?.entry.label} are too small to rule out chance, so read them as one top group rather than a ranking.`,
     `${names(below)} complete the seven. Each finished clearly fewer tasks than ${leader?.entry.label}. What each adds is search on the same key (Linkup), the widest set of endpoints (Firecrawl) or a free tier (TinyFish).`,
     `List prices spread far wider than the results. At each vendor's entry price, 1,000 plain page fetches run from $0 (TinyFish, up to 1,000 a day) to $3.80 (Firecrawl's Hobby plan).`,
   ];
@@ -57,12 +58,15 @@ const cheapestPick = scrapingPicks
 const faqs: Faq[] = [
   {
     question: "What is the best web scraping API in 2026?",
-    answer: `On scrapingbench's ${t.tasks} scrape tasks, graded by script with ${MODEL} as the agent, ${leader?.entry.label} finished the most, ${leader ? doneText(leader.agent) : ""}. ${names(scrapeTopGroup.slice(1))} were close enough that the gaps could be chance, so any of the ${numberWord(scrapeTopGroup.length)} is a defensible pick on measured results. The tasks are mostly documentation pages, so this says little about sites that block bots.`,
-    links: [{ href: "/scrape", label: "All scrape results" }],
+    answer: `${V3_SUMMARY} On scrapingbench's ${t.tasks} ${V2_WHEN} scrape tasks, graded by script with ${MODEL} as the agent, ${leader?.entry.label} finished the most, ${leader ? doneText(leader.agent) : ""}. ${names(scrapeTopGroup.slice(1))} were close enough that the gaps could be chance, so any of the ${numberWord(scrapeTopGroup.length)} is a defensible pick on measured results. The tasks are mostly documentation pages, so this says little about sites that block bots.`,
+    links: [
+      { href: V3_PATH, label: `${V3_NAME} scrape results` },
+      { href: "/scrape", label: "All scrape results" },
+    ],
   },
   {
     question: "Which web scraping API is cheapest?",
-    answer: `Per finished task, counting API and model spend, ${cheapestRun ? `${cheapestRun.entry.label} cost the least at ${costText(cheapestRun.agent)}. ${zeroApiCaveat([cheapestRun])}` : ""}${cheapestPick ? ` Among APIs that charged for calls, ${cheapestPick.entry.label} cost the least at ${costText(cheapestPick.agent)}.` : ""} By list price per page, TinyFish's Fetch API is free up to 1,000 URLs a day, and Spider, Scrapfly's basic request and String's standard fetch cost well under a dollar per 1,000 pages.`,
+    answer: `Per finished task in ${V2_WHEN}, counting API and model spend, ${cheapestRun ? `${cheapestRun.entry.label} cost the least at ${costText(cheapestRun.agent)}. ${zeroApiCaveat([cheapestRun])}` : ""}${cheapestPick ? ` Among APIs that charged for calls, ${cheapestPick.entry.label} cost the least at ${costText(cheapestPick.agent)}.` : ""} By list price per page, TinyFish's Fetch API is free up to 1,000 URLs a day, and Spider, Scrapfly's basic request and String's standard fetch cost well under a dollar per 1,000 pages.`,
     links: [{ href: COST_PATH, label: "What cost per finished task means" }],
   },
   {
@@ -94,7 +98,7 @@ function GlanceTable() {
   return (
     <>
       <ScrollHint />
-      <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[760px] text-left text-sm tabular-nums">
         <caption className="sr-only">The seven web scraping APIs: measured scrape results and list price per 1,000 plain fetches</caption>
         <thead className="text-xs text-muted-foreground">
@@ -161,13 +165,17 @@ export default function BestWebScrapingApisPage() {
         {rest.map((s) => (
           <p key={s}>{s}</p>
         ))}
+        <V2Notice />
+        <p>
+          {V3_SUMMARY} <TextLink href={V3_PATH}>All {V3_NAME} results</TextLink>
+        </p>
       </PageIntro>
       <div className="max-w-prose pb-8">
         <p className="pb-2 text-xs text-muted-foreground">Paragraphs below are marked by where their facts come from:</p>
         <KindKey />
       </div>
 
-      <Section title="The seven at a glance" note={`${t.tasks} scrape tasks, one agent, same limits`}>
+      <Section title="The seven at a glance" note={`${V2_TAG} · ${t.tasks} scrape tasks, one agent, same limits`}>
         <GlanceTable />
         <div className="mt-5">
           <Prose>
@@ -189,7 +197,7 @@ export default function BestWebScrapingApisPage() {
         const copy = scrapingCopy(r);
         const p = providerById(r.entry.id);
         return (
-          <Section key={r.entry.id} id={p?.slug} title={`${i + 1}. ${r.entry.label}`} note={belowTop(r) ? "below the top group" : "top group"}>
+          <Section key={r.entry.id} id={p?.slug} title={`${i + 1}. ${r.entry.label}`} note={`${V2_TAG} · ${belowTop(r) ? "below the top group" : "top group"}`}>
             <Prose>
               <p className="text-foreground">{copy.what}</p>
               <p>

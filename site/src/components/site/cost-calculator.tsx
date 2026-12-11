@@ -28,11 +28,11 @@ function parseTasks(text: string): number | null {
 
 function TrackTable({ track, tasks }: { track: CalculatorTrack; tasks: number }) {
   return (
-    <section id={track.id} className="scroll-mt-6 border-t border-border py-10">
+    <section id={track.id} className="scroll-mt-6 pt-10">
       <h2 className="text-base font-medium">
         {track.label} <span className="ml-1 text-sm font-normal text-muted-foreground">{`${track.tasks} tasks · ${track.what}`}</span>
       </h2>
-      <div className="relative mt-5 -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <div className="surface relative mt-5 overflow-x-auto px-4 py-2 sm:px-6">
         <table className="w-full min-w-[620px] table-fixed text-left text-sm tabular-nums">
           <caption className="sr-only">{`${track.label}: monthly cost at ${count(tasks)} finished tasks, lowest first`}</caption>
           <thead className="text-xs text-muted-foreground">
@@ -68,7 +68,7 @@ function TrackTable({ track, tasks }: { track: CalculatorTrack; tasks: number })
       </div>
       {track.caveat ? <p className="mt-4 max-w-prose text-xs text-pretty text-muted-foreground">* {track.caveat}</p> : null}
       <p className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground">
-        <Link href={`/${track.id}`} className="text-foreground underline decoration-foreground/30 underline-offset-[3px] hover:decoration-foreground">
+        <Link href={`/${track.id}`} className="text-foreground underline decoration-neutral-6 decoration-dotted underline-offset-4 hover:decoration-foreground">
           {`All ${track.label.toLowerCase()} results, and which gaps are real`}
         </Link>
       </p>
@@ -107,19 +107,22 @@ export function CostCalculator({ tracks }: { tracks: readonly CalculatorTrack[] 
             }}
             aria-invalid={invalid}
             aria-describedby={`${inputId}-hint`}
-            className="h-9 w-36 rounded-md border border-border bg-background px-3 text-sm tabular-nums text-foreground outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="surface focus-ring h-11 w-36 px-3 text-sm tabular-nums text-foreground"
           />
-          {PRESETS.map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => update(count(n))}
-              aria-pressed={tasks === n}
-              className={`h-9 rounded-md border px-3 text-sm tabular-nums ${tasks === n ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
-            >
-              {count(n)}
-            </button>
-          ))}
+          <div className="surface inline-flex max-w-full gap-1 overflow-x-auto p-1 [scrollbar-width:none]">
+            {PRESETS.map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => update(count(n))}
+                aria-pressed={tasks === n}
+                className={`focus-ring flex h-9 shrink-0 items-center gap-2 rounded-[0.4rem] px-2.5 text-sm tabular-nums whitespace-nowrap sm:px-3 ${tasks === n ? "bg-neutral-3 text-foreground" : "text-neutral-7 hover:text-foreground"}`}
+              >
+                {tasks === n ? <span aria-hidden className="size-1.5 rounded-full bg-brand" /> : null}
+                {count(n)}
+              </button>
+            ))}
+          </div>
         </div>
         <p id={`${inputId}-hint`} role="status" aria-live="polite" className="mt-2 text-xs text-muted-foreground">
           {invalid

@@ -1,0 +1,16 @@
+{
+  "provider": "tinyfish",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {},
+  "maxCallUsd": {
+    "usd": 0.001,
+    "note": "Same as the default lane."
+  },
+  "why": "TinyFish Fetch renders JavaScript-heavy pages when needed and documents no rendering or stealth option; ttl 0 (a live fetch) is already sent on the default lane as the matrix's cache setting.",
+  "conditional": [],
+  "sources": [
+    "https://docs.tinyfish.ai/tinyfetch.md",
+    "https://docs.tinyfish.ai/fetch-api/reference"
+  ]
+}

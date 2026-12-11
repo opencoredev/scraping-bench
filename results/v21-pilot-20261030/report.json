@@ -1,0 +1,1428 @@
+{
+  "formatVersion": 2,
+  "version": "v2.1",
+  "scoreboard": "expansion-only; not merged into the legacy four-track score",
+  "generatedAt": "2026-10-30T05:15:49.029Z",
+  "inputs": {
+    "tasksSha256": "cb43746e26cf77b9ca7c20435bb4cc2ac7e554aa2ae7ccc960d8eb198da8e1e4",
+    "outcomesSha256": "1aaec8ac45699dde7a7d0baa805f03bf0a2c6155c081787b9ca66caf188907ba",
+    "liveRegistry": "queried",
+    "cohort": {
+      "source": {
+        "kind": "manifest"
+      },
+      "cohort": {
+        "kind": "expected",
+        "units": [
+          {
+            "taskId": "pilot-example-com",
+            "provider": "string",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "string",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "firecrawl",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "firecrawl",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "contextdev",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "contextdev",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "tinyfish",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "tinyfish",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "spider",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "spider",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "linkup",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "linkup",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "scrapfly",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "browserbase",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "browserbase",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "jina",
+            "lane": "default",
+            "evaluation": {
+              "kind": "raw"
+            }
+          },
+          {
+            "taskId": "pilot-example-com",
+            "provider": "jina",
+            "lane": "tuned",
+            "evaluation": {
+              "kind": "raw"
+            }
+          }
+        ]
+      }
+    },
+    "attemptPolicy": {
+      "kind": "reject-duplicates"
+    },
+    "evaluationAssumption": {
+      "kind": "none"
+    }
+  },
+  "accounting": {
+    "kind": "valid",
+    "policy": {
+      "kind": "reject-duplicates"
+    },
+    "coverage": {
+      "kind": "expected",
+      "expectedUnits": 17,
+      "submittedUnits": 17,
+      "missingUnits": 0
+    },
+    "units": [
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "string",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 1,
+          "startedAt": "2026-10-30T04:42:32.178Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "string",
+          "lane": "default",
+          "verdict": "pass",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": true,
+              "note": "exact-h1: \"Example Domain\""
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "exact-h1",
+            "expectedH1At": null,
+            "estimatedTokens": 44,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9772727272727273,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 1,
+            "signalsExpected": 1,
+            "tokensPerSignal": 44
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "string",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 6,
+          "startedAt": "2026-10-30T04:42:33.178Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "string",
+          "lane": "tuned",
+          "verdict": "pass",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": true,
+              "note": "exact-h1: \"Example Domain\""
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "exact-h1",
+            "expectedH1At": null,
+            "estimatedTokens": 244,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9344262295081968,
+            "navLineShare": 0.125,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 1,
+            "signalsExpected": 1,
+            "tokensPerSignal": 244
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "firecrawl",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 0,
+          "startedAt": "2026-10-30T04:42:32.207Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "firecrawl",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "firecrawl",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 16,
+          "startedAt": "2026-10-30T04:42:39.208Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "firecrawl",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "contextdev",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 2,
+          "startedAt": "2026-10-30T04:42:32.214Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "contextdev",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "contextdev",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 5,
+          "startedAt": "2026-10-30T04:42:33.214Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "contextdev",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "tinyfish",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 3,
+          "startedAt": "2026-10-30T04:42:32.218Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "tinyfish",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 39,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "tinyfish",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 4,
+          "startedAt": "2026-10-30T04:42:33.218Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "tinyfish",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 39,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "spider",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 12,
+          "startedAt": "2026-10-30T04:42:33.569Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "spider",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 43,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 1,
+            "signalsExpected": 1,
+            "tokensPerSignal": 43
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "spider",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 15,
+          "startedAt": "2026-10-30T04:42:37.241Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "spider",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 242,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9421487603305785,
+            "navLineShare": 0.125,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 1,
+            "signalsExpected": 1,
+            "tokensPerSignal": 242
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "linkup",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 7,
+          "startedAt": "2026-10-30T04:42:34.325Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "linkup",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 39,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "linkup",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 8,
+          "startedAt": "2026-10-30T04:42:35.326Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "linkup",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "scrapfly",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 10,
+          "startedAt": "2026-10-30T04:42:34.402Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "scrapfly",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 44,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9772727272727273,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 1,
+            "signalsExpected": 1,
+            "tokensPerSignal": 44
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "browserbase",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 9,
+          "startedAt": "2026-10-30T04:42:35.688Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "browserbase",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 39,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "browserbase",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 11,
+          "startedAt": "2026-10-30T04:42:36.688Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "browserbase",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 39,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 1,
+            "navLineShare": 0,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "jina",
+          "lane": "default",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 13,
+          "startedAt": "2026-10-30T04:42:36.769Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "jina",
+          "lane": "default",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      },
+      {
+        "kind": "submitted",
+        "unit": {
+          "taskId": "pilot-example-com",
+          "provider": "jina",
+          "lane": "tuned",
+          "evaluation": {
+            "kind": "raw"
+          }
+        },
+        "attempt": {
+          "sourceRow": 14,
+          "startedAt": "2026-10-30T04:42:37.769Z"
+        },
+        "judgement": {
+          "taskId": "pilot-example-com",
+          "kind": "markdown-structure",
+          "provider": "jina",
+          "lane": "tuned",
+          "verdict": "fail",
+          "checks": [
+            {
+              "name": "markdown-h1",
+              "pass": false,
+              "note": "missing: null"
+            }
+          ],
+          "metrics": {
+            "headingFidelity": "missing",
+            "expectedH1At": null,
+            "estimatedTokens": 240,
+            "estimator": "ceil(chars/4) heuristic; not a tokenizer count",
+            "contentTokenShare": 0.9333333333333333,
+            "navLineShare": 0.14285714285714285,
+            "boilerplateLineShare": 0,
+            "duplicateLineShare": 0,
+            "signalsFound": 0,
+            "signalsExpected": 1,
+            "tokensPerSignal": null
+          }
+        }
+      }
+    ],
+    "excluded": [],
+    "counts": {
+      "markdown-structure": {
+        "pass": 2,
+        "fail": 15
+      }
+    },
+    "statusUnverified": 0,
+    "latency": [
+      {
+        "provider": "browserbase",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 526.780432,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 520.9449910000003,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "browserbase",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 308.9619190000003,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 206.49096399999962,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "contextdev",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 643.018302,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 632.386406,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "contextdev",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 1109.559129,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 1106.4604679999998,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "firecrawl",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 407.72900799999996,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 400.764819,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "firecrawl",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 3717.4381790000007,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 3715.5829000000003,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "jina",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 526.89642,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 523.6357360000002,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "jina",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 947.4217719999997,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 942.3635269999995,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "linkup",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 418.47135100000014,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 416.36827700000003,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "linkup",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 359.28222400000004,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 357.0540369999999,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "scrapfly",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 2365.1251250000005,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 2360.564724,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "spider",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 3670.000914,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 1362.6536890000002,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "spider",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 2092.999258,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 158.57580700000017,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "string",
+        "lane": "default",
+        "executionPath": "http",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 652.949875,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 647.9886819999999,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "string",
+        "lane": "tuned",
+        "executionPath": "browser",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 1222.0938239999998,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 1219.860406,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "tinyfish",
+        "lane": "default",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 903.709257,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 900.675589,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      },
+      {
+        "provider": "tinyfish",
+        "lane": "tuned",
+        "executionPath": "unknown",
+        "calls": 1,
+        "completed": 1,
+        "timeouts": 0,
+        "errors": 0,
+        "totalMs": {
+          "n": 1,
+          "p50": 344.48543900000004,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstByteMs": {
+          "n": 1,
+          "p50": 341.8489259999999,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=1 < 20"
+        },
+        "firstContentEventMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "estimator": "nearest-rank over completed calls; timeouts and errors counted separately, not as samples",
+          "note": "p95 withheld: n=0 < 20"
+        },
+        "ttftUnavailable": 0
+      }
+    ]
+  }
+}

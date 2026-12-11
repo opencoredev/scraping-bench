@@ -1,0 +1,1 @@
+Superseded by 20261109e (2026-11-09): 8be06b9 gated Browserbase redirect reporting to v3 and pinned Bluesky publication dates to createdAt, changing the implementation hash. Same seed, byte-identical core and pilot task files.

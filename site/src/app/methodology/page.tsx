@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Breadcrumbs, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
 import { doneText, providers, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
-import { AUTHOR, COST_PATH, MODEL, NOISE_PATH, REPO, RESULTS_JSON, notTestedText, pageMetadata } from "@/lib/site";
+import { DRIFT, KEYS_FROZEN, MISSES, RAW_VS_AGENT, RENDERING, SCOPE, STRUCTURE, TUNED_V21 } from "@/lib/scope";
+import { AUTHOR, COST_PATH, MODEL, NOISE_PATH, REPO, RESULTS_JSON, V2_WHEN, V3_JSON, V3_NAME, notTestedText, pageMetadata } from "@/lib/site";
+import { V3_PATH, v3 } from "@/lib/v3";
 import { RUN_BY } from "@/lib/notes";
 import { BENCHMARKS_POST } from "@/lib/blog";
 
@@ -16,7 +18,7 @@ const ROWS_JSONL = `${REPO}/blob/main/results/measure-v2-string/rows.jsonl`;
 
 export const metadata: Metadata = pageMetadata({
   title: "How scraping-bench grades web data APIs",
-  description: `How scrapingbench grades ${providers.length} web data APIs with ${MODEL}: script-checked JSON answers, controls, task sets, and site-clustered 95% confidence intervals.`,
+  description: `How ${V2_WHEN} graded ${providers.length} web data APIs with ${MODEL}: script-checked JSON answers, controls, task sets, and site-clustered 95% confidence intervals.`,
   path: "/methodology",
 });
 
@@ -58,12 +60,29 @@ export default function MethodologyPage() {
       <PageIntro title="How scraping-bench grades">
         <p>Every task is pass or fail, and a script decides it. {MODEL} only does the task; no model grades anything.</p>
         <p>
-          This {V1 ? "v1" : "v2"} run tests {providers.length} web data APIs across {tracks.length} tracks ({tracks.map((t) => `${t.label.toLowerCase()} ${t.tasks}`).join(", ")} core tasks);{" "}
+          This page describes {V2_WHEN}, across scrape, search, map and crawl, and its figures are from that run. {V3_NAME} scrape uses real pages checked against each site&apos;s live API, scored
+          with no model (raw mode) and with one (agent mode); its design is on the <TextLink href={V3_PATH}>{V3_NAME} page</TextLink>.
+        </p>
+        <p>
+          The {V2_WHEN} run tested {providers.length} web data APIs across {tracks.length} tracks ({tracks.map((t) => `${t.label.toLowerCase()} ${t.tasks}`).join(", ")} core tasks);{" "}
           {gapCount === 0
             ? "no gap between providers rules out chance."
             : `${gapCount} ${gapCount === 1 ? "gap rules" : "gaps rule"} out chance on a 95% site-clustered bootstrap interval.`}
         </p>
       </PageIntro>
+
+      {V1 ? null : (
+        <Section title="What v2 tests" id="scope" note="docs content and registry facts, not anti-bot or JavaScript apps">
+          <div className={prose}>
+            <p>{SCOPE.tests}</p>
+            <p>{SCOPE.excludes}</p>
+            <p>{SCOPE.js}</p>
+            <p>
+              The scope and examples below are written up in <Ext href={`${REPO}/blob/main/docs/SCOPE-v2.md`}>SCOPE-v2.md</Ext>.
+            </p>
+          </div>
+        </Section>
+      )}
 
       <Section title="One task">
         <ol className={`${prose} list-decimal pl-5 marker:text-muted-foreground/60`}>
@@ -71,7 +90,7 @@ export default function MethodologyPage() {
             The model gets the task, one tool and the same prompt for every provider. The tool is {tracks.map((t, i) => (
               <span key={t.id}>
                 {i > 0 ? (i === tracks.length - 1 ? " or " : ", ") : ""}
-                <code className="font-mono text-[13px] text-foreground">{TOOLS[t.id]}</code>
+                <code className="font-mono text-sm text-foreground">{TOOLS[t.id]}</code>
               </span>
             ))}
             , and the provider behind it is the only thing that changes.
@@ -97,7 +116,7 @@ export default function MethodologyPage() {
       </Section>
 
       <Section title="What counts as a match" note="formatting is forgiven; values are not">
-        <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="text-xs text-muted-foreground">
               <tr className="border-b border-border">
@@ -122,7 +141,7 @@ export default function MethodologyPage() {
 
       {!V1 && withPopulation.length > 0 ? (
         <Section title="Task sets" note="headline scores use identical core IDs">
-          <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+          <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
             <table className="w-full min-w-[520px] text-left text-sm tabular-nums">
               <thead className="text-xs text-muted-foreground">
                 <tr className="border-b border-border">
@@ -204,7 +223,7 @@ export default function MethodologyPage() {
         <ul className={`${prose} list-disc pl-5 marker:text-muted-foreground/50`}>
           <li>
             <span className="text-foreground">Model alone</span>: no tool. Shows what {MODEL} already knows.
-            {noneControls.length > 0 ? ` On this run: ${noneControls.map((c) => `${c.label} ${doneText(c.score)}`).join("; ")}.` : ""}
+            {noneControls.length > 0 ? ` In ${V2_WHEN}: ${noneControls.map((c) => `${c.label} ${doneText(c.score)}`).join("; ")}.` : ""}
           </li>
           <li>
             <span className="text-foreground">Correct page given</span>: the right page, fetched independently, is handed to the model as its only tool response. The ceiling for scrape.
@@ -213,7 +232,7 @@ export default function MethodologyPage() {
                   .map((c) => {
                     const skipped = c.tasks - c.score.tasks;
                     const note = !V1 && skipped > 0 ? ` (${skipped} of the ${c.tasks} core pages lacked usable reference text fetched the day after the run, so ${c.score.tasks} retained core tasks were graded)` : "";
-                    return `On this run's ${c.label} core: ${doneText(c.score)}${note}.`;
+                    return `In ${V2_WHEN}, ${c.label} core: ${doneText(c.score)}${note}.`;
                   })
                   .join(" ")}`
               : ""}
@@ -242,6 +261,72 @@ export default function MethodologyPage() {
           )}
         </ul>
       </Section>
+
+      {V1 ? null : (
+        <>
+          <Section title="Answer present, answer extracted" id="raw-vs-agent" note="the raw check and the agent score ask different questions">
+            <div className={prose}>
+              <p>{RAW_VS_AGENT}</p>
+              <p>Four of String&apos;s v2 scrape misses show both cases:</p>
+            </div>
+            <div className="surface relative mt-5 overflow-x-auto px-4 py-2 sm:px-6">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="text-xs text-muted-foreground">
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-2 pr-4 font-normal">Page</th>
+                    <th scope="col" className="py-2 pr-4 font-normal">Key</th>
+                    <th scope="col" className="py-2 pr-4 font-normal">{MODEL} answered</th>
+                    <th scope="col" className="py-2 font-normal">Raw check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MISSES.map((m) => (
+                    <tr key={m.taskId} className="border-b border-border/60 align-top">
+                      <th scope="row" className="py-2.5 pr-4 font-medium">
+                        {m.site}
+                        <span className="mt-0.5 block max-w-[220px] font-mono text-xs font-normal break-all text-muted-foreground">{m.page}</span>
+                      </th>
+                      <td className="py-2.5 pr-4">
+                        <span className="text-muted-foreground">{m.field === "heading" ? "First H1" : m.field}:</span> {m.expected}
+                      </td>
+                      <td className="py-2.5 pr-4">
+                        {m.got ?? <span className="text-muted-foreground">nothing</span>}
+                        <span className="mt-0.5 block text-xs text-muted-foreground">{m.why}</span>
+                      </td>
+                      <td className="py-2.5 whitespace-nowrap">{m.raw ? "Found" : "Not found"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className={`${prose} mt-4`}>
+              <p>
+                On the first two pages the answer was in the response, so the raw check passed, and the model still picked the wrong line. On the JavaScript pages the value never arrived, so both failed. {STRUCTURE}
+              </p>
+            </div>
+          </Section>
+
+          <Section title="Answer keys and the live web" id="drift" note={`keys frozen ${KEYS_FROZEN}`}>
+            <div className={prose}>
+              <p>
+                v2 runs on live pages, and live pages change. Every key is frozen before the run and every provider is graded against the frozen key, so a provider that runs later can be right on the day and still fail.
+              </p>
+              <p>
+                <span className="text-foreground">{DRIFT.task}</span> (frozen key {DRIFT.frozen}, String&apos;s answer {DRIFT.got}). {DRIFT.text}
+              </p>
+            </div>
+          </Section>
+
+          <Section title="Default settings" id="rendering" note="what the provider returns without tuning">
+            <div className={prose}>
+              <p>{RENDERING}</p>
+              <p>
+                {TUNED_V21} <TextLink href="/v21">See the v2.1 live campaign</TextLink>.
+              </p>
+            </div>
+          </Section>
+        </>
+      )}
 
       <Section title="When a gap counts">
         <p className={prose}>
@@ -286,7 +371,7 @@ export default function MethodologyPage() {
           One client location.{V1 ? " Free plans, so rate limits show up in time and errors. Scrape has only two site clusters." : ""} The model and its settings are part of what is measured, so these are not pure
           vendor scores.{V1 ? "" : " The rules every v2 number is measured by are in "}
           {V1 ? null : <Ext href={`${REPO}/blob/main/docs/MEASURE-v2.md`}>MEASURE-v2.md</Ext>}
-          {V1 ? "" : "."} The full list is in <Ext href={`${REPO}/blob/main/docs/FINDINGS.md`}>FINDINGS.md</Ext>. Every number on this site comes from <Ext href={RESULTS_JSON}>results.json</Ext>, run {results.runId}.
+          {V1 ? "" : "."} The full list is in <Ext href={`${REPO}/blob/main/docs/FINDINGS.md`}>FINDINGS.md</Ext>. Every v2 number on this site comes from <Ext href={RESULTS_JSON}>results.json</Ext>, run {results.runId}, and every {V3_NAME} number from <Ext href={V3_JSON}>v3.json</Ext>, run {v3.runId}.
         </p>
       </Section>
     </PageShell>

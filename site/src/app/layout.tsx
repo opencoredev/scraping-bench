@@ -1,20 +1,11 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AUTHOR, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+// Geist and Geist Mono, the typefaces AI Sandbox Bench uses, so the two benches read as siblings. Both OFL-1.1 (fonts/Geist-OFL.txt).
+const geist = localFont({ src: "./fonts/Geist-Variable.woff2", variable: "--font-geist", weight: "100 900", display: "swap" });
+const geistMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-geist-mono", weight: "100 900", display: "swap" });
 
 // Excalidraw's own fonts, for the hand-drawn diagrams: Excalifont (Latin subset) and Cascadia Code. Both OFL-1.1.
 // Not preloaded: only the diagrams use them, so other pages never download them and the home page fetches them when a diagram renders.
@@ -32,10 +23,13 @@ export const metadata: Metadata = {
   verification: { other: { "msvalidate.01": "1E50C0153B0B411BB1AF8CDFBEB1DCD9" } },
 };
 
+// Dark browser chrome too (scrollbars, overscroll, the phone status bar), in the page's own black.
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#000000" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The page is a dark plate by design, so the dark tokens always apply.
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${excalifont.variable} ${cascadia.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${excalifont.variable} ${cascadia.variable} dark h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

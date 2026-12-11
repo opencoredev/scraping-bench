@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TrackView } from "@/components/bench/bench-page";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { ScoreTable } from "@/components/site/score-table";
 import { cheapest, comparisonsOn, costText, fastest, leaders, listText, providerById, rankedRuns, runOn, timeText, standingText, trackById, tracks } from "@/lib/catalog";
 import { ALTERNATIVES_PAGES } from "@/lib/alternatives";
@@ -11,7 +11,8 @@ import { TRACK_ONLY_FAQS, faqs, notTestedFaq, zeroApiCaveat } from "@/lib/faq";
 import { TRACK_NOTES, TRACK_SEO, TRACK_TOPIC } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
-import { NOT_TESTED, SITE_URL, pageMetadata } from "@/lib/site";
+import { NOT_TESTED, SITE_URL, V2_TAG, V2_WHEN, V3_DAY, V3_NAME, V3_RANKED_IDS, V3_SUMMARY, pageMetadata, v3BoardTop } from "@/lib/site";
+import { V3_PATH } from "@/lib/v3";
 import { postsFor } from "@/lib/blog";
 import { CALCULATOR_PATH, calculatorTracks } from "@/lib/calculator";
 import { PICKER_PATH } from "@/lib/picker";
@@ -38,8 +39,8 @@ export async function generateMetadata({ params }: PageProps<"/[track]">): Promi
   const track = await trackOf(params);
   const runs = rankedRuns(track);
   return pageMetadata({
-    title: TRACK_SEO[track.id]?.title(runs.length) ?? `${track.label} benchmark: ${runs.length} ${TRACK_TOPIC[track.id]}s for AI agents`,
-    description: `${runs.length} ${TRACK_SEO[track.id] ? `${TRACK_TOPIC[track.id]}s` : "providers"} on ${track.tasks} ${track.label.toLowerCase()} tasks with the same model and limits: ${runs
+    title: TRACK_SEO[track.id]?.title(runs.length) ?? (track.id === "scrape" ? `Web scraping API benchmark: ${V3_RANKED_IDS.length} APIs in ${V3_NAME}, ${runs.length} in ${V2_TAG}` : `${track.label} benchmark: ${runs.length} ${TRACK_TOPIC[track.id]}s for AI agents`),
+    description: `${track.id === "scrape" ? `${V3_NAME} scrape (${V3_DAY}): ${v3BoardTop(3)}. ` : ""}In ${V2_WHEN}, ${runs.length} ${TRACK_SEO[track.id] ? `${TRACK_TOPIC[track.id]}s` : "providers"} on ${track.tasks} ${track.label.toLowerCase()} tasks with the same model and limits: ${runs
       .slice(0, 3)
       .map((r) => `${r.entry.label} ${formatPct(r.agent.rate)}`)
       .join(", ")}. Tasks done, 95% intervals, cost per finished task and time.`,
@@ -78,8 +79,14 @@ export default async function TrackPage({ params }: PageProps<"/[track]">) {
         />
       ) : null}
       <PageIntro title={seo?.heading ?? `${track.label} benchmark: which ${TRACK_TOPIC[track.id]} gets an agent the right answer`}>
+        {track.id === "scrape" ? (
+          <p className="text-foreground">
+            {V3_SUMMARY} <TextLink href={V3_PATH}>All {V3_NAME} results</TextLink>
+          </p>
+        ) : null}
+        <V2Notice />
         <p>
-          {track.what} {runs.length} providers ran the same {track.tasks} tasks with the same model and prompt. Each task allowed {calls} {calls === 1 ? "call" : "calls"}, {seconds >= 120 ? `${seconds / 60} minutes` : `${seconds} seconds`} and ${usd.toFixed(2)}.
+          {track.what} In {V2_WHEN}, {runs.length} providers ran the same {track.tasks} tasks with the same model and prompt. Each task allowed {calls} {calls === 1 ? "call" : "calls"}, {seconds >= 120 ? `${seconds / 60} minutes` : `${seconds} seconds`} and ${usd.toFixed(2)}.
         </p>
         <p>
           {lead ? standingText(lead) : null}
@@ -92,7 +99,7 @@ export default async function TrackPage({ params }: PageProps<"/[track]">) {
 
       <TrackView track={track} />
 
-      <Section title="Every provider" note="the numbers behind the charts">
+      <Section title="Every provider" note={`${V2_TAG}, the numbers behind the charts`}>
         <ScoreTable runs={runs} caption={`${track.label} results for every provider`} />
         {TRACK_NOTES[track.id] ? <p className="mt-6 max-w-prose text-xs text-pretty text-muted-foreground">{TRACK_NOTES[track.id]}</p> : null}
         <p className="mt-3 max-w-prose text-xs text-pretty text-muted-foreground">

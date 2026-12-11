@@ -31,7 +31,7 @@ function body(): string {
     `    <title>${escapeXml(`${SITE_NAME} blog`)}</title>`,
     `    <link>${absoluteUrl(BLOG_PATH)}</link>`,
     `    <atom:link href="${absoluteUrl(BLOG_FEED_PATH)}" rel="self" type="application/rss+xml" />`,
-    "    <description>Guides to choosing web scraping and web data APIs for AI agents, built on scrapingbench's measured results.</description>",
+    "    <description>Guides to choosing web scraping and web data APIs for AI agents, built on scrapingbench's v2 results from October 2026.</description>",
     "    <language>en-us</language>",
     ...(newest ? [`    <lastBuildDate>${rssDate(newest)}</lastBuildDate>`] : []),
     ...items,

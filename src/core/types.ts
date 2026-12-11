@@ -42,16 +42,46 @@ export type TaskInput =
  * - date: same calendar day (ISO)
  * - url-set: canonicalized URL set equality (or recall/precision thresholds)
  * - text-set: normalized string set equality
+ * - identifier: exact string equality against any accepted variant after trimming and NFKC, punctuation kept; case is
+ *   folded only under the field's documented `caseRule`
  * - none: the correct answer is "not found"; passes only on null
  */
 export type ExpectedField =
   | { readonly kind: "text"; readonly name: string; readonly accept: readonly [string, ...string[]] }
   | { readonly kind: "number"; readonly name: string; readonly value: number; readonly tolerance: number }
   | { readonly kind: "version"; readonly name: string; readonly value: string }
-  | { readonly kind: "date"; readonly name: string; readonly value: string }
+  | {
+      readonly kind: "date";
+      readonly name: string;
+      readonly value: string;
+      /**
+       * Other calendar days that are also right (ISO), when the value is the UTC day of an instant a page shows in
+       * the viewer's time zone. v2 never sets it.
+       */
+      readonly otherDays?: readonly string[];
+    }
   | { readonly kind: "url-set"; readonly name: string; readonly urls: readonly string[]; readonly minRecall: number; readonly minPrecision: number }
   | { readonly kind: "text-set"; readonly name: string; readonly items: readonly string[] }
-  | { readonly kind: "none"; readonly name: string };
+  | { readonly kind: "none"; readonly name: string }
+  | {
+      readonly kind: "identifier";
+      readonly name: string;
+      /** The key and its preregistered variants, such as a tag with and without a leading `v`. Nothing else passes. */
+      readonly accept: readonly [string, ...string[]];
+      readonly caseRule: IdentifierCase;
+      /**
+       * Preregistered display strings the page shows the value as (crates.io's `v1.15.0`). Only the raw
+       * answer-in-response check looks for them; they are never accepted as answers.
+       */
+      readonly forms: readonly string[];
+    };
+
+/**
+ * How an identifier's letter case is compared. Anything but `sensitive` needs a source that documents it:
+ * `insensitive` folds the whole value (Bluesky handles); `spdx` folds license ids but keeps the `AND`, `OR` and `WITH`
+ * operators exact, as the SPDX license-expression annex says.
+ */
+export type IdentifierCase = "sensitive" | "insensitive" | "spdx";
 
 export type TaskSource =
   | { readonly kind: "fixture"; readonly page: string }
@@ -94,7 +124,20 @@ export type ErrorClass = "timeout" | "http-4xx" | "http-5xx" | "rate-limited" | 
 
 export type ToolOutcome =
   | { readonly kind: "ok"; readonly data: ToolData; readonly ms: number; readonly billing: Billing }
-  | { readonly kind: "error"; readonly error: ErrorClass; readonly message: string; readonly status: number | null; readonly nativeErrorBody?: string; readonly ms: number; readonly billing: Billing };
+  | {
+      readonly kind: "error";
+      readonly error: ErrorClass;
+      readonly message: string;
+      /** The failing HTTP status: the provider API's own, or the target page's when the provider relayed one. */
+      readonly status: number | null;
+      readonly nativeErrorBody?: string;
+      readonly ms: number;
+      readonly billing: Billing;
+      /** The provider API's own failing HTTP status, never the target page's; null or absent when its API answered OK. */
+      readonly providerStatus?: number | null;
+      /** The provider refused the call for credits, quota, payment or plan, judged from its own API response only. */
+      readonly billingRefusal?: boolean;
+    };
 
 /** What the call cost. Credits as reported by the API when available, else estimated from list price. */
 export interface Billing {
@@ -103,10 +146,30 @@ export interface Billing {
   readonly credits: number | null;
 }
 
+/** v3 settings-matrix options a call may carry on the default lane (see adapters/settings.ts). v2 never sets them. */
+export type LocationSetting = { readonly kind: "country"; readonly country: "US" } | { readonly kind: "provider-default" };
+export type CacheSetting = { readonly kind: "off" } | { readonly kind: "provider-default" };
+/**
+ * `extra`: v3's recommended lane only, the provider's own documented request fields (flattened, `a.b` for a nested
+ * body field), merged into the request body on top of location and cache. v2 and the default lane never set it.
+ */
+export type ScrapeSettings = { readonly location: LocationSetting; readonly cache: CacheSetting; readonly redirects?: { readonly kind: 'follow' }; readonly extra?: Readonly<Record<string, string | number | boolean>> };
+
 export interface CallContext {
   readonly lane: Lane;
   readonly timeoutMs: number;
   readonly signal: AbortSignal;
+  readonly scrapeSettings?: ScrapeSettings;
+  /**
+   * v3 only: an adapter whose API doesn't follow redirects reports a 3xx as `redirect-not-followed` with its target
+   * instead of returning the blank or partial body. v2 never sets it, so v2 results are unchanged.
+   */
+  readonly reportUnfollowedRedirects?: boolean;
+  /**
+   * v3 only: called the moment the provider's own API response is a billing or quota refusal, before its body is
+   * read, so the refusal is never lost to a failed read or an abort. v2 never sets it.
+   */
+  readonly onBillingRefusal?: (status: number) => void;
 }
 
 export interface Adapter {

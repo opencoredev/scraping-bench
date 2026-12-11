@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "issue": "SCB-13",
+  "scoreboard": "Expansion tracks report on their own. None of them changes the frozen v2 tasks, results or four-track scores.",
+  "states": {
+    "implemented": "Task definitions, verifier and tests exist and the CLI runs them on local inputs.",
+    "scaffold": "Contracts and verifier exist; live targets, hosting or campaign wiring are still missing.",
+    "planned": "Specified here only; no executable code yet."
+  },
+  "tracks": [
+    {
+      "id": "hardened",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/expansion/verify.ts#verifyHardened",
+      "tasks": "src/expansion/tasks.ts (7 retailers: Saks, Gucci, Nordstrom, Walmart, Home Depot, Lowe's, Amazon)",
+      "measures": "Real main-content assertions after link targets, URLs, nav and boilerplate are removed, plus independent challenge detection (Cloudflare, Akamai, PerimeterX, Walmart, Amazon, DataDome, Incapsula). Content passing alongside a strong challenge signature is ambiguous-block, not pass. A final URL other than the task URL or a listed acceptedFinalUrls move is soft-block.",
+      "openWork": ["Every retail target is live-unverified. Confirm with a browser fetch on isolated compute and record checkedAt before freezing.", "Prices are never asserted; stock and geolocation are listed per task."]
+    },
+    {
+      "id": "api-fetch",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/expansion/verify.ts#verifyApiFetch",
+      "tasks": "PyPI and npm (verified 2026-10-27), GitHub REST object and 404 error (unverified: rate-limited from ms-a2), GraphQL partial-error fixture",
+      "measures": "Strict JSON parse of the delivered bytes, then path, type and value assertions. Markdown damage (code fences, backslash escapes, smart quotes, autolinks, entities, <pre> wrappers, a BOM) is reported as mangled with a diagnostic lenient result, never as pass. An error body is graded only when telemetry.bodyOrigin says it is the target's.",
+      "openWork": ["Host the GraphQL fixture on the known-answer site before providers can fetch it."]
+    },
+    {
+      "id": "markdown-structure",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/expansion/verify.ts#verifyMarkdownStructure",
+      "measures": "First Markdown H1 against the real H1 and the document title, keeping punctuation such as C# (exact-h1, title-prepended, title-substituted, expected-h1-later, h1-with-suffix, missing). Exact model extraction is graded separately from Markdown content. Size uses ceil(chars/4), labelled a heuristic, never a tokenizer count; nav, boilerplate and duplicate line shares are reported.",
+      "openWork": []
+    },
+    {
+      "id": "drift",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/expansion/drift.ts#classifyDrift",
+      "measures": "Queries PyPI, npm or GitHub releases at grading time and compares frozen, live and extracted values under each registry's version rules (PEP 440, SemVer, GitHub tag): pass, drift, stale, wrong, missing. A registry outage, non-200, malformed response, unparseable version, or a live release published after the provider call ended is unavailable.",
+      "openWork": ["The GitHub releases endpoint is covered by tests only; it was rate-limited from ms-a2 on 2026-10-27."]
+    },
+    {
+      "id": "timing",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/expansion/telemetry.ts",
+      "measures": "TTFT is the caller-measured first body byte or first streamed content event, or unavailable. Total time is outcome.ms. Grouped by provider, lane and execution path, with first-byte and first-content-event summarized separately. P50 and P95 are nearest-rank over completed calls; P95 is withheld below 20 samples; timeouts and errors are counted, not sampled. Execution path is unknown unless observed or reported by the provider.",
+      "openWork": ["Adapters do not call timedFetch or stopwatch yet. Until they do, rows carry firstByte unavailable."]
+    },
+    {
+      "id": "table-code-fidelity",
+      "release": "v2.5",
+      "state": "scaffold",
+      "verifier": "src/expansion/markdown.ts#checkFidelity",
+      "measures": "Pipe tables (exact, partial, flattened, missing; each expected row needs its own returned row, and row order is a diagnostic) and fenced code (exact, whitespace-altered, entity-escaped, unfenced, missing; the language label is a diagnostic).",
+      "openWork": ["Serve src/expansion/fixtures.ts#tableCodePage from the known-answer site.", "Add live documentation pages with frozen tables and code."]
+    },
+    {
+      "id": "pdf",
+      "release": "v2.5",
+      "state": "scaffold",
+      "verifier": "src/expansion/verify.ts#verifyPdf",
+      "measures": "Text extracted from a direct PDF URL; raw PDF bytes or binary residue is raw-binary.",
+      "openWork": ["pdftotext output of the RFC 9110 PDF (fetched 2026-10-29) passes all three phrases; provider extractions are still unchecked."]
+    },
+    {
+      "id": "freshness",
+      "release": "v2.5",
+      "state": "scaffold",
+      "verifier": "src/expansion/freshness.ts#classifyFreshness",
+      "measures": "A page whose HMAC-signed token rotates every 60 s and is served with a long public max-age. A valid token older than the call window is stale-cache; an unsigned or future token is wrong.",
+      "openWork": ["The rotation server runs locally only. Providers need it at a public URL, for example a Worker route on the known-answer site.", "The committed key is a public demo key. A campaign needs a campaign key (rotation.key kind campaign) that the rotation page and the verifier read from the same env var."]
+    },
+    {
+      "id": "burst-concurrency50",
+      "release": "v3",
+      "state": "scaffold",
+      "verifier": "src/expansion/burst.ts",
+      "measures": "Peak in-flight requests, ok count, error classes (429, 5xx, timeout) and nearest-rank latency under a bounded worker pool.",
+      "openWork": ["Runs against the local mock at concurrency 4 or less on ms-a2. Anything above 4 needs WEB_BENCH_ISOLATED_COMPUTE=boat:<sandbox-id>.", "Live provider bursts are refused in code. They need an approved budget (burst-plan prints the ceiling) and a separate campaign."]
+    },
+    {
+      "id": "spa-hydration",
+      "release": "v2.1",
+      "state": "implemented",
+      "verifier": "src/tasks/hydration-check.ts; browser checks against fixtures/spa",
+      "tasks": "src/tasks/hydration-tasks.ts: separate React client-mount and Next.js hydration/data-fetch tasks",
+      "measures": "Tells client mounting into an empty root apart from real hydration of server-rendered HTML, using local bundles and JSON. Each task must prove the target is absent from raw HTML and present after a browser render.",
+      "openWork": ["The real React/Next fixtures and tuned request contracts have passed local CLI and browser checks. A live provider campaign has not been run; no hydration score is published.", "The original delayed-JS fixture routes and frozen task IDs remain unchanged."]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import type { Source } from "@/lib/guides";
 import type { Faq } from "@/lib/faq";
 import { RUN_PUBLISHED } from "@/lib/routes";
 import { results } from "@/lib/results";
-import { AUTHOR, SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_URL, V2_WHEN } from "@/lib/site";
 
 /** Pieces shared by blog posts: byline, the measured/vendor/editorial key, FAQ, sources and related posts. */
 
@@ -27,14 +27,14 @@ export function Byline({ post, prices = true }: { post: Post; prices?: boolean }
           · Updated <time dateTime={post.modified}>{dateText(post.modified)}</time>
         </>
       ) : null}{" "}
-      · {`Benchmark run ${results.runId}${run ? `, published ${dateText(run)}` : ""}`}
+      · {`v2 benchmark run ${results.runId}${run ? `, published ${dateText(run)}` : ""}`}
       {prices ? ` · Prices checked ${dateText(PRICES_CHECKED)}` : null}
     </p>
   );
 }
 
 const KINDS = {
-  measured: { label: "Measured", text: "from the benchmark's results.json, built into the page" },
+  measured: { label: "Measured", text: `from the benchmark's ${V2_WHEN} results.json, built into the page` },
   vendor: { label: "Vendor", text: `what the vendor's own pricing or docs page said on ${dateText(PRICES_CHECKED)}` },
   editorial: { label: "Our call", text: "our judgment, not a measurement" },
 } as const;

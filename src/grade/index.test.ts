@@ -263,3 +263,98 @@ test("text grading ignores private-use and format characters on either side", ()
     assert.equal(gradeField({ kind: "text-set", name: "headings", items: [expected] }, [answer]).pass, true);
   }
 });
+
+// ---------- identifier (v3) ----------
+
+const ident = (
+  accept: readonly [string, ...string[]],
+  caseRule: "sensitive" | "insensitive" | "spdx" = "sensitive",
+): ExpectedField => ({ kind: "identifier", name: "id", accept, caseRule, forms: [] });
+const passes = (field: ExpectedField, got: unknown) => gradeField(field, got).pass;
+
+test("identifier: real keys from every source pass exactly, after trim and NFKC", () => {
+  for (const value of [
+    "454.0", "12.42", "26.45.1", // App Store versions
+    "v6.0.0-beta.0", "v2.0.22-next", "v2026.11.09", "1.23", // GitHub tags
+    "1.15.0", "1.0.154", "Apache-2.0 OR MIT", // crates.io
+    "1.14.1", "MIT", // npm
+    "R194801-FRE-091", "25968_smiley_stamper_10pc_set", "4570189213189", // Shopify SKUs
+    "man_alive", "Bluestein", "basicallygames.bsky.social", "qwen-community-1.0",
+  ]) {
+    assert.ok(passes(ident([value]), value), value);
+    assert.ok(passes(ident([value]), `  ${value}\n`), `${value} with whitespace`);
+  }
+  assert.ok(passes(ident(["WJ16746"]), "ＷＪ１６７４６"), "full-width SKU folds under NFKC");
+});
+
+test("identifier: only preregistered variants pass", () => {
+  const tag = ident(["v26.9.1", "26.9.1"]);
+  assert.ok(passes(tag, "v26.9.1"));
+  assert.ok(passes(tag, "26.9.1"));
+  for (const wrong of ["V26.9.1", "26.9", "v26.9", "26.9.1.0", "release-26.9.1", "v 26.9.1"]) assert.equal(passes(tag, wrong), false, wrong);
+  // crates.io shows `v1.15.0`, but the leading v is not a registered variant for the crate version.
+  assert.equal(passes(ident(["1.15.0"]), "v1.15.0"), false);
+  // The version kind would accept a dropped `.0`; the identifier kind does not.
+  assert.equal(passes(ident(["454.0"]), "454"), false);
+});
+
+test("identifier: punctuation collisions of real keys fail", () => {
+  const cases: [string, string[]][] = [
+    ["R194801-FRE-091", ["R194801.FRE.091", "R194801_FRE_091", "R194801FRE091", "R194801-FRE091"]],
+    ["25968_smiley_stamper_10pc_set", ["25968-smiley-stamper-10pc-set", "25968smiley_stamper_10pc_set"]],
+    ["v6.0.0-beta.0", ["v6.0.0.beta.0", "v6.0.0_beta.0", "v6.0.0beta.0", "v6-0-0-beta-0"]],
+    ["v2026.11.09", ["v2026-11-09", "v20261109", "v2026.1109"]],
+    ["Apache-2.0 OR MIT", ["Apache_2.0 OR MIT", "Apache-2-0 OR MIT", "Apache2.0 OR MIT"]],
+    ["qwen-community-1.0", ["qwen_community_1.0", "qwen-community-10"]],
+    ["man_alive", ["man-alive", "manalive"]],
+    // A version that is a prefix of the answer, and the reverse.
+    ["1.14.1", ["1.14.10", "1.14"]],
+    ["1.0.154", ["1.0.15", "1.0.1540"]],
+  ];
+  for (const [key, collisions] of cases)
+    for (const c of collisions) assert.equal(passes(ident([key]), c), false, `${key} vs ${c}`);
+  // The text kind folds punctuation, which is why identifiers need their own kind.
+  const asText: ExpectedField = { kind: "text", name: "tag", accept: ["release-2026-11"] };
+  assert.equal(passes(asText, "release-2026.11"), true);
+  assert.equal(passes(ident(["release-2026-11"]), "release-2026.11"), false);
+});
+
+test("identifier: case is kept unless the source documents folding", () => {
+  assert.equal(passes(ident(["Bluestein"]), "bluestein"), false, "HN user names are case-sensitive");
+  assert.equal(passes(ident(["apache-2.0"]), "Apache-2.0"), false, "Hugging Face license tags are kept exact");
+  assert.ok(passes(ident(["bookshop.org"], "insensitive"), "Bookshop.org"), "Bluesky handles are case-insensitive");
+  const spdx = ident(["MIT OR Apache-2.0"], "spdx");
+  assert.ok(passes(spdx, "mit OR apache-2.0"), "SPDX ids match case-insensitively");
+  assert.ok(passes(ident(["BSD-3-Clause"], "spdx"), "bsd-3-clause"));
+  assert.equal(passes(spdx, "MIT or Apache-2.0"), false, "SPDX operators are case-sensitive");
+  assert.equal(passes(spdx, "Apache-2.0 OR MIT"), false, "operand order is not normalized");
+  assert.equal(passes(spdx, "MIT  OR Apache-2.0"), false, "inner spacing is kept");
+});
+
+test("identifier: non-string answers fail", () => {
+  for (const got of [4570189213189, null, undefined, ["4570189213189"], { sku: "4570189213189" }])
+    assert.equal(passes(ident(["4570189213189"]), got), false, String(got));
+  assert.equal(gradeField(ident(["MIT"], "spdx"), "MIT").note, "exact identifier (spdx)");
+});
+
+test("identifier: the task schema parses it", async () => {
+  const { taskSchema } = await import("../core/schema.ts");
+  const task = taskSchema.parse({
+    id: "v3-crates-portable-atomic", track: "scrape", family: "v3-crates", instruction: "x",
+    input: { track: "scrape", url: "https://crates.io/crates/portable-atomic" },
+    expected: [{ kind: "identifier", name: "version", accept: ["1.15.0"], caseRule: "sensitive", forms: ["v1.15.0"] }],
+    source: { kind: "authoritative", source: "crates.io API", checkedAt: "2026-11-09T00:00:00.000Z" }, site: "crates.io",
+  });
+  assert.equal(task.expected[0].kind, "identifier");
+  assert.throws(() => taskSchema.parse({ ...task, expected: [{ kind: "identifier", name: "v", accept: ["1"], caseRule: "loose", forms: [] }] }));
+});
+
+test("url-set: the agent's singleton answer needs precision and recall 1", () => {
+  const repo: ExpectedField = { kind: "url-set", name: "repository", urls: ["https://github.com/webpack/webpack"], minRecall: 1, minPrecision: 1 };
+  assert.ok(passes(repo, ["https://www.github.com/webpack/webpack/"]));
+  assert.equal(passes(repo, ["https://github.com/webpack/webpack", "https://github.com/webpack/webpack-cli"]), false);
+  for (const wrong of ["https://github.com/webpack/webpack-cli", "https://github.com/web-pack/webpack", "https://github.com/web.pack/webpack"])
+    assert.equal(passes(repo, [wrong]), false, wrong);
+  const item: ExpectedField = { kind: "url-set", name: "link", urls: ["https://news.ycombinator.com/item?id=45000000"], minRecall: 1, minPrecision: 1 };
+  assert.equal(passes(item, ["https://news.ycombinator.com/item?id=45000001"]), false);
+});

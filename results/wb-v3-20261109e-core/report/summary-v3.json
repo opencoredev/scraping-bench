@@ -1,0 +1,1016 @@
+{
+  "campaign": "20261109e",
+  "phase": "core",
+  "frozenCore": 60,
+  "eligible": {
+    "tasks": 58,
+    "operatorClusters": 21,
+    "platformClusters": 10
+  },
+  "gate85": {
+    "eligibleShare": 0.9666666666666667,
+    "pass": true
+  },
+  "providers": {
+    "complete": [
+      "contextdev",
+      "firecrawl",
+      "linkup",
+      "string",
+      "tinyfish"
+    ],
+    "incomplete": []
+  },
+  "headline": [
+    {
+      "provider": "contextdev",
+      "allFields": {
+        "successes": 53,
+        "tasks": 58,
+        "rate": 0.9137931034482759,
+        "operatorCi": [
+          0.8,
+          1
+        ],
+        "platformCi": [
+          0.8070175438596491,
+          1
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 53.333333333333336,
+        "tasks": 58,
+        "rate": 0.9195402298850575,
+        "operatorCi": [
+          0.8088235294117647,
+          1
+        ],
+        "platformCi": [
+          0.8160876651226624,
+          1
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 83,
+          "tasks": 90,
+          "rate": 0.9222222222222223
+        },
+        "identifier": {
+          "successes": 63,
+          "tasks": 68,
+          "rate": 0.9264705882352942
+        },
+        "date": {
+          "successes": 12,
+          "tasks": 14,
+          "rate": 0.8571428571428571
+        },
+        "text-set": {
+          "successes": 2,
+          "tasks": 2,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 54,
+          "tasks": 58,
+          "rate": 0.9310344827586207
+        },
+        "fields": {
+          "successes": 162,
+          "tasks": 174,
+          "rate": 0.9310344827586207
+        }
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "string",
+      "allFields": {
+        "successes": 50,
+        "tasks": 58,
+        "rate": 0.8620689655172413,
+        "operatorCi": [
+          0.6363636363636364,
+          1
+        ],
+        "platformCi": [
+          0.6551724137931034,
+          1
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 53.33333333333333,
+        "tasks": 58,
+        "rate": 0.9195402298850573,
+        "operatorCi": [
+          0.7925925925925927,
+          1
+        ],
+        "platformCi": [
+          0.8045977011494254,
+          1
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 84,
+          "tasks": 90,
+          "rate": 0.9333333333333333
+        },
+        "identifier": {
+          "successes": 62,
+          "tasks": 68,
+          "rate": 0.9117647058823529
+        },
+        "date": {
+          "successes": 12,
+          "tasks": 14,
+          "rate": 0.8571428571428571
+        },
+        "text-set": {
+          "successes": 2,
+          "tasks": 2,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 45,
+          "tasks": 58,
+          "rate": 0.7758620689655172
+        },
+        "fields": {
+          "successes": 158,
+          "tasks": 174,
+          "rate": 0.9080459770114943
+        }
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "firecrawl",
+      "allFields": {
+        "successes": 41,
+        "tasks": 58,
+        "rate": 0.7068965517241379,
+        "operatorCi": [
+          0.4594483828090386,
+          0.9487179487179487
+        ],
+        "platformCi": [
+          0.41509433962264153,
+          0.9310344827586207
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 47.66666666666666,
+        "tasks": 58,
+        "rate": 0.8218390804597699,
+        "operatorCi": [
+          0.6666666666666666,
+          0.9591939806225519
+        ],
+        "platformCi": [
+          0.6419753086419755,
+          0.9558823529411765
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 80,
+          "tasks": 90,
+          "rate": 0.8888888888888888
+        },
+        "identifier": {
+          "successes": 48,
+          "tasks": 68,
+          "rate": 0.7058823529411765
+        },
+        "date": {
+          "successes": 14,
+          "tasks": 14,
+          "rate": 1
+        },
+        "text-set": {
+          "successes": 1,
+          "tasks": 2,
+          "rate": 0.5
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 38,
+          "tasks": 58,
+          "rate": 0.6551724137931034
+        },
+        "fields": {
+          "successes": 142,
+          "tasks": 174,
+          "rate": 0.8160919540229885
+        }
+      },
+      "tier": "top"
+    },
+    {
+      "provider": "tinyfish",
+      "allFields": {
+        "successes": 28,
+        "tasks": 58,
+        "rate": 0.4827586206896552,
+        "operatorCi": [
+          0.25332911392405066,
+          0.74
+        ],
+        "platformCi": [
+          0.23728813559322035,
+          0.7333333333333333
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 37.66666666666666,
+        "tasks": 58,
+        "rate": 0.6494252873563217,
+        "operatorCi": [
+          0.45613390092879263,
+          0.8484848484848482
+        ],
+        "platformCi": [
+          0.4465380727762802,
+          0.8363636363636362
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 62,
+          "tasks": 90,
+          "rate": 0.6888888888888889
+        },
+        "identifier": {
+          "successes": 38,
+          "tasks": 68,
+          "rate": 0.5588235294117647
+        },
+        "date": {
+          "successes": 11,
+          "tasks": 14,
+          "rate": 0.7857142857142857
+        },
+        "text-set": {
+          "successes": 2,
+          "tasks": 2,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 27,
+          "tasks": 58,
+          "rate": 0.46551724137931033
+        },
+        "fields": {
+          "successes": 118,
+          "tasks": 174,
+          "rate": 0.6781609195402298
+        }
+      },
+      "tier": "below"
+    },
+    {
+      "provider": "linkup",
+      "allFields": {
+        "successes": 24,
+        "tasks": 58,
+        "rate": 0.41379310344827586,
+        "operatorCi": [
+          0.14285714285714285,
+          0.6792452830188679
+        ],
+        "platformCi": [
+          0.13846153846153847,
+          0.75
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 32.666666666666664,
+        "tasks": 58,
+        "rate": 0.5632183908045977,
+        "operatorCi": [
+          0.3558483483483482,
+          0.7575757575757576
+        ],
+        "platformCi": [
+          0.35555555555555546,
+          0.8095238095238093
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 59,
+          "tasks": 90,
+          "rate": 0.6555555555555556
+        },
+        "identifier": {
+          "successes": 31,
+          "tasks": 68,
+          "rate": 0.45588235294117646
+        },
+        "date": {
+          "successes": 6,
+          "tasks": 14,
+          "rate": 0.42857142857142855
+        },
+        "text-set": {
+          "successes": 2,
+          "tasks": 2,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 24,
+          "tasks": 58,
+          "rate": 0.41379310344827586
+        },
+        "fields": {
+          "successes": 108,
+          "tasks": 174,
+          "rate": 0.6206896551724138
+        }
+      },
+      "tier": "below"
+    }
+  ],
+  "leader": "contextdev",
+  "gaps": [
+    {
+      "provider": "string",
+      "leader": "contextdev",
+      "difference": -0.05172413793103448,
+      "operatorCi": [
+        -0.27419354838709675,
+        0.13333333333333333
+      ],
+      "platformCi": [
+        -0.26785714285714285,
+        0.12727272727272726
+      ],
+      "verdict": "unresolved difference"
+    },
+    {
+      "provider": "firecrawl",
+      "leader": "contextdev",
+      "difference": -0.20689655172413793,
+      "operatorCi": [
+        -0.5,
+        0.08
+      ],
+      "platformCi": [
+        -0.5454545454545454,
+        0.06349206349206349
+      ],
+      "verdict": "unresolved difference"
+    },
+    {
+      "provider": "tinyfish",
+      "leader": "contextdev",
+      "difference": -0.43103448275862066,
+      "operatorCi": [
+        -0.7027027027027027,
+        -0.1111111111111111
+      ],
+      "platformCi": [
+        -0.7192982456140351,
+        -0.12727272727272726
+      ],
+      "verdict": "resolved"
+    },
+    {
+      "provider": "linkup",
+      "leader": "contextdev",
+      "difference": -0.5,
+      "operatorCi": [
+        -0.75,
+        -0.2739414694894151
+      ],
+      "platformCi": [
+        -0.75,
+        -0.2037037037037037
+      ],
+      "verdict": "resolved"
+    }
+  ],
+  "labels": [
+    {
+      "label": "static",
+      "view": {
+        "tasks": 27,
+        "operators": 6,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "hn:ycombinator",
+          "tasks": 6,
+          "share": 0.222
+        },
+        "passes": true
+      },
+      "platforms": 6,
+      "labelDriftLeftOut": 0,
+      "inference": "intervals",
+      "providers": [
+        {
+          "provider": "string",
+          "successes": 27,
+          "tasks": 27,
+          "rate": 1,
+          "operatorCi": [
+            1,
+            1
+          ],
+          "platformCi": [
+            1,
+            1
+          ]
+        },
+        {
+          "provider": "contextdev",
+          "successes": 26,
+          "tasks": 27,
+          "rate": 0.9629629629629629,
+          "operatorCi": [
+            0.8636363636363636,
+            1
+          ],
+          "platformCi": [
+            0.8636363636363636,
+            1
+          ]
+        },
+        {
+          "provider": "firecrawl",
+          "successes": 21,
+          "tasks": 27,
+          "rate": 0.7777777777777778,
+          "operatorCi": [
+            0.37875615763546844,
+            1
+          ],
+          "platformCi": [
+            0.37875615763546844,
+            1
+          ]
+        },
+        {
+          "provider": "linkup",
+          "successes": 18,
+          "tasks": 27,
+          "rate": 0.6666666666666666,
+          "operatorCi": [
+            0.22580645161290322,
+            1
+          ],
+          "platformCi": [
+            0.22580645161290322,
+            1
+          ]
+        },
+        {
+          "provider": "tinyfish",
+          "successes": 15,
+          "tasks": 27,
+          "rate": 0.5555555555555556,
+          "operatorCi": [
+            0.2,
+            0.96
+          ],
+          "platformCi": [
+            0.2,
+            0.96
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "contextdev",
+          "leader": "string",
+          "difference": -0.037037037037037035,
+          "operatorCi": [
+            -0.13636363636363635,
+            0
+          ],
+          "platformCi": [
+            -0.13636363636363635,
+            0
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "firecrawl",
+          "leader": "string",
+          "difference": -0.2222222222222222,
+          "operatorCi": [
+            -0.6212438423645316,
+            0
+          ],
+          "platformCi": [
+            -0.6212438423645316,
+            0
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "linkup",
+          "leader": "string",
+          "difference": -0.3333333333333333,
+          "operatorCi": [
+            -0.7741935483870968,
+            0
+          ],
+          "platformCi": [
+            -0.7741935483870968,
+            0
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "tinyfish",
+          "leader": "string",
+          "difference": -0.4444444444444444,
+          "operatorCi": [
+            -0.8,
+            -0.04
+          ],
+          "platformCi": [
+            -0.8,
+            -0.04
+          ],
+          "verdict": "resolved"
+        }
+      ],
+      "spread": {
+        "value": 0.4444444444444444,
+        "operatorCi": [
+          0.12,
+          0.8285714285714285
+        ],
+        "platformCi": [
+          0.12,
+          0.8285714285714285
+        ]
+      }
+    },
+    {
+      "label": "js",
+      "view": {
+        "tasks": 26,
+        "operators": 15,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "github:github",
+          "tasks": 6,
+          "share": 0.231
+        },
+        "passes": true
+      },
+      "platforms": 5,
+      "labelDriftLeftOut": 0,
+      "inference": "intervals",
+      "providers": [
+        {
+          "provider": "contextdev",
+          "successes": 22,
+          "tasks": 26,
+          "rate": 0.8461538461538461,
+          "operatorCi": [
+            0.6785714285714286,
+            1
+          ],
+          "platformCi": [
+            0.65,
+            0.9583333333333334
+          ]
+        },
+        {
+          "provider": "firecrawl",
+          "successes": 19,
+          "tasks": 26,
+          "rate": 0.7307692307692307,
+          "operatorCi": [
+            0.4444444444444444,
+            1
+          ],
+          "platformCi": [
+            0.2608695652173913,
+            0.9714285714285714
+          ]
+        },
+        {
+          "provider": "string",
+          "successes": 18,
+          "tasks": 26,
+          "rate": 0.6923076923076923,
+          "operatorCi": [
+            0.37204995693367787,
+            1
+          ],
+          "platformCi": [
+            0.28,
+            1
+          ]
+        },
+        {
+          "provider": "tinyfish",
+          "successes": 11,
+          "tasks": 26,
+          "rate": 0.4230769230769231,
+          "operatorCi": [
+            0.17647058823529413,
+            0.8235294117647058
+          ],
+          "platformCi": [
+            0.08333333333333333,
+            0.8
+          ]
+        },
+        {
+          "provider": "linkup",
+          "successes": 2,
+          "tasks": 26,
+          "rate": 0.07692307692307693,
+          "operatorCi": [
+            0,
+            0.23529411764705882
+          ],
+          "platformCi": [
+            0,
+            0.375
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "provider": "firecrawl",
+          "leader": "contextdev",
+          "difference": -0.11538461538461539,
+          "operatorCi": [
+            -0.48484848484848486,
+            0.2631578947368421
+          ],
+          "platformCi": [
+            -0.6956521739130435,
+            0.28
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "string",
+          "leader": "contextdev",
+          "difference": -0.15384615384615385,
+          "operatorCi": [
+            -0.5,
+            0.21739130434782608
+          ],
+          "platformCi": [
+            -0.5555555555555556,
+            0.26666666666666666
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "tinyfish",
+          "leader": "contextdev",
+          "difference": -0.4230769230769231,
+          "operatorCi": [
+            -0.75,
+            0.06666666666666667
+          ],
+          "platformCi": [
+            -0.8333333333333334,
+            0.0625
+          ],
+          "verdict": "unresolved difference"
+        },
+        {
+          "provider": "linkup",
+          "leader": "contextdev",
+          "difference": -0.7692307692307693,
+          "operatorCi": [
+            -0.9285714285714286,
+            -0.5652173913043478
+          ],
+          "platformCi": [
+            -0.9166666666666666,
+            -0.42857142857142855
+          ],
+          "verdict": "resolved"
+        }
+      ],
+      "spread": {
+        "value": 0.7692307692307692,
+        "operatorCi": [
+          0.6538461538461539,
+          0.9583333333333334
+        ],
+        "platformCi": [
+          0.5625,
+          0.9743589743589743
+        ]
+      }
+    },
+    {
+      "label": "protected",
+      "view": {
+        "tasks": 5,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm:npm",
+          "tasks": 5,
+          "share": 1
+        },
+        "passes": false
+      },
+      "platforms": 1,
+      "labelDriftLeftOut": 0,
+      "inference": "counts-only",
+      "providers": [
+        {
+          "provider": "contextdev",
+          "successes": 5,
+          "tasks": 5,
+          "rate": 1,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        },
+        {
+          "provider": "firecrawl",
+          "successes": 1,
+          "tasks": 5,
+          "rate": 0.2,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        },
+        {
+          "provider": "linkup",
+          "successes": 4,
+          "tasks": 5,
+          "rate": 0.8,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        },
+        {
+          "provider": "string",
+          "successes": 5,
+          "tasks": 5,
+          "rate": 1,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        },
+        {
+          "provider": "tinyfish",
+          "successes": 2,
+          "tasks": 5,
+          "rate": 0.4,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": 0.8,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "exclusions": {
+    "windows": [
+      {
+        "category": "unstable",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "page-lag",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "reference-unavailable",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "oracle-unavailable",
+        "total": 1,
+        "bySource": {
+          "mastodon": 1
+        },
+        "byLabel": {
+          "js": 1
+        }
+      },
+      {
+        "category": "window-interrupted",
+        "total": 1,
+        "bySource": {
+          "npm": 1
+        },
+        "byLabel": {
+          "protected": 1
+        }
+      }
+    ],
+    "labelDrift": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {}
+    },
+    "staleContent": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {},
+      "byProvider": {}
+    }
+  },
+  "controls": [
+    {
+      "control": "no-tool",
+      "admitted": 60,
+      "valid": 60,
+      "excluded": {},
+      "missing": 0,
+      "score": {
+        "successes": 0,
+        "tasks": 60,
+        "rate": 0
+      },
+      "bothValid": {
+        "successes": 0,
+        "tasks": 60,
+        "rate": 0
+      },
+      "gate": {
+        "comparator": "<=",
+        "threshold": 0.1,
+        "meets": true,
+        "everyTaskValid": true
+      },
+      "onEligible": {
+        "successes": 0,
+        "tasks": 58,
+        "rate": 0
+      }
+    },
+    {
+      "control": "correct-page",
+      "admitted": 60,
+      "valid": 60,
+      "excluded": {},
+      "missing": 0,
+      "score": {
+        "successes": 57,
+        "tasks": 60,
+        "rate": 0.95
+      },
+      "bothValid": {
+        "successes": 57,
+        "tasks": 60,
+        "rate": 0.95
+      },
+      "gate": {
+        "comparator": ">=",
+        "threshold": 0.95,
+        "meets": true,
+        "everyTaskValid": true
+      },
+      "onEligible": {
+        "successes": 56,
+        "tasks": 58,
+        "rate": 0.9655172413793104
+      }
+    }
+  ],
+  "freeze": {
+    "replacements": [
+      {
+        "set": "core",
+        "stratum": "mastodon/js",
+        "dropped": "mastodon:syzito.xyz/117585748858468265",
+        "reason": "field display-name fails the gradability gate and no visible, gradable replacement with a saved key is left",
+        "replacement": {
+          "entity": "mastodon:mastodon.la/117586844244409252",
+          "taskId": "mastodon/mastodon.la/117586844244409252"
+        }
+      }
+    ],
+    "replacedFields": []
+  },
+  "notRanked": [
+    {
+      "provider": "browserbase",
+      "kind": "billing-stop",
+      "status": 402,
+      "firstRefusalAt": "2026-11-09T21:08:55.972Z",
+      "refusedCalls": 102,
+      "finishedTaskIds": [
+        "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+        "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+        "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+        "mastodon/mstdn.business/117586866871946367",
+        "mastodon/mastodonapp.uk/117586913187067572",
+        "mastodon/opalstack.social/117586459617245006",
+        "mastodon/rail.chat/117580685300573101"
+      ],
+      "finishedEligible": 7,
+      "of": 58
+    }
+  ],
+  "notRun": [
+    {
+      "provider": "spider",
+      "reason": "balance (about 5 worst-case calls)",
+      "balance": "1,133 credits",
+      "worstCasePerCall": "200 credits"
+    },
+    {
+      "provider": "scrapfly",
+      "reason": "balance (0 worst-case calls)",
+      "balance": "41 credits",
+      "worstCasePerCall": "26 credits"
+    },
+    {
+      "provider": "jina",
+      "reason": "balance",
+      "balance": "root 1,222,703 tokens; the signed v2 allowance governs and is lower",
+      "worstCasePerCall": "15,000 tokens (v2.1 budget)"
+    },
+    {
+      "provider": "you",
+      "reason": "further calls not authorized since v2",
+      "balance": "not probed",
+      "worstCasePerCall": null
+    }
+  ]
+}

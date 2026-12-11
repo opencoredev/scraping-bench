@@ -13,6 +13,7 @@ import { ModelClient } from "../model/index.ts";
 import { Gate, shuffle, random } from "../run/limits.ts";
 import { truncateOutput, runAgent } from "../agent/index.ts";
 import { fakeAdapter } from "./fake.ts";
+import { isModelRequest } from "./model-route.ts";
 import { invoke } from "../agent/tools.ts";
 import { clusteredCI, pairedDifference, summarize } from "../stats/index.ts";
 const tasks = z
@@ -36,6 +37,7 @@ const requestSchema = z.object({
 for (const reuse of [true, false]) test(`pipeline with actual local HTTP model protocol, raw reuse=${reuse}, private log, resume and manifest guard`, async () => {
   let calls = 0;
   const server = createServer(async (req, res) => {
+    if (!isModelRequest(req, res)) return;
     calls++;
     let body = "";
     for await (const part of req) body += part;
@@ -69,6 +71,10 @@ for (const reuse of [true, false]) test(`pipeline with actual local HTTP model p
   await once(server, "listening");
   const address = server.address();
   if (!address || typeof address === "string") throw new Error("No address");
+  // Another process on a shared host may probe localhost ports; such a request is not a model call.
+  const probe = await fetch(`http://127.0.0.1:${address.port}/`, { headers: { traceparent: "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01" }, signal: AbortSignal.timeout(5_000) });
+  assert.equal(probe.status, 404);
+  await probe.body?.cancel();
   const root = await mkdtemp(join(tmpdir(), "web-bench-test-"));
   const options = {
     tasks: [first],
@@ -164,6 +170,7 @@ test("model retries transport 503, not authentication or schema failures", async
   let calls = 0;
   let status = 503;
   const server = createServer((req, res) => {
+    if (!isModelRequest(req, res)) return;
     req.resume();
     calls++;
     if (calls === 1 || status !== 503) {
@@ -492,6 +499,7 @@ test("timed out dispatched provider work retains the configured upper cost estim
 
 test("all tracks enforce tool caps even if model ignores tool_choice", async () => {
   const server = createServer(async (req, res) => {
+    if (!isModelRequest(req, res)) return;
     let body = "";
     for await (const part of req) body += part;
     const parsed = requestSchema.parse(JSON.parse(body));
@@ -644,6 +652,7 @@ test("plain-fetch oracle retrieves local evidence and stale PID lock resumes", a
 test("malformed successful proxy JSON terminates without a retry", async () => {
   let calls = 0;
   const server = createServer((req, res) => {
+    if (!isModelRequest(req, res)) return;
     req.resume();
     calls++;
     res.writeHead(200);

@@ -1,7 +1,11 @@
 import { z } from 'zod';
-import type { Adapter } from '../core/types.ts';
+import type { Adapter, CallContext } from '../core/types.ts';
 import { ApiError, assertPageStatus, bearer, first, nullableText, operation, pageFailure, scopeRegex, text } from './http.ts';
 import { pricing } from './pricing.ts';
+import { TUNED_RENDER_WAIT_MS } from './lanes.ts';
+import { cacheOff, requestCountry, withExtra } from './settings.ts';
+// v3 settings matrix: maxAge 0 skips Firecrawl's cache; location.country picks the request region. Empty for v2.
+const v3Settings = (ctx: CallContext) => { const country = requestCountry(ctx); return { ...(cacheOff(ctx) ? { maxAge: 0 } : {}), ...(country ? { location: { country } } : {}) }; };
 const base = 'https://api.firecrawl.dev/v2';
 const metadata = z.object({ sourceURL: nullableText, url: nullableText, statusCode: z.number().nullish(), error: nullableText, title: text }).default({ sourceURL: null, url: null, error: null, title: '' });
 const page = z.object({ markdown: text, metadata });
@@ -11,7 +15,7 @@ const options = (lane: string) => ({ formats: ['markdown'], ...(lane === 'tuned'
 export const firecrawl: Adapter = {
   id: 'firecrawl', displayName: 'Firecrawl', cohort: 'content-api', apiVersion: 'v2; docs 2026-10-17',
   scrape: ({ url }, ctx) => operation(ctx, async s => {
-    const d = await s.json(`${base}/scrape`, scrape, { headers: bearer('FIRECRAWL_API_KEY'), body: { url, ...options(ctx.lane) } });
+    const d = await s.json(`${base}/scrape`, scrape, { headers: bearer('FIRECRAWL_API_KEY'), body: withExtra({ url, ...options(ctx.lane), ...(ctx.lane === 'tuned' ? { waitFor: TUNED_RENDER_WAIT_MS } : {}), ...v3Settings(ctx) }, ctx) });
     s.estimate(pricing.firecrawl.credit); if (d.creditsUsed !== undefined) s.reported(d.creditsUsed, pricing.firecrawl.credit);
     assertPageStatus(d.data.metadata.statusCode, d.data.metadata.error ?? '');
     if (!d.success) throw new ApiError('other', 'Scrape unsuccessful');

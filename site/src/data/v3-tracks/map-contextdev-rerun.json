@@ -1,0 +1,146 @@
+{
+  "profile": "v3-tracks",
+  "track": "map",
+  "campaign": "20261128e",
+  "runId": "wb-v3t-map-20261128e-core",
+  "frozenTasks": 15,
+  "eligibleTasks": 15,
+  "scoredTasks": 15,
+  "sharedTasks": 15,
+  "agentRunsDropped": 0,
+  "agentSharedRuns": 45,
+  "excludedWindows": [],
+  "keyDriftSinceFreeze": 0,
+  "controls": {
+    "noTool": 0,
+    "correctPage": 1,
+    "dropped": 0
+  },
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "note": null,
+      "tasks": 15,
+      "raw": {
+        "successes": 4,
+        "rate": 0.26666666666666666
+      },
+      "rawShared": {
+        "successes": 4,
+        "tasks": 15,
+        "rate": 0.26666666666666666
+      },
+      "agentShared": 0.8,
+      "agent": {
+        "perSeed": [
+          0.7333333333333333,
+          0.8666666666666667,
+          0.8
+        ],
+        "mean": 0.8000000000000002,
+        "min": 0.7333333333333333,
+        "max": 0.8666666666666667
+      },
+      "latencyMs": {
+        "p50": 1196.3400970000002,
+        "p95": 4251.756427000015
+      },
+      "errorRate": 0.13333333333333333,
+      "spendUsd": 0.033,
+      "ledgerUsd": 0.033,
+      "unrecordedUsd": -6.938893903907228e-18,
+      "credits": 15,
+      "calls": 15,
+      "usdPerSolvedRawTask": 0.00825
+    },
+    {
+      "provider": "string",
+      "status": "not ranked",
+      "note": "did not run every kept task",
+      "tasks": 0,
+      "raw": {
+        "successes": 0,
+        "rate": null
+      },
+      "rawShared": {
+        "successes": 0,
+        "tasks": 0,
+        "rate": null
+      },
+      "agentShared": null,
+      "agent": {
+        "perSeed": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "latencyMs": {
+        "p50": null,
+        "p95": null
+      },
+      "errorRate": null,
+      "spendUsd": 0,
+      "ledgerUsd": 0,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 0,
+      "usdPerSolvedRawTask": null
+    },
+    {
+      "provider": "firecrawl",
+      "status": "not ranked",
+      "note": "did not run every kept task",
+      "tasks": 0,
+      "raw": {
+        "successes": 0,
+        "rate": null
+      },
+      "rawShared": {
+        "successes": 0,
+        "tasks": 0,
+        "rate": null
+      },
+      "agentShared": null,
+      "agent": {
+        "perSeed": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "latencyMs": {
+        "p50": null,
+        "p95": null
+      },
+      "errorRate": null,
+      "spendUsd": 0,
+      "ledgerUsd": 0,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 0,
+      "usdPerSolvedRawTask": null
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "linkup",
+      "reason": "no map endpoint"
+    },
+    {
+      "provider": "tinyfish",
+      "reason": "no map endpoint"
+    },
+    {
+      "provider": "browserbase",
+      "reason": "no map endpoint"
+    }
+  ]
+}

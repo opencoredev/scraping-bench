@@ -1,0 +1,1593 @@
+{
+  "generatedAt": "2026-11-09T16:13:20.335Z",
+  "seed": "v3-screen-20261109",
+  "code": {
+    "commit": "bc0f86208ad90d5c58dd62eb3fe8a95b7ea81432",
+    "srcV3Dirty": false
+  },
+  "rule": "Per source, admitted candidates ordered by SHA-256(seed + unit); the first `dev` units go to dev, the rest to core. The unit is the store (Shopify) or server (Mastodon), else the entity id.",
+  "smokeCore": null,
+  "v2Overlap": {
+    "files": [
+      {
+        "path": "tasks/scrape-web.json",
+        "sha256": "c9dc890b57c60dfda8586428786d84bff39aefc2c6cf9b148105a44909a0b18a"
+      },
+      {
+        "path": "tasks/crawl-web.json",
+        "sha256": "d89289abeb060b303bc2a5fbcac0d7736bd76b61cbf0414800dd4ca35eb571ba"
+      },
+      {
+        "path": "tasks/map-web.json",
+        "sha256": "135ae548af0ebaa6c3508c104f8def589a5b28de00e4691aea714ffbcf1b925d"
+      },
+      {
+        "path": "tasks/search.json",
+        "sha256": "89d14854d6f68352e26c436785b60916538d5885425588b1663421d24ad6c3e6"
+      }
+    ],
+    "keys": 84
+  },
+  "failures": {},
+  "sources": {
+    "shopify": {
+      "quota": {
+        "core": 30,
+        "dev": 4,
+        "cap": 60,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 60,
+        "keptRows": 60
+      },
+      "frame": {
+        "url": "https://tranco-list.eu/download/8P8NV/30000",
+        "sha256": "2500c0f1a2af64383d510337fc0db66731132e8cdfb5491cf7fd509f73b472fa",
+        "at": "2026-11-09T14:26:39.292Z",
+        "entries": 30000,
+        "probe": {
+          "probed": 22980,
+          "outcomes": {
+            "error-TypeError": 4820,
+            "http-404": 11382,
+            "http-400": 76,
+            "not-json": 2419,
+            "http-403": 2368,
+            "http-410": 43,
+            "http-406": 188,
+            "not-shopify-json": 42,
+            "error-TimeoutError": 1167,
+            "http-401": 40,
+            "http-418": 11,
+            "http-202": 41,
+            "http-500": 68,
+            "http-429": 48,
+            "http-502": 23,
+            "http-520": 4,
+            "http-498": 2,
+            "http-402": 3,
+            "http-503": 69,
+            "http-421": 1,
+            "http-204": 15,
+            "store": 60,
+            "http-525": 11,
+            "http-522": 16,
+            "http-405": 10,
+            "http-490": 2,
+            "http-441": 3,
+            "http-526": 3,
+            "http-511": 3,
+            "http-509": 2,
+            "http-504": 2,
+            "http-247": 2,
+            "http-300": 2,
+            "http-417": 1,
+            "http-432": 2,
+            "http-307": 4,
+            "http-521": 2,
+            "http-302": 4,
+            "http-415": 1,
+            "http-447": 1,
+            "http-451": 5,
+            "http-530": 5,
+            "http-203": 4,
+            "http-412": 1,
+            "http-411": 1,
+            "http-460": 1,
+            "http-501": 1,
+            "http-505": 1
+          },
+          "stores": [
+            {
+              "rank": 918,
+              "domain": "wyzecam.com",
+              "host": "wyze.com"
+            },
+            {
+              "rank": 2200,
+              "domain": "barnesandnoble.com",
+              "host": "barnesandnoble.com"
+            },
+            {
+              "rank": 3708,
+              "domain": "nanit.com",
+              "host": "nanit.com"
+            },
+            {
+              "rank": 5805,
+              "domain": "wyze.com",
+              "host": "wyze.com"
+            },
+            {
+              "rank": 7626,
+              "domain": "mattel.com",
+              "host": "shop.mattel.com"
+            },
+            {
+              "rank": 8037,
+              "domain": "august.com",
+              "host": "august.com"
+            },
+            {
+              "rank": 8347,
+              "domain": "comfrt.com",
+              "host": "comfrt.com"
+            },
+            {
+              "rank": 8372,
+              "domain": "ecoflow.com",
+              "host": "us.ecoflow.com"
+            },
+            {
+              "rank": 8531,
+              "domain": "linksys.com",
+              "host": "linksys.com"
+            },
+            {
+              "rank": 8626,
+              "domain": "daisonet.com",
+              "host": "daisonet.com"
+            },
+            {
+              "rank": 8966,
+              "domain": "chiikawamarket.jp",
+              "host": "chiikawamarket.jp"
+            },
+            {
+              "rank": 9534,
+              "domain": "mova-tech.com",
+              "host": "mova-tech.com"
+            },
+            {
+              "rank": 9771,
+              "domain": "discoverpilgrim.com",
+              "host": "discoverpilgrim.com"
+            },
+            {
+              "rank": 9871,
+              "domain": "nishatlinen.com",
+              "host": "nishatlinen.com"
+            },
+            {
+              "rank": 9880,
+              "domain": "zellbury.com",
+              "host": "zellbury.com"
+            },
+            {
+              "rank": 9898,
+              "domain": "saya.pk",
+              "host": "saya.pk"
+            },
+            {
+              "rank": 10619,
+              "domain": "botslab.com",
+              "host": "botslab.com"
+            },
+            {
+              "rank": 10643,
+              "domain": "limelight.pk",
+              "host": "limelight.pk"
+            },
+            {
+              "rank": 11647,
+              "domain": "harpercollins.com",
+              "host": "harpercollins.com"
+            },
+            {
+              "rank": 11792,
+              "domain": "fashionnova.com",
+              "host": "fashionnova.com"
+            },
+            {
+              "rank": 12164,
+              "domain": "shelly.cloud",
+              "host": "shelly.com"
+            },
+            {
+              "rank": 12436,
+              "domain": "threadless.com",
+              "host": "threadless.com"
+            },
+            {
+              "rank": 12537,
+              "domain": "myfonts.com",
+              "host": "myfonts.com"
+            },
+            {
+              "rank": 13413,
+              "domain": "indigo.ca",
+              "host": "indigo.ca"
+            },
+            {
+              "rank": 13506,
+              "domain": "aosulife.com",
+              "host": "aosulife.com"
+            },
+            {
+              "rank": 13771,
+              "domain": "ezlo.com",
+              "host": "ezlo.com"
+            },
+            {
+              "rank": 13820,
+              "domain": "nixplay.com",
+              "host": "nixplay.com"
+            },
+            {
+              "rank": 14049,
+              "domain": "worldofbooks.com",
+              "host": "worldofbooks.com"
+            },
+            {
+              "rank": 14801,
+              "domain": "blurams.com",
+              "host": "blurams.com"
+            },
+            {
+              "rank": 15352,
+              "domain": "kunasystems.com",
+              "host": "kunasystems.com"
+            },
+            {
+              "rank": 15804,
+              "domain": "jbhifi.com.au",
+              "host": "jbhifi.com.au"
+            },
+            {
+              "rank": 16245,
+              "domain": "native-instruments.com",
+              "host": "native-instruments.com"
+            },
+            {
+              "rank": 16467,
+              "domain": "nanoleaf.me",
+              "host": "nanoleaf.me"
+            },
+            {
+              "rank": 16572,
+              "domain": "avm.de",
+              "host": "fritz.com"
+            },
+            {
+              "rank": 17278,
+              "domain": "bodybuilding.com",
+              "host": "bodybuilding.com"
+            },
+            {
+              "rank": 17349,
+              "domain": "brilliant.tech",
+              "host": "brilliant.tech"
+            },
+            {
+              "rank": 17592,
+              "domain": "lockly.com",
+              "host": "lockly.com"
+            },
+            {
+              "rank": 17921,
+              "domain": "aloyoga.com",
+              "host": "aloyoga.com"
+            },
+            {
+              "rank": 18350,
+              "domain": "junaidjamshed.com",
+              "host": "junaidjamshed.com"
+            },
+            {
+              "rank": 18615,
+              "domain": "boat-lifestyle.com",
+              "host": "boat-lifestyle.com"
+            },
+            {
+              "rank": 18752,
+              "domain": "society6.com",
+              "host": "society6.com"
+            },
+            {
+              "rank": 19110,
+              "domain": "patou.com",
+              "host": "patou.com"
+            },
+            {
+              "rank": 20188,
+              "domain": "xtool.com",
+              "host": "xtool.com"
+            },
+            {
+              "rank": 20521,
+              "domain": "uaudio.com",
+              "host": "uaudio.com"
+            },
+            {
+              "rank": 20699,
+              "domain": "gymshark.com",
+              "host": "gymshark.com"
+            },
+            {
+              "rank": 21347,
+              "domain": "qikify.com",
+              "host": "qikify.com"
+            },
+            {
+              "rank": 21549,
+              "domain": "decathlon.net",
+              "host": "decathlon.com"
+            },
+            {
+              "rank": 21625,
+              "domain": "pepstores.com",
+              "host": "pepstores.com"
+            },
+            {
+              "rank": 21935,
+              "domain": "sensibo.com",
+              "host": "sensibo.com"
+            },
+            {
+              "rank": 22029,
+              "domain": "nzxt.com",
+              "host": "nzxt.com"
+            },
+            {
+              "rank": 22169,
+              "domain": "stylo.pk",
+              "host": "stylo.pk"
+            },
+            {
+              "rank": 22264,
+              "domain": "deodap.in",
+              "host": "deodap.in"
+            },
+            {
+              "rank": 22345,
+              "domain": "libas.in",
+              "host": "libas.in"
+            },
+            {
+              "rank": 22349,
+              "domain": "jockey.in",
+              "host": "jockey.in"
+            },
+            {
+              "rank": 22566,
+              "domain": "biggerpockets.com",
+              "host": "store.biggerpockets.com"
+            },
+            {
+              "rank": 22643,
+              "domain": "dream2000.com",
+              "host": "dream2000.com"
+            },
+            {
+              "rank": 22705,
+              "domain": "ethnc.com",
+              "host": "ethnc.com"
+            },
+            {
+              "rank": 22756,
+              "domain": "stanley1913.com",
+              "host": "stanley1913.com"
+            },
+            {
+              "rank": 22761,
+              "domain": "littleboxindia.com",
+              "host": "littleboxindia.com"
+            },
+            {
+              "rank": 22980,
+              "domain": "outfitters.com.pk",
+              "host": "outfitters.com.pk"
+            }
+          ]
+        }
+      },
+      "walked": 60,
+      "screened": 56,
+      "stop": "cap-reached",
+      "admitted": 9,
+      "admittedByLabel": {
+        "static": 6,
+        "js": 3,
+        "protected": 0
+      },
+      "rejected": {
+        "fewer-than-3-visible": 43,
+        "reference-unavailable": 4
+      },
+      "outsideFrame": {
+        "duplicate-operator": 1,
+        "no-key: store has no products": 2,
+        "no-key: key fetch failed: HTTP 429 from https://blurams.com/products/indoor-ai-security-value-pack.json": 1
+      },
+      "dev": 4,
+      "core": 5,
+      "meetsQuota": false,
+      "includedInCorePool": true
+    },
+    "mastodon": {
+      "quota": {
+        "core": 24,
+        "dev": 2,
+        "cap": 30,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 39,
+        "keptRows": 30
+      },
+      "frame": {
+        "url": "https://api.joinmastodon.org/servers?language=en",
+        "sha256": "5cb3f02fb5e2b16762950f17cd0b244e53a7031a73a206faf3a0a6aa2ae77a9e",
+        "at": "2026-11-09T14:26:38.909Z",
+        "entries": 172
+      },
+      "walked": 30,
+      "screened": 23,
+      "stop": "cap-reached",
+      "admitted": 20,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 20,
+        "protected": 0
+      },
+      "rejected": {
+        "reference-unavailable": 1,
+        "fewer-than-3-visible": 2
+      },
+      "outsideFrame": {
+        "no-key: public local timeline unavailable or no eligible status": 7
+      },
+      "dev": 2,
+      "core": 18,
+      "meetsQuota": false,
+      "includedInCorePool": true
+    },
+    "appstore": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "455b6d572f916257faa066d77064d8814da214de",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 14,
+        "keptRows": 14
+      },
+      "frame": {
+        "url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/100/apps.json + https://rss.marketingtools.apple.com/api/v2/us/apps/top-paid/100/apps.json",
+        "sha256": "1cabb7ad975ba3784c4d9f1f6b29a31cfc943eab9269192a05d2a651b50066c6",
+        "at": "2026-11-09T15:58:15.874Z",
+        "entries": 200
+      },
+      "walked": 14,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "steam": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 16,
+        "keptRows": 16
+      },
+      "frame": {
+        "url": "https://store.steampowered.com/api/featuredcategories?cc=us&l=english",
+        "sha256": "80d63385fdad86c8f6ae60136bf4425979b8e0847acc8891eed281a462906cf9",
+        "at": "2026-11-09T14:26:39.101Z",
+        "entries": 37
+      },
+      "walked": 16,
+      "screened": 16,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "off-entity-page:redirected": 1,
+        "off-entity-page:age-gate": 1
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "github": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60,
+        "capCounts": "in-frame"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 20,
+        "keptRows": 20
+      },
+      "frame": {
+        "url": "github search stars:>1000 sort=stars pages 1-10",
+        "sha256": "c7b5b858190e62667a984ea895defadde1330be63ebecf3ec7f6aac135d4ae53",
+        "at": "2026-11-09T14:27:41.864Z",
+        "entries": 1000
+      },
+      "walked": 20,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 14,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {
+        "no-key: no latest release": 5,
+        "v2-overlap": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "hn": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60,
+        "capCounts": "in-frame"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 21,
+        "keptRows": 21
+      },
+      "frame": {
+        "url": "https://hacker-news.firebaseio.com/v0/beststories.json",
+        "sha256": "c1e63a8316a93415862cd68018ef36a49ca6d51397cbc7dd95b3106191875c7d",
+        "at": "2026-11-09T14:26:38.989Z",
+        "entries": 200
+      },
+      "walked": 21,
+      "screened": 20,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "no-js-probe-unavailable": 2,
+        "reference-unavailable": 4
+      },
+      "outsideFrame": {
+        "no-key: item has no URL": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "crates": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 14,
+        "keptRows": 14
+      },
+      "frame": {
+        "url": "crates.io /crates sort=downloads pages 1-4",
+        "sha256": "ff3a497c2ea13215893d9f5c5d87e11905f8cb4db2d854a2141d61246fccc085",
+        "at": "2026-11-09T14:26:42.237Z",
+        "entries": 400
+      },
+      "walked": 14,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 14,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "npm": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 60,
+        "keptRows": 60
+      },
+      "frame": {
+        "url": "https://registry.npmjs.org/-/v1/search?text=keywords:javascript&popularity=1.0&quality=0.0&maintenance=0.0&size=250",
+        "sha256": "ecaacf29c06443c2485c9c3c90d7fd435d1d30e1e3f9b113a2707fdb36c45c94",
+        "at": "2026-11-09T14:26:39.192Z",
+        "entries": 250
+      },
+      "walked": 60,
+      "screened": 60,
+      "stop": "cap-reached",
+      "admitted": 10,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 0,
+        "protected": 10
+      },
+      "rejected": {
+        "fewer-than-3-visible": 38,
+        "reference-unavailable": 12
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 8,
+      "meetsQuota": false,
+      "includedInCorePool": true
+    },
+    "bluesky": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40,
+        "capCounts": "in-frame"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 15,
+        "keptRows": 15
+      },
+      "frame": {
+        "url": "bluesky searchActors news,science,music,sports,tech,art,books,politics,games,food",
+        "sha256": "9aa0692219d6f3783133749b78ed8f0c72b9fc304e60e56d1b15a0e17caf3548",
+        "at": "2026-11-09T14:26:48.764Z",
+        "entries": 249
+      },
+      "walked": 15,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 5,
+        "js": 9,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {
+        "no-key: no original post of at least 20 characters": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "huggingface": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40,
+        "capCounts": "attempted"
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "replay": {
+        "fromCommit": "455b6d572f916257faa066d77064d8814da214de",
+        "savedRows": 19,
+        "keptRows": 19
+      },
+      "frame": {
+        "url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=200",
+        "sha256": "62b46e16e6aaa4a2cb6e4c65a144d9dc382890d571fc848639134d19c2f8885f",
+        "at": "2026-11-09T14:26:38.920Z",
+        "entries": 200
+      },
+      "walked": 19,
+      "screened": 19,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "fewer-than-3-visible": 5
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    }
+  },
+  "entities": {
+    "shopify:nanit.com/floor-stand": {
+      "group": "core",
+      "source": "shopify",
+      "operator": "nanit.com",
+      "label": "js"
+    },
+    "shopify:chiikawamarket.jp/4570189213189": {
+      "group": "dev",
+      "source": "shopify",
+      "operator": "chiikawamarket.jp",
+      "label": "static"
+    },
+    "shopify:limelight.pk/r194801-fre-091": {
+      "group": "dev",
+      "source": "shopify",
+      "operator": "limelight.pk",
+      "label": "static"
+    },
+    "shopify:bodybuilding.com/elev8-creamy-rice-salted-caramel": {
+      "group": "dev",
+      "source": "shopify",
+      "operator": "bodybuilding.com",
+      "label": "static"
+    },
+    "shopify:lockly.com/lockly-secure-pro-latch-latest-version": {
+      "group": "core",
+      "source": "shopify",
+      "operator": "lockly.com",
+      "label": "static"
+    },
+    "shopify:stylo.pk/black-casual-softy-for-women-cl5689": {
+      "group": "core",
+      "source": "shopify",
+      "operator": "stylo.pk",
+      "label": "js"
+    },
+    "shopify:deodap.in/smiley-cartoon-stampers-for-kids-paper-crafts-and-rewards-10-pc-set": {
+      "group": "dev",
+      "source": "shopify",
+      "operator": "deodap.in",
+      "label": "static"
+    },
+    "shopify:stanley1913.com/aerolight-transit-bottle-16-oz-0-47-l-bts": {
+      "group": "core",
+      "source": "shopify",
+      "operator": "stanley1913.com",
+      "label": "static"
+    },
+    "shopify:littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black": {
+      "group": "core",
+      "source": "shopify",
+      "operator": "littleboxindia.com",
+      "label": "js"
+    },
+    "mastodon:mastodon.hosnet.fr/116368160464870280": {
+      "group": "dev",
+      "source": "mastodon",
+      "operator": "mastodon.hosnet.fr",
+      "label": "js"
+    },
+    "mastodon:skastodon.com/117583231739831030": {
+      "group": "dev",
+      "source": "mastodon",
+      "operator": "skastodon.com",
+      "label": "js"
+    },
+    "mastodon:rail.chat/117580685300573101": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "rail.chat",
+      "label": "js"
+    },
+    "mastodon:eupolicy.social/117586675609306385": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "eupolicy.social",
+      "label": "js"
+    },
+    "mastodon:theblower.au/117586603876468697": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "theblower.au",
+      "label": "js"
+    },
+    "mastodon:opalstack.social/117586459617245006": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "opalstack.social",
+      "label": "js"
+    },
+    "mastodon:nfld.me/117583711324117989": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "nfld.me",
+      "label": "js"
+    },
+    "mastodon:syzito.xyz/117585748858468265": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "syzito.xyz",
+      "label": "js"
+    },
+    "mastodon:nerdculture.de/117586711114078421": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "nerdculture.de",
+      "label": "js"
+    },
+    "mastodon:techtoots.com/117527377653186362": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "techtoots.com",
+      "label": "js"
+    },
+    "mastodon:wargamers.social/117586861089018250": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "wargamers.social",
+      "label": "js"
+    },
+    "mastodon:mastodonapp.uk/117586913187067572": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "mastodonapp.uk",
+      "label": "js"
+    },
+    "mastodon:silversword.online/117583278541173446": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "silversword.online",
+      "label": "js"
+    },
+    "mastodon:mstdn.business/117586866871946367": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "mstdn.business",
+      "label": "js"
+    },
+    "mastodon:elekk.xyz/117586359355148116": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "elekk.xyz",
+      "label": "js"
+    },
+    "mastodon:phpc.social/117586896156139581": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "phpc.social",
+      "label": "js"
+    },
+    "mastodon:mindly.social/117586945953468224": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "mindly.social",
+      "label": "js"
+    },
+    "mastodon:mastodon.la/117586844244409252": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "mastodon.la",
+      "label": "js"
+    },
+    "mastodon:hachyderm.io/117586935861791852": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "hachyderm.io",
+      "label": "js"
+    },
+    "mastodon:infosec.exchange/117586958861059725": {
+      "group": "core",
+      "source": "mastodon",
+      "operator": "infosec.exchange",
+      "label": "js"
+    },
+    "appstore:6756442328": {
+      "group": "dev",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:288419283": {
+      "group": "dev",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:309735670": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:650684932": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:459313476": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:1241909999": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:1375031369": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:6830004679": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:6448849666": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:1010311475": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:6822194774": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:1488269261": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:1605170923": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "appstore:333903271": {
+      "group": "core",
+      "source": "appstore",
+      "operator": "apple",
+      "label": "static"
+    },
+    "steam:4863540": {
+      "group": "dev",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:2869560": {
+      "group": "dev",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5447060": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5307520": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5496620": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:4767740": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5428760": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5472780": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:4864810": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:4145780": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:5416650": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:3415530": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:4492500": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "steam:4611240": {
+      "group": "core",
+      "source": "steam",
+      "operator": "valve",
+      "label": "static"
+    },
+    "github:sxyazi/yazi": {
+      "group": "dev",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:animate-css/animate.css": {
+      "group": "dev",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:team-spotube/spotube": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:nestjs/nest": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:pathwaycom/serviette": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:Egonex-AI/Understand-Anything": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:anywhere-labs/dsh-desktop": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:ocrmypdf/OCRmyPDF": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:huginn/huginn": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:chartjs/Chart.js": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:openai/codex": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:google/leveldb": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:JustVugg/colibri": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "github:pmndrs/zustand": {
+      "group": "core",
+      "source": "github",
+      "operator": "github",
+      "label": "js"
+    },
+    "hn:50414215": {
+      "group": "dev",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50416263": {
+      "group": "dev",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50422168": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50422069": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50421644": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50414427": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50417144": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50405678": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50404599": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50419645": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50423342": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50420265": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50414021": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "hn:50404428": {
+      "group": "core",
+      "source": "hn",
+      "operator": "ycombinator",
+      "label": "static"
+    },
+    "crates:portable-atomic": {
+      "group": "dev",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:rustls-pki-types": {
+      "group": "dev",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:textwrap": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:nix": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:pin-utils": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:serde_json": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:allocator-api2": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:num-integer": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:mio": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:hermit-abi": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:anstream": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:futures-core": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:rand_core": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "crates:quote": {
+      "group": "core",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "label": "js"
+    },
+    "npm:@webassemblyjs/ast": {
+      "group": "dev",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:@babel/parser": {
+      "group": "dev",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:@hey-api/codegen-core": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:quote-js-string": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:inquirer": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:typescript-eslint": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:reserved-identifiers": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:@lingui/message-utils": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:data-view-buffer": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "npm:is-identifier": {
+      "group": "core",
+      "source": "npm",
+      "operator": "npm",
+      "label": "protected"
+    },
+    "bluesky:did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "static"
+    },
+    "bluesky:did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o": {
+      "group": "dev",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "static"
+    },
+    "bluesky:did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r": {
+      "group": "dev",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "static"
+    },
+    "bluesky:did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "static"
+    },
+    "bluesky:did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "static"
+    },
+    "bluesky:did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "bluesky:did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o": {
+      "group": "core",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "label": "js"
+    },
+    "huggingface:FacebookAI/xlm-roberta-base": {
+      "group": "dev",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:cross-encoder/ms-marco-MiniLM-L4-v2": {
+      "group": "dev",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:BAAI/bge-base-en-v1.5": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:HuggingFaceTB/SmolLM2-135M": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:cardiffnlp/twitter-roberta-base-sentiment-latest": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:Qwen/Qwen3.5-9B": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:ornith-ai/Ornith-1.5-9B-GGUF": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:lmstudio-community/Qwen3.8-27B-MLX-6bit": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:Qwen/Qwen3.6-35B-A3B": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:jonatasgrosman/wav2vec2-large-xlsr-53-russian": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:Snowflake/snowflake-arctic-embed-l-v2.0": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:Qwen/Qwen3.8-Flash-Next": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:baidu/Unlimited-OCR": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    },
+    "huggingface:Qwen/Qwen3-4B-Instruct-2507": {
+      "group": "core",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "label": "static"
+    }
+  }
+}

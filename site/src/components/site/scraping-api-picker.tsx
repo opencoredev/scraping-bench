@@ -44,8 +44,9 @@ function Choice({ label, pressed, onClick }: { label: string; pressed: boolean; 
       type="button"
       onClick={onClick}
       aria-pressed={pressed}
-      className={`h-9 rounded-md border px-3 text-sm ${pressed ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}
+      className={`focus-ring flex h-9 shrink-0 items-center gap-2 rounded-[0.4rem] px-2.5 text-sm whitespace-nowrap sm:px-3 ${pressed ? "bg-neutral-3 text-foreground" : "text-neutral-7 hover:text-foreground"}`}
     >
+      {pressed ? <span aria-hidden className="size-1.5 rounded-full bg-brand" /> : null}
       {label}
     </button>
   );
@@ -65,7 +66,7 @@ export function ScrapingApiPicker({ tracks }: { tracks: readonly PickerTrack[] }
     <div className="pb-8">
       <fieldset>
         <legend className="text-sm font-medium">The job</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="surface mt-2 inline-flex max-w-full gap-1 overflow-x-auto p-1 [scrollbar-width:none]">
           {tracks.map((t) => (
             <Choice key={t.id} label={t.label} pressed={t.id === track.id} onClick={() => setTrackId(t.id)} />
           ))}
@@ -73,28 +74,28 @@ export function ScrapingApiPicker({ tracks }: { tracks: readonly PickerTrack[] }
       </fieldset>
       <fieldset className="mt-5">
         <legend className="text-sm font-medium">What matters most</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="surface mt-2 inline-flex max-w-full gap-1 overflow-x-auto p-1 [scrollbar-width:none]">
           {track.priorities.map((p) => (
             <Choice key={p} label={PRIORITY_LABELS[p]} pressed={p === priority} onClick={() => setWanted(p)} />
           ))}
         </div>
       </fieldset>
 
-      <section aria-live="polite" className="mt-8 border-t border-border pt-8">
+      <section aria-live="polite" className="mt-10">
         <h2 className="text-base font-medium">
           {track.label} <span className="ml-1 text-sm font-normal text-muted-foreground">{`${track.tasks} tasks · ${track.what}`}</span>
         </h2>
         <p className="mt-3 max-w-prose text-sm text-pretty text-foreground">{track.lead}</p>
-        <div className="relative mt-5 -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative mt-5 overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[680px] table-fixed text-left text-sm tabular-nums">
             <caption className="sr-only">{`${track.label} providers ordered by ${PRIORITY_LABELS[priority].toLowerCase()}`}</caption>
             <thead className="text-xs text-muted-foreground">
               <tr className="border-b border-border">
                 <th scope="col" className="w-[18%] py-2 pr-4 font-normal">Provider</th>
                 <th scope="col" className="w-[30%] py-2 pr-4 font-normal">Standing on tasks done</th>
-                <th scope="col" className={`w-[18%] py-2 pr-4 font-normal ${priority === "done" ? "text-foreground" : ""}`}>Tasks done</th>
-                <th scope="col" className={`w-[17%] py-2 pr-4 font-normal ${priority === "cost" ? "text-foreground" : ""}`}>Cost per finished task</th>
-                <th scope="col" className={`py-2 font-normal ${priority === "speed" ? "text-foreground" : ""}`}>Median time</th>
+                <th scope="col" className={`w-[18%] py-2 pr-4 font-normal ${priority === "done" ? "text-brand" : ""}`}>Tasks done</th>
+                <th scope="col" className={`w-[17%] py-2 pr-4 font-normal ${priority === "cost" ? "text-brand" : ""}`}>Cost per finished task</th>
+                <th scope="col" className={`py-2 font-normal ${priority === "speed" ? "text-brand" : ""}`}>Median time</th>
               </tr>
             </thead>
             <tbody>
@@ -124,7 +125,7 @@ export function ScrapingApiPicker({ tracks }: { tracks: readonly PickerTrack[] }
         <p className="mt-4 max-w-prose text-xs text-pretty text-muted-foreground">{ORDER_NOTE[priority]}</p>
         {track.notes.length > 0 ? <p className="mt-2 max-w-prose text-xs text-pretty text-muted-foreground">{track.notes.join(" ")}</p> : null}
         <p className="mt-3 max-w-prose text-sm text-pretty text-muted-foreground">
-          <Link href={`/${track.id}`} className="text-foreground underline decoration-foreground/30 underline-offset-[3px] hover:decoration-foreground">
+          <Link href={`/${track.id}`} className="text-foreground underline decoration-neutral-6 decoration-dotted underline-offset-4 hover:decoration-foreground">
             {`All ${track.label.toLowerCase()} results, with charts`}
           </Link>
         </p>

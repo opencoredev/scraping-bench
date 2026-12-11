@@ -1,0 +1,3087 @@
+{
+  "formatVersion": 1,
+  "campaign": "20261125",
+  "phase": "core",
+  "runId": "wb-v3-20261125-core",
+  "seed": "v3-draw-20261109",
+  "inputs": {
+    "summarySha256": "09013c2c911e7329280c554e98978d0f5179c9b8f29bfaadc3d74d9b5c0179d6",
+    "manifestSha256": "a8596275d58983aa47ecd06de130c0426f13e77c1ace280cddd7eeed98812a18",
+    "freezeManifestSha256": "8f50d3e33a08eed953634e4a1659f83c9a382eef9c04957f95531c6bbed5f12f",
+    "settingsMatrixSha256": "f518818ac0bb67adec139051d600e668c793566c2091109f3c40fea84106ca15"
+  },
+  "run": {
+    "firstWindowAt": "2026-11-25T08:38:19.709Z",
+    "lastWindowAt": "2026-11-25T10:11:52.470Z",
+    "sessions": [
+      {
+        "from": "2026-11-25T08:38:19.709Z",
+        "to": "2026-11-25T10:11:52.470Z",
+        "tasks": 59
+      }
+    ],
+    "windows": {
+      "providers": 59,
+      "controls": 0
+    },
+    "oracleFetches": 708,
+    "referenceRenders": 118
+  },
+  "limits": {
+    "taskDeadlineMs": 120000,
+    "providerCalls": 2,
+    "modelTurns": 11,
+    "readingBudgetBytes": 256000
+  },
+  "model": "claude-haiku-5-5",
+  "design": {
+    "frozenAt": "2026-11-25T06:09:43.789Z",
+    "frozenTasks": 60,
+    "fieldsPerTask": [
+      3
+    ],
+    "core": {
+      "tasks": 59,
+      "byLabel": {
+        "js": 26,
+        "protected": 6,
+        "static": 27
+      },
+      "bySource": {
+        "appstore": 5,
+        "bluesky": 6,
+        "crates": 5,
+        "github": 6,
+        "hn": 6,
+        "huggingface": 6,
+        "mastodon": 10,
+        "npm": 6,
+        "shopify": 3,
+        "steam": 6
+      }
+    },
+    "coreFile": "core-tasks-repair1.json",
+    "controlsRepair": {
+      "dropped": [
+        {
+          "taskId": "mastodon/wargamers.social/117586861089018250",
+          "reason": "correct-page control failed while its gate failed"
+        },
+        {
+          "taskId": "steam/3415530",
+          "reason": "correct-page control failed while its gate failed"
+        },
+        {
+          "taskId": "github/Egonex-AI/Understand-Anything",
+          "reason": "correct-page control failed while its gate failed"
+        },
+        {
+          "taskId": "hn/50422069",
+          "reason": "correct-page control failed while its gate failed"
+        },
+        {
+          "taskId": "npm/@hey-api/codegen-core",
+          "reason": "correct-page control failed while its gate failed"
+        }
+      ],
+      "replaced": 5
+    },
+    "pilot": {
+      "tasks": 20,
+      "byLabel": {
+        "js": 8,
+        "protected": 2,
+        "static": 10
+      },
+      "bySource": {
+        "appstore": 2,
+        "bluesky": 2,
+        "crates": 2,
+        "github": 2,
+        "hn": 2,
+        "huggingface": 2,
+        "mastodon": 2,
+        "npm": 2,
+        "shopify": 2,
+        "steam": 2
+      }
+    },
+    "sources": [
+      {
+        "source": "shopify",
+        "coreTasks": 3,
+        "pilotTasks": 2,
+        "operators": 3,
+        "labels": {
+          "static": 1,
+          "js": 2,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "title",
+            "kind": "text"
+          },
+          {
+            "name": "vendor",
+            "kind": "text"
+          },
+          {
+            "name": "sku",
+            "kind": "identifier"
+          },
+          {
+            "name": "options",
+            "kind": "text-set"
+          }
+        ],
+        "examplePage": "https://lockly.com/products/lockly-secure-pro-latch-latest-version",
+        "keyHosts": [
+          "littleboxindia.com",
+          "lockly.com",
+          "stylo.pk"
+        ]
+      },
+      {
+        "source": "mastodon",
+        "coreTasks": 10,
+        "pilotTasks": 2,
+        "operators": 10,
+        "labels": {
+          "static": 0,
+          "js": 10,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "display_name",
+            "kind": "text"
+          },
+          {
+            "name": "username",
+            "kind": "identifier"
+          },
+          {
+            "name": "posted",
+            "kind": "date"
+          },
+          {
+            "name": "post",
+            "kind": "text"
+          }
+        ],
+        "examplePage": "https://mstdn.business/@redoctor/117586866871946367",
+        "keyHosts": [
+          "infosec.exchange",
+          "mastodon.la",
+          "mastodonapp.uk",
+          "mstdn.business",
+          "nerdculture.de",
+          "nfld.me",
+          "opalstack.social",
+          "rail.chat",
+          "silversword.online",
+          "theblower.au"
+        ]
+      },
+      {
+        "source": "appstore",
+        "coreTasks": 5,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 5,
+          "js": 0,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "version",
+            "kind": "identifier"
+          },
+          {
+            "name": "seller",
+            "kind": "text"
+          },
+          {
+            "name": "genre",
+            "kind": "text"
+          }
+        ],
+        "examplePage": "https://apps.apple.com/us/app/id1010311475",
+        "keyHosts": [
+          "itunes.apple.com"
+        ]
+      },
+      {
+        "source": "steam",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 6,
+          "js": 0,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "developer",
+            "kind": "text"
+          },
+          {
+            "name": "publisher",
+            "kind": "text"
+          },
+          {
+            "name": "released",
+            "kind": "date"
+          }
+        ],
+        "examplePage": "https://store.steampowered.com/app/5428760/",
+        "keyHosts": [
+          "store.steampowered.com"
+        ]
+      },
+      {
+        "source": "github",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 0,
+          "js": 6,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "release",
+            "kind": "identifier"
+          },
+          {
+            "name": "license",
+            "kind": "identifier"
+          },
+          {
+            "name": "language",
+            "kind": "text"
+          }
+        ],
+        "examplePage": "https://github.com/team-spotube/spotube",
+        "keyHosts": [
+          "api.github.com"
+        ]
+      },
+      {
+        "source": "hn",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 6,
+          "js": 0,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "title",
+            "kind": "text"
+          },
+          {
+            "name": "author",
+            "kind": "identifier"
+          },
+          {
+            "name": "site",
+            "kind": "text"
+          }
+        ],
+        "examplePage": "https://news.ycombinator.com/item?id=50423342",
+        "keyHosts": [
+          "hacker-news.firebaseio.com"
+        ]
+      },
+      {
+        "source": "crates",
+        "coreTasks": 5,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 0,
+          "js": 5,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "version",
+            "kind": "identifier"
+          },
+          {
+            "name": "description",
+            "kind": "text"
+          },
+          {
+            "name": "license",
+            "kind": "identifier"
+          }
+        ],
+        "examplePage": "https://crates.io/crates/hermit-abi",
+        "keyHosts": [
+          "crates.io"
+        ]
+      },
+      {
+        "source": "npm",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 0,
+          "js": 0,
+          "protected": 6
+        },
+        "fields": [
+          {
+            "name": "version",
+            "kind": "identifier"
+          },
+          {
+            "name": "description",
+            "kind": "text"
+          },
+          {
+            "name": "license",
+            "kind": "identifier"
+          }
+        ],
+        "examplePage": "https://www.npmjs.com/package/typescript-eslint",
+        "keyHosts": [
+          "registry.npmjs.org"
+        ]
+      },
+      {
+        "source": "bluesky",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 3,
+          "js": 3,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "display_name",
+            "kind": "text"
+          },
+          {
+            "name": "handle",
+            "kind": "identifier"
+          },
+          {
+            "name": "post",
+            "kind": "text"
+          },
+          {
+            "name": "posted",
+            "kind": "date"
+          }
+        ],
+        "examplePage": "https://bsky.app/profile/therestpolitics.bsky.social/post/3mzdzubn3n22k",
+        "keyHosts": [
+          "public.api.bsky.app"
+        ]
+      },
+      {
+        "source": "huggingface",
+        "coreTasks": 6,
+        "pilotTasks": 2,
+        "operators": 1,
+        "labels": {
+          "static": 6,
+          "js": 0,
+          "protected": 0
+        },
+        "fields": [
+          {
+            "name": "task",
+            "kind": "text"
+          },
+          {
+            "name": "library",
+            "kind": "text"
+          },
+          {
+            "name": "license",
+            "kind": "identifier"
+          }
+        ],
+        "examplePage": "https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "keyHosts": [
+          "huggingface.co"
+        ]
+      }
+    ]
+  },
+  "v2": {
+    "tasks": 40,
+    "families": {
+      "js-rendered-field": 2,
+      "docs-heading": 35,
+      "package-version": 3
+    },
+    "fieldsPerTask": [
+      1
+    ],
+    "sites": 37
+  },
+  "settingsRule": "Each provider's default lane plus two harness settings where the API exposes them: US location and cache off (keys are live). Nothing else is sent: no JS rendering, no anti-bot or proxy tier, no content filter. Wire keys are flattened request fields: `a.b` for nested body fields. Docs read 2026-11-09; no provider API was called.",
+  "providers": [
+    {
+      "id": "browserbase",
+      "name": "Browserbase",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST /v1/fetch with format markdown, as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "Fetch never runs JavaScript; no browser session is used."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "proxies defaults to false and is not sent."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "Fetch has no content filter parameter."
+        },
+        "cache": {
+          "kind": "not-settable",
+          "note": "Fetch documents no cache parameter."
+        },
+        "location": {
+          "kind": "not-settable",
+          "note": "proxies is a boolean with no geolocation field in the current reference; turning it on would add a proxy tier, which the matrix never does."
+        },
+        "maxCallUsd": {
+          "usd": 0.004,
+          "note": "One Fetch request at $0.004 (pricing.ts)."
+        },
+        "sources": [
+          "https://docs.browserbase.com/reference/api/fetch-a-page",
+          "https://docs.browserbase.com/account/billing/plans"
+        ]
+      }
+    },
+    {
+      "id": "contextdev",
+      "name": "Context.dev",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST /v1/web/scrape with formats.markdown, as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "No rendering switch is sent; sharedParams.waitFor stays at its default (500 ms)."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "The API documents no anti-bot option; browser profiles and actions are not sent."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "sharedParams.mainContentOnly defaults to false and is not sent; no include or exclude selectors."
+        },
+        "cache": {
+          "kind": "off",
+          "wire": {
+            "maxAgeMs": 0
+          },
+          "note": "maxAgeMs defaults to 259200000 (3 days); 0 fetches fresh."
+        },
+        "location": {
+          "kind": "country",
+          "country": "US",
+          "wire": {
+            "sharedParams.country": "US"
+          },
+          "note": "sharedParams.country is the proxy country (two-letter, case-insensitive). The default when omitted is not documented."
+        },
+        "maxCallUsd": {
+          "usd": 0.011,
+          "note": "5 credits x $0.0022 (pricing.ts), as in the v2.1 config and the v3 worksheet. The reference says 'From 1 credit'; it doesn't say whether a country adds credits, so the pilot records credits_consumed."
+        },
+        "sources": [
+          "https://docs.context.dev/api-reference/web-scraping/scrape.md",
+          "https://docs.context.dev/scrape/freshness-and-caching.md",
+          "https://docs.context.dev/scrape/location-and-headers.md"
+        ]
+      }
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST /v2/scrape with formats [markdown], as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "The v2 scrape API has no rendering switch; Firecrawl decides. waitFor (default 0) and actions are not sent."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "proxy is left at its default `auto` (basic, falling back to enhanced). It is never set to enhanced."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "onlyMainContent is not sent. Its API default is true, so the default response is main-content filtered, as in v2."
+        },
+        "cache": {
+          "kind": "off",
+          "wire": {
+            "maxAge": 0
+          },
+          "note": "maxAge defaults to 172800000 ms (2 days); 0 always scrapes fresh. storeInCache stays at its default."
+        },
+        "location": {
+          "kind": "country",
+          "country": "US",
+          "wire": {
+            "location.country": "US"
+          },
+          "note": "location.country defaults to US, so this restates the default and makes it explicit."
+        },
+        "maxCallUsd": {
+          "usd": 0.025,
+          "note": "5 credits x $0.005 (pricing.ts), the v3 worksheet's bound. A basic scrape is 1 credit and the docs say enhanced proxies carry no surcharge."
+        },
+        "sources": [
+          "https://docs.firecrawl.dev/api-reference/endpoint/scrape",
+          "https://www.firecrawl.dev/pricing"
+        ]
+      }
+    },
+    {
+      "id": "linkup",
+      "name": "Linkup",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST /v1/fetch with the URL only, as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "renderJs defaults to false and is not sent."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "mode stays at its default `standard`; `pro` is not sent."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "The fetch endpoint has no content filter parameter."
+        },
+        "cache": {
+          "kind": "not-settable",
+          "note": "The fetch reference documents no cache or freshness parameter."
+        },
+        "location": {
+          "kind": "not-settable",
+          "note": "The fetch reference documents no location or country parameter."
+        },
+        "maxCallUsd": {
+          "usd": 0.005,
+          "note": "pricing.ts lists $0.001 for a standard fetch and $0.005 rendered; the v3 worksheet reserves $0.005."
+        },
+        "sources": [
+          "https://docs.linkup.so/pages/documentation/endpoints/fetch/reference",
+          "https://docs.linkup.so/pages/documentation/platform/pricing"
+        ]
+      }
+    },
+    {
+      "id": "string",
+      "name": "String",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST /v1/fetch with format markdown, as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "executeJS and waitUntil are not sent; String decides rendering from the URL."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "String has no anti-bot flag and picks its proxy tier from the URL. solveCaptcha is left at its API default (true), as in v2."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "mainContentOnly defaults to false and is not sent; markdownMode stays at its default `full`."
+        },
+        "cache": {
+          "kind": "not-settable",
+          "note": "The fetch reference documents no cache parameter, and unknown fields are rejected."
+        },
+        "location": {
+          "kind": "country",
+          "country": "US",
+          "wire": {
+            "countryCode": "US"
+          },
+          "note": "countryCode is the ISO alpha-2 proxy country, with no documented default. unsupported_geography (400) or geography_unavailable (503) is recorded as the provider's error."
+        },
+        "maxCallUsd": {
+          "usd": 0.006,
+          "note": "browser_premium, String's highest billed request type, at the Starter rate (pricing.ts)."
+        },
+        "sources": [
+          "https://portal.usestring.ai/docs/api-reference/fetch",
+          "https://portal.usestring.ai/docs/get-started/pricing"
+        ]
+      }
+    },
+    {
+      "id": "tinyfish",
+      "name": "TinyFish",
+      "status": "run",
+      "settings": {
+        "lane": {
+          "value": "default",
+          "note": "POST api.fetch.tinyfish.ai with urls and format markdown, as v2's default lane."
+        },
+        "jsRendering": {
+          "sent": false,
+          "note": "Fetch has no rendering switch; TinyFish decides."
+        },
+        "antiBot": {
+          "sent": false,
+          "note": "Fetch has no anti-bot or stealth parameter."
+        },
+        "contentFilter": {
+          "sent": false,
+          "note": "include_selectors, exclude_selectors and highlights are not sent, so automatic boilerplate removal stays at its default."
+        },
+        "cache": {
+          "kind": "off",
+          "wire": {
+            "ttl": 0
+          },
+          "note": "Omitting ttl accepts any cached entry; 0 forces a live fetch."
+        },
+        "location": {
+          "kind": "not-settable",
+          "note": "Fetch documents no location, country or proxy parameter."
+        },
+        "maxCallUsd": {
+          "usd": 0.001,
+          "note": "The account's wallet contract is $0 per Fetch URL (pricing.ts) and the worksheet counts the daily grant; $0.001 is the v2.1 enforced bound."
+        },
+        "sources": [
+          "https://docs.tinyfish.ai/fetch-api/reference",
+          "https://docs.tinyfish.ai/api-reference/wallet/get-wallet"
+        ]
+      }
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "status": "not-run"
+    },
+    {
+      "id": "scrapfly",
+      "name": "Scrapfly",
+      "status": "not-run"
+    },
+    {
+      "id": "jina",
+      "name": "Jina Reader",
+      "status": "not-run"
+    },
+    {
+      "id": "you",
+      "name": "You.com",
+      "status": "not-run"
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "status": "not-run"
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "status": "not-run"
+    },
+    {
+      "id": "brightdata",
+      "name": "Bright Data",
+      "status": "not-run"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "status": "not-run"
+    }
+  ],
+  "summary": {
+    "campaign": "20261125",
+    "phase": "core",
+    "frozenCore": 59,
+    "eligible": {
+      "tasks": 59,
+      "operatorClusters": 21,
+      "platformClusters": 10
+    },
+    "gate85": {
+      "eligibleShare": 1,
+      "pass": true
+    },
+    "providers": {
+      "complete": [
+        "contextdev",
+        "firecrawl",
+        "linkup",
+        "string",
+        "tinyfish"
+      ],
+      "incomplete": []
+    },
+    "headline": [
+      {
+        "provider": "contextdev",
+        "allFields": {
+          "successes": 58.666666666666664,
+          "tasks": 59,
+          "rate": 0.9943502824858756,
+          "operatorCi": [
+            0.9788359788359788,
+            1
+          ],
+          "platformCi": [
+            0.9848484848484849,
+            1
+          ]
+        },
+        "fieldAccuracy": {
+          "successes": 58.888888888888886,
+          "tasks": 59,
+          "rate": 0.9981167608286252,
+          "operatorCi": [
+            0.9929453262786596,
+            1
+          ],
+          "platformCi": [
+            0.9949494949494948,
+            1
+          ]
+        },
+        "byKind": {
+          "text": {
+            "successes": 275,
+            "tasks": 276,
+            "rate": 0.9963768115942029
+          },
+          "identifier": {
+            "successes": 210,
+            "tasks": 210,
+            "rate": 1
+          },
+          "date": {
+            "successes": 39,
+            "tasks": 39,
+            "rate": 1
+          },
+          "text-set": {
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1
+          }
+        },
+        "staleContent": 0,
+        "inResponse": {
+          "allFields": {
+            "successes": 59,
+            "tasks": 59,
+            "rate": 1
+          },
+          "fields": {
+            "successes": 177,
+            "tasks": 177,
+            "rate": 1
+          }
+        },
+        "tier": "top"
+      },
+      {
+        "provider": "string",
+        "allFields": {
+          "successes": 51,
+          "tasks": 59,
+          "rate": 0.864406779661017,
+          "operatorCi": [
+            0.6481209150326798,
+            1
+          ],
+          "platformCi": [
+            0.6610169491525424,
+            1
+          ]
+        },
+        "fieldAccuracy": {
+          "successes": 53.99999999999999,
+          "tasks": 59,
+          "rate": 0.9152542372881355,
+          "operatorCi": [
+            0.7826013013901211,
+            1
+          ],
+          "platformCi": [
+            0.7909604519774011,
+            1
+          ]
+        },
+        "byKind": {
+          "text": {
+            "successes": 255,
+            "tasks": 276,
+            "rate": 0.9239130434782609
+          },
+          "identifier": {
+            "successes": 192,
+            "tasks": 210,
+            "rate": 0.9142857142857143
+          },
+          "date": {
+            "successes": 33,
+            "tasks": 39,
+            "rate": 0.8461538461538461
+          },
+          "text-set": {
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1
+          }
+        },
+        "staleContent": 0,
+        "inResponse": {
+          "allFields": {
+            "successes": 46,
+            "tasks": 59,
+            "rate": 0.7796610169491526
+          },
+          "fields": {
+            "successes": 161,
+            "tasks": 177,
+            "rate": 0.9096045197740112
+          }
+        },
+        "tier": "top"
+      },
+      {
+        "provider": "firecrawl",
+        "allFields": {
+          "successes": 41,
+          "tasks": 59,
+          "rate": 0.6949152542372882,
+          "operatorCi": [
+            0.4647761569416499,
+            0.9152542372881355
+          ],
+          "platformCi": [
+            0.430282634032634,
+            0.9111111111111112
+          ]
+        },
+        "fieldAccuracy": {
+          "successes": 49.222222222222214,
+          "tasks": 59,
+          "rate": 0.8342749529190205,
+          "operatorCi": [
+            0.6976242070221721,
+            0.9555555555555556
+          ],
+          "platformCi": [
+            0.6880972084298796,
+            0.9515151515151514
+          ]
+        },
+        "byKind": {
+          "text": {
+            "successes": 249,
+            "tasks": 276,
+            "rate": 0.9021739130434783
+          },
+          "identifier": {
+            "successes": 152,
+            "tasks": 210,
+            "rate": 0.7238095238095238
+          },
+          "date": {
+            "successes": 36,
+            "tasks": 39,
+            "rate": 0.9230769230769231
+          },
+          "text-set": {
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1
+          }
+        },
+        "staleContent": 0,
+        "inResponse": {
+          "allFields": {
+            "successes": 37,
+            "tasks": 59,
+            "rate": 0.6271186440677966
+          },
+          "fields": {
+            "successes": 145,
+            "tasks": 177,
+            "rate": 0.8192090395480226
+          }
+        },
+        "tier": "below"
+      },
+      {
+        "provider": "tinyfish",
+        "allFields": {
+          "successes": 25.666666666666668,
+          "tasks": 59,
+          "rate": 0.43502824858757067,
+          "operatorCi": [
+            0.22413557565479555,
+            0.6666666666666667
+          ],
+          "platformCi": [
+            0.21052631578947367,
+            0.6611111111111112
+          ]
+        },
+        "fieldAccuracy": {
+          "successes": 36.777777777777764,
+          "tasks": 59,
+          "rate": 0.6233521657250468,
+          "operatorCi": [
+            0.44212436868686866,
+            0.7950191570881224
+          ],
+          "platformCi": [
+            0.4425925925925925,
+            0.7914290935672512
+          ]
+        },
+        "byKind": {
+          "text": {
+            "successes": 180,
+            "tasks": 276,
+            "rate": 0.6521739130434783
+          },
+          "identifier": {
+            "successes": 115,
+            "tasks": 210,
+            "rate": 0.5476190476190477
+          },
+          "date": {
+            "successes": 33,
+            "tasks": 39,
+            "rate": 0.8461538461538461
+          },
+          "text-set": {
+            "successes": 3,
+            "tasks": 6,
+            "rate": 0.5
+          }
+        },
+        "staleContent": 1,
+        "inResponse": {
+          "allFields": {
+            "successes": 28,
+            "tasks": 59,
+            "rate": 0.4745762711864407
+          },
+          "fields": {
+            "successes": 119,
+            "tasks": 177,
+            "rate": 0.672316384180791
+          }
+        },
+        "tier": "below"
+      },
+      {
+        "provider": "linkup",
+        "allFields": {
+          "successes": 22,
+          "tasks": 59,
+          "rate": 0.3728813559322034,
+          "operatorCi": [
+            0.12162162162162163,
+            0.625
+          ],
+          "platformCi": [
+            0.11666666666666667,
+            0.6969982847341334
+          ]
+        },
+        "fieldAccuracy": {
+          "successes": 32.666666666666664,
+          "tasks": 59,
+          "rate": 0.5536723163841808,
+          "operatorCi": [
+            0.3611111111111111,
+            0.736560799150405
+          ],
+          "platformCi": [
+            0.3650793650793651,
+            0.7844487179487177
+          ]
+        },
+        "byKind": {
+          "text": {
+            "successes": 177,
+            "tasks": 276,
+            "rate": 0.6413043478260869
+          },
+          "identifier": {
+            "successes": 93,
+            "tasks": 210,
+            "rate": 0.44285714285714284
+          },
+          "date": {
+            "successes": 18,
+            "tasks": 39,
+            "rate": 0.46153846153846156
+          },
+          "text-set": {
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1
+          }
+        },
+        "staleContent": 0,
+        "inResponse": {
+          "allFields": {
+            "successes": 22,
+            "tasks": 59,
+            "rate": 0.3728813559322034
+          },
+          "fields": {
+            "successes": 103,
+            "tasks": 177,
+            "rate": 0.5819209039548022
+          }
+        },
+        "tier": "below"
+      }
+    ],
+    "leader": "contextdev",
+    "gaps": [
+      {
+        "provider": "string",
+        "leader": "contextdev",
+        "difference": -0.12994350282485875,
+        "operatorCi": [
+          -0.346960958296362,
+          0.0049751243781094535
+        ],
+        "platformCi": [
+          -0.3333333333333333,
+          0
+        ],
+        "verdict": "unresolved difference"
+      },
+      {
+        "provider": "firecrawl",
+        "leader": "contextdev",
+        "difference": -0.2994350282485876,
+        "operatorCi": [
+          -0.5297619047619048,
+          -0.0773809523809524
+        ],
+        "platformCi": [
+          -0.5679113539769277,
+          -0.08196205794411802
+        ],
+        "verdict": "resolved"
+      },
+      {
+        "provider": "tinyfish",
+        "leader": "contextdev",
+        "difference": -0.559322033898305,
+        "operatorCi": [
+          -0.770118825722274,
+          -0.3229125330687831
+        ],
+        "platformCi": [
+          -0.7894736842105263,
+          -0.3333333333333333
+        ],
+        "verdict": "resolved"
+      },
+      {
+        "provider": "linkup",
+        "leader": "contextdev",
+        "difference": -0.6214689265536724,
+        "operatorCi": [
+          -0.8727344877344877,
+          -0.3696969696969697
+        ],
+        "platformCi": [
+          -0.8749999999999999,
+          -0.3018867924528302
+        ],
+        "verdict": "resolved"
+      }
+    ],
+    "labels": [
+      {
+        "label": "static",
+        "view": {
+          "tasks": 27,
+          "operators": 6,
+          "stacks": [
+            "appstore",
+            "bluesky",
+            "hn",
+            "huggingface",
+            "shopify",
+            "steam"
+          ],
+          "largestOperator": {
+            "operator": "hn:ycombinator",
+            "tasks": 6,
+            "share": 0.222
+          },
+          "passes": true
+        },
+        "platforms": 6,
+        "labelDriftLeftOut": 0,
+        "inference": "intervals",
+        "providers": [
+          {
+            "provider": "contextdev",
+            "successes": 27,
+            "tasks": 27,
+            "rate": 1,
+            "operatorCi": [
+              1,
+              1
+            ],
+            "platformCi": [
+              1,
+              1
+            ]
+          },
+          {
+            "provider": "string",
+            "successes": 27,
+            "tasks": 27,
+            "rate": 1,
+            "operatorCi": [
+              1,
+              1
+            ],
+            "platformCi": [
+              1,
+              1
+            ]
+          },
+          {
+            "provider": "firecrawl",
+            "successes": 20.666666666666668,
+            "tasks": 27,
+            "rate": 0.7654320987654322,
+            "operatorCi": [
+              0.35714285714285715,
+              1
+            ],
+            "platformCi": [
+              0.35714285714285715,
+              1
+            ]
+          },
+          {
+            "provider": "linkup",
+            "successes": 18,
+            "tasks": 27,
+            "rate": 0.6666666666666666,
+            "operatorCi": [
+              0.22580645161290322,
+              1
+            ],
+            "platformCi": [
+              0.22580645161290322,
+              1
+            ]
+          },
+          {
+            "provider": "tinyfish",
+            "successes": 14,
+            "tasks": 27,
+            "rate": 0.5185185185185185,
+            "operatorCi": [
+              0.1875,
+              0.9032258064516129
+            ],
+            "platformCi": [
+              0.1875,
+              0.9032258064516129
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "provider": "string",
+            "leader": "contextdev",
+            "difference": 0,
+            "operatorCi": [
+              0,
+              0
+            ],
+            "platformCi": [
+              0,
+              0
+            ],
+            "verdict": "unresolved difference"
+          },
+          {
+            "provider": "firecrawl",
+            "leader": "contextdev",
+            "difference": -0.23456790123456792,
+            "operatorCi": [
+              -0.6428571428571429,
+              0
+            ],
+            "platformCi": [
+              -0.6428571428571429,
+              0
+            ],
+            "verdict": "unresolved difference"
+          },
+          {
+            "provider": "linkup",
+            "leader": "contextdev",
+            "difference": -0.3333333333333333,
+            "operatorCi": [
+              -0.7741935483870968,
+              0
+            ],
+            "platformCi": [
+              -0.7741935483870968,
+              0
+            ],
+            "verdict": "unresolved difference"
+          },
+          {
+            "provider": "tinyfish",
+            "leader": "contextdev",
+            "difference": -0.48148148148148145,
+            "operatorCi": [
+              -0.8125,
+              -0.0967741935483871
+            ],
+            "platformCi": [
+              -0.8125,
+              -0.0967741935483871
+            ],
+            "verdict": "resolved"
+          }
+        ],
+        "spread": {
+          "value": 0.4814814814814815,
+          "operatorCi": [
+            0.13043478260869568,
+            0.8333333333333334
+          ],
+          "platformCi": [
+            0.13043478260869568,
+            0.8333333333333334
+          ]
+        }
+      },
+      {
+        "label": "js",
+        "view": {
+          "tasks": 25,
+          "operators": 14,
+          "stacks": [
+            "bluesky",
+            "crates",
+            "github",
+            "mastodon",
+            "shopify"
+          ],
+          "largestOperator": {
+            "operator": "github:github",
+            "tasks": 6,
+            "share": 0.24
+          },
+          "passes": true
+        },
+        "platforms": 5,
+        "labelDriftLeftOut": 1,
+        "inference": "intervals",
+        "providers": [
+          {
+            "provider": "contextdev",
+            "successes": 24.666666666666668,
+            "tasks": 25,
+            "rate": 0.9866666666666667,
+            "operatorCi": [
+              0.9473684210526315,
+              1
+            ],
+            "platformCi": [
+              0.9722222222222222,
+              1
+            ]
+          },
+          {
+            "provider": "firecrawl",
+            "successes": 17.333333333333336,
+            "tasks": 25,
+            "rate": 0.6933333333333335,
+            "operatorCi": [
+              0.41661036036036037,
+              1
+            ],
+            "platformCi": [
+              0.2424242424242424,
+              0.9444444444444444
+            ]
+          },
+          {
+            "provider": "string",
+            "successes": 17,
+            "tasks": 25,
+            "rate": 0.68,
+            "operatorCi": [
+              0.3448275862068966,
+              1
+            ],
+            "platformCi": [
+              0.25,
+              1
+            ]
+          },
+          {
+            "provider": "tinyfish",
+            "successes": 9.666666666666668,
+            "tasks": 25,
+            "rate": 0.3866666666666667,
+            "operatorCi": [
+              0.14705882352941177,
+              0.7857142857142857
+            ],
+            "platformCi": [
+              0.043478260869565216,
+              0.7592592592592592
+            ]
+          },
+          {
+            "provider": "linkup",
+            "successes": 1,
+            "tasks": 25,
+            "rate": 0.04,
+            "operatorCi": [
+              0,
+              0.15789473684210525
+            ],
+            "platformCi": [
+              0,
+              0.23076923076923078
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "provider": "firecrawl",
+            "leader": "contextdev",
+            "difference": -0.29333333333333333,
+            "operatorCi": [
+              -0.5769230769230769,
+              6.938893903907228e-18
+            ],
+            "platformCi": [
+              -0.7575757575757575,
+              -0.037037037037037035
+            ],
+            "verdict": "unresolved difference"
+          },
+          {
+            "provider": "string",
+            "leader": "contextdev",
+            "difference": -0.30666666666666664,
+            "operatorCi": [
+              -0.646506734006734,
+              0.011111111111111112
+            ],
+            "platformCi": [
+              -0.75,
+              0
+            ],
+            "verdict": "unresolved difference"
+          },
+          {
+            "provider": "tinyfish",
+            "leader": "contextdev",
+            "difference": -0.6,
+            "operatorCi": [
+              -0.8468468468468469,
+              -0.1875
+            ],
+            "platformCi": [
+              -0.9565217391304348,
+              -0.2222222222222222
+            ],
+            "verdict": "resolved"
+          },
+          {
+            "provider": "linkup",
+            "leader": "contextdev",
+            "difference": -0.9466666666666668,
+            "operatorCi": [
+              -1,
+              -0.821405677655678
+            ],
+            "platformCi": [
+              -1,
+              -0.7692307692307693
+            ],
+            "verdict": "resolved"
+          }
+        ],
+        "spread": {
+          "value": 0.9466666666666667,
+          "operatorCi": [
+            0.8260869565217391,
+            1
+          ],
+          "platformCi": [
+            0.7692307692307692,
+            1
+          ]
+        }
+      },
+      {
+        "label": "protected",
+        "view": {
+          "tasks": 6,
+          "operators": 1,
+          "stacks": [
+            "npm"
+          ],
+          "largestOperator": {
+            "operator": "npm:npm",
+            "tasks": 6,
+            "share": 1
+          },
+          "passes": false
+        },
+        "platforms": 1,
+        "labelDriftLeftOut": 0,
+        "inference": "counts-only",
+        "providers": [
+          {
+            "provider": "contextdev",
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1,
+            "operatorCi": [
+              null,
+              null
+            ],
+            "platformCi": [
+              null,
+              null
+            ]
+          },
+          {
+            "provider": "firecrawl",
+            "successes": 2,
+            "tasks": 6,
+            "rate": 0.3333333333333333,
+            "operatorCi": [
+              null,
+              null
+            ],
+            "platformCi": [
+              null,
+              null
+            ]
+          },
+          {
+            "provider": "linkup",
+            "successes": 2,
+            "tasks": 6,
+            "rate": 0.3333333333333333,
+            "operatorCi": [
+              null,
+              null
+            ],
+            "platformCi": [
+              null,
+              null
+            ]
+          },
+          {
+            "provider": "string",
+            "successes": 6,
+            "tasks": 6,
+            "rate": 1,
+            "operatorCi": [
+              null,
+              null
+            ],
+            "platformCi": [
+              null,
+              null
+            ]
+          },
+          {
+            "provider": "tinyfish",
+            "successes": 2,
+            "tasks": 6,
+            "rate": 0.3333333333333333,
+            "operatorCi": [
+              null,
+              null
+            ],
+            "platformCi": [
+              null,
+              null
+            ]
+          }
+        ],
+        "gaps": [],
+        "spread": {
+          "value": 0.6666666666666667,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        }
+      }
+    ],
+    "exclusions": {
+      "windows": [
+        {
+          "category": "unstable",
+          "total": 0,
+          "bySource": {},
+          "byLabel": {}
+        },
+        {
+          "category": "page-lag",
+          "total": 0,
+          "bySource": {},
+          "byLabel": {}
+        },
+        {
+          "category": "reference-unavailable",
+          "total": 0,
+          "bySource": {},
+          "byLabel": {}
+        },
+        {
+          "category": "oracle-unavailable",
+          "total": 0,
+          "bySource": {},
+          "byLabel": {}
+        },
+        {
+          "category": "window-interrupted",
+          "total": 0,
+          "bySource": {},
+          "byLabel": {}
+        }
+      ],
+      "labelDrift": {
+        "total": 1,
+        "bySource": {
+          "shopify": 1
+        },
+        "byLabel": {
+          "js": 1
+        }
+      },
+      "staleContent": {
+        "total": 1,
+        "bySource": {
+          "mastodon": 1
+        },
+        "byLabel": {
+          "js": 1
+        },
+        "byProvider": {
+          "tinyfish": 1
+        }
+      }
+    },
+    "controls": [
+      {
+        "control": "no-tool",
+        "admitted": 60,
+        "valid": 59,
+        "excluded": {
+          "oracle-unavailable": 1
+        },
+        "missing": 0,
+        "score": {
+          "successes": 2,
+          "tasks": 59,
+          "rate": 0.03389830508474576
+        },
+        "bothValid": {
+          "successes": 2,
+          "tasks": 59,
+          "rate": 0.03389830508474576
+        },
+        "gate": {
+          "comparator": "<=",
+          "threshold": 0.1,
+          "meets": true,
+          "everyTaskValid": false
+        },
+        "onEligible": {
+          "successes": 2,
+          "tasks": 59,
+          "rate": 0.03389830508474576
+        }
+      },
+      {
+        "control": "correct-page",
+        "admitted": 60,
+        "valid": 59,
+        "excluded": {
+          "oracle-unavailable": 1
+        },
+        "missing": 0,
+        "score": {
+          "successes": 58,
+          "tasks": 59,
+          "rate": 0.9830508474576272
+        },
+        "bothValid": {
+          "successes": 58,
+          "tasks": 59,
+          "rate": 0.9830508474576272
+        },
+        "gate": {
+          "comparator": ">=",
+          "threshold": 0.95,
+          "meets": true,
+          "everyTaskValid": false
+        },
+        "onEligible": {
+          "successes": 58,
+          "tasks": 59,
+          "rate": 0.9830508474576272
+        }
+      }
+    ],
+    "freeze": {
+      "replacements": [
+        {
+          "set": "core",
+          "stratum": "mastodon/js",
+          "dropped": "mastodon:syzito.xyz/117585748858468265",
+          "reason": "field display-name fails the gradability gate and no visible, gradable replacement with a saved key is left",
+          "replacement": {
+            "entity": "mastodon:mastodon.la/117586844244409252",
+            "taskId": "mastodon/mastodon.la/117586844244409252"
+          }
+        }
+      ],
+      "replacedFields": []
+    },
+    "notRanked": [],
+    "held": [],
+    "notRun": [
+      {
+        "provider": "spider",
+        "reason": "balance (about 5 worst-case calls) and no v3 settings-matrix row",
+        "balance": "1,133 credits",
+        "worstCasePerCall": "200 credits"
+      },
+      {
+        "provider": "scrapfly",
+        "reason": "balance (36 worst-case calls) and no v3 settings-matrix row",
+        "balance": "1,000 credits (reset; period ends 2026-12-17)",
+        "worstCasePerCall": "26 credits"
+      },
+      {
+        "provider": "jina",
+        "reason": "balance (77 worst-case calls) and no v3 settings-matrix row",
+        "balance": "1,222,703 trial tokens",
+        "worstCasePerCall": "15,000 tokens"
+      },
+      {
+        "provider": "you",
+        "reason": "further calls not authorized since v2, and no v3 settings-matrix row",
+        "balance": "not exposed",
+        "worstCasePerCall": null
+      },
+      {
+        "provider": "exa",
+        "reason": "no account (signup blocked by a captcha)",
+        "balance": "no account",
+        "worstCasePerCall": null
+      },
+      {
+        "provider": "tavily",
+        "reason": "no account (signup blocked by a captcha)",
+        "balance": "no account",
+        "worstCasePerCall": null
+      },
+      {
+        "provider": "brightdata",
+        "reason": "no account (signup asked for a ZIP-code form)",
+        "balance": "no account",
+        "worstCasePerCall": null
+      },
+      {
+        "provider": "perplexity",
+        "reason": "no account (signup blocked by a captcha)",
+        "balance": "no account",
+        "worstCasePerCall": null
+      }
+    ],
+    "fairness": {
+      "eligibleTasks": 59,
+      "rawTasks": 59,
+      "agentRuns": 3,
+      "rawMode": "harness-call",
+      "entries": [
+        {
+          "provider": "contextdev",
+          "lane": "default",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 59,
+            "tasks": 59,
+            "rate": 1,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.9943502824858758,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 59,
+                  "tasks": 59,
+                  "rate": 1
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 59,
+                  "tasks": 59,
+                  "rate": 1
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 58,
+                  "tasks": 59,
+                  "rate": 0.9830508474576272
+                }
+              }
+            ],
+            "min": 0.9830508474576272,
+            "max": 1,
+            "sd": 0.009785597782874987
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 2573.4089119997807,
+            "p95Ms": 6627.901680800272
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 0,
+            "rate": 0,
+            "byClass": {}
+          },
+          "cost": {
+            "rawUsd": 0.12979999999999986,
+            "totalUsd": 0.12979999999999986,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.0021999999999999975,
+            "perSolvedAgent": 0.002212499999999998
+          }
+        },
+        {
+          "provider": "contextdev",
+          "lane": "recommended",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 55,
+            "tasks": 59,
+            "rate": 0.9322033898305084,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.9209039548022598,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 55,
+                  "tasks": 59,
+                  "rate": 0.9322033898305084
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 54,
+                  "tasks": 59,
+                  "rate": 0.9152542372881356
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 54,
+                  "tasks": 59,
+                  "rate": 0.9152542372881356
+                }
+              }
+            ],
+            "min": 0.9152542372881356,
+            "max": 0.9322033898305084,
+            "sd": 0.009785597782874987
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 2476.952606000006,
+            "p95Ms": 6378.4966398000715
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 0,
+            "rate": 0,
+            "byClass": {}
+          },
+          "cost": {
+            "rawUsd": 0.12979999999999986,
+            "totalUsd": 0.12979999999999986,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.0023599999999999975,
+            "perSolvedAgent": 0.0023889570552147214
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "lane": "default",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 37,
+            "tasks": 59,
+            "rate": 0.6271186440677966,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.6949152542372882,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 41,
+                  "tasks": 59,
+                  "rate": 0.6949152542372882
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 41,
+                  "tasks": 59,
+                  "rate": 0.6949152542372882
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 41,
+                  "tasks": 59,
+                  "rate": 0.6949152542372882
+                }
+              }
+            ],
+            "min": 0.6949152542372882,
+            "max": 0.6949152542372882,
+            "sd": 0
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 2621.561400000006,
+            "p95Ms": 4784.114803400044
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 1,
+            "rate": 0.01694915254237288,
+            "byClass": {
+              "http-5xx": 1
+            }
+          },
+          "cost": {
+            "rawUsd": 0.31500000000000017,
+            "totalUsd": 0.31500000000000017,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.008513513513513518,
+            "perSolvedAgent": 0.007682926829268297
+          }
+        },
+        {
+          "provider": "linkup",
+          "lane": "default",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 22,
+            "tasks": 59,
+            "rate": 0.3728813559322034,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.37288135593220345,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 22,
+                  "tasks": 59,
+                  "rate": 0.3728813559322034
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 22,
+                  "tasks": 59,
+                  "rate": 0.3728813559322034
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 22,
+                  "tasks": 59,
+                  "rate": 0.3728813559322034
+                }
+              }
+            ],
+            "min": 0.3728813559322034,
+            "max": 0.3728813559322034,
+            "sd": 6.798699777552591e-17
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 741.1216639997438,
+            "p95Ms": 5894.126610099847
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 9,
+            "rate": 0.15254237288135594,
+            "byClass": {
+              "http-4xx": 9
+            }
+          },
+          "cost": {
+            "rawUsd": 0.09500000000000004,
+            "totalUsd": 0.09500000000000004,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.00431818181818182,
+            "perSolvedAgent": 0.00431818181818182
+          }
+        },
+        {
+          "provider": "linkup",
+          "lane": "recommended",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 20,
+            "tasks": 59,
+            "rate": 0.3389830508474576,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.3389830508474576,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 20,
+                  "tasks": 59,
+                  "rate": 0.3389830508474576
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 20,
+                  "tasks": 59,
+                  "rate": 0.3389830508474576
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 20,
+                  "tasks": 59,
+                  "rate": 0.3389830508474576
+                }
+              }
+            ],
+            "min": 0.3389830508474576,
+            "max": 0.3389830508474576,
+            "sd": 0
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 1378.2315980000421,
+            "p95Ms": 20400.28680530018
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 11,
+            "rate": 0.1864406779661017,
+            "byClass": {
+              "http-4xx": 11
+            }
+          },
+          "cost": {
+            "rawUsd": 0.29500000000000015,
+            "totalUsd": 0.29500000000000015,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.014750000000000008,
+            "perSolvedAgent": 0.014750000000000008
+          }
+        },
+        {
+          "provider": "string",
+          "lane": "default",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 46,
+            "tasks": 59,
+            "rate": 0.7796610169491526,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.864406779661017,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 51,
+                  "tasks": 59,
+                  "rate": 0.864406779661017
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 51,
+                  "tasks": 59,
+                  "rate": 0.864406779661017
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 51,
+                  "tasks": 59,
+                  "rate": 0.864406779661017
+                }
+              }
+            ],
+            "min": 0.864406779661017,
+            "max": 0.864406779661017,
+            "sd": 0
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 569.8610709999921,
+            "p95Ms": 1838.6912151001857
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 0,
+            "rate": 0,
+            "byClass": {}
+          },
+          "cost": {
+            "rawUsd": 0.039900000000000026,
+            "totalUsd": 0.039900000000000026,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.0008673913043478267,
+            "perSolvedAgent": 0.0007823529411764711
+          }
+        },
+        {
+          "provider": "string",
+          "lane": "recommended",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 59,
+            "tasks": 59,
+            "rate": 1,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 1,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 59,
+                  "tasks": 59,
+                  "rate": 1
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 59,
+                  "tasks": 59,
+                  "rate": 1
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 59,
+                  "tasks": 59,
+                  "rate": 1
+                }
+              }
+            ],
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 2457.8473930000328,
+            "p95Ms": 11085.15142540015
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 0,
+            "rate": 0,
+            "byClass": {}
+          },
+          "cost": {
+            "rawUsd": 0.11550000000000007,
+            "totalUsd": 0.11550000000000007,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0.001957627118644069,
+            "perSolvedAgent": 0.001957627118644069
+          }
+        },
+        {
+          "provider": "tinyfish",
+          "lane": "default",
+          "status": {
+            "kind": "complete"
+          },
+          "agentStatus": {
+            "kind": "complete"
+          },
+          "covered": 59,
+          "agentCovered": 59,
+          "raw": {
+            "successes": 28,
+            "tasks": 59,
+            "rate": 0.4745762711864407,
+            "notApplicable": 0
+          },
+          "agent": {
+            "mean": 0.43502824858757055,
+            "runs": [
+              {
+                "seed": 1,
+                "score": {
+                  "successes": 26,
+                  "tasks": 59,
+                  "rate": 0.4406779661016949
+                }
+              },
+              {
+                "seed": 2,
+                "score": {
+                  "successes": 25,
+                  "tasks": 59,
+                  "rate": 0.423728813559322
+                }
+              },
+              {
+                "seed": 3,
+                "score": {
+                  "successes": 26,
+                  "tasks": 59,
+                  "rate": 0.4406779661016949
+                }
+              }
+            ],
+            "min": 0.423728813559322,
+            "max": 0.4406779661016949,
+            "sd": 0.009785597782875018
+          },
+          "latency": {
+            "calls": 59,
+            "p50Ms": 2933.728711999953,
+            "p95Ms": 14090.176723400498
+          },
+          "errors": {
+            "calls": 59,
+            "failed": 5,
+            "rate": 0.0847457627118644,
+            "byClass": {
+              "empty": 5
+            }
+          },
+          "cost": {
+            "rawUsd": 0,
+            "totalUsd": 0,
+            "physicalCalls": 59,
+            "interruptedCalls": 0,
+            "perSolvedRaw": 0,
+            "perSolvedAgent": 0
+          }
+        }
+      ],
+      "lanes": [
+        {
+          "lane": "default",
+          "raw": [
+            {
+              "provider": "contextdev",
+              "successes": 59,
+              "tasks": 59,
+              "rate": 1,
+              "operatorCi": [
+                1,
+                1
+              ],
+              "platformCi": [
+                1,
+                1
+              ],
+              "tier": "top",
+              "gap": null
+            },
+            {
+              "provider": "string",
+              "successes": 46,
+              "tasks": 59,
+              "rate": 0.7796610169491526,
+              "operatorCi": [
+                0.5555555555555556,
+                0.9491525423728814
+              ],
+              "platformCi": [
+                0.5636363636363636,
+                1
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "string",
+                "leader": "contextdev",
+                "difference": -0.22033898305084745,
+                "operatorCi": [
+                  -0.4444444444444444,
+                  -0.05084745762711865
+                ],
+                "platformCi": [
+                  -0.43636363636363634,
+                  0
+                ],
+                "verdict": "resolved under operator clusters only"
+              }
+            },
+            {
+              "provider": "firecrawl",
+              "successes": 37,
+              "tasks": 59,
+              "rate": 0.6271186440677966,
+              "operatorCi": [
+                0.38596491228070173,
+                0.875
+              ],
+              "platformCi": [
+                0.33999056603773586,
+                0.8723404255319149
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "firecrawl",
+                "leader": "contextdev",
+                "difference": -0.3728813559322034,
+                "operatorCi": [
+                  -0.6140350877192983,
+                  -0.125
+                ],
+                "platformCi": [
+                  -0.6600094339622642,
+                  -0.1276595744680851
+                ],
+                "verdict": "resolved"
+              }
+            },
+            {
+              "provider": "tinyfish",
+              "successes": 28,
+              "tasks": 59,
+              "rate": 0.4745762711864407,
+              "operatorCi": [
+                0.25,
+                0.7272727272727273
+              ],
+              "platformCi": [
+                0.23636363636363636,
+                0.7200147058823527
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "tinyfish",
+                "leader": "contextdev",
+                "difference": -0.5254237288135594,
+                "operatorCi": [
+                  -0.75,
+                  -0.2727272727272727
+                ],
+                "platformCi": [
+                  -0.7636363636363637,
+                  -0.2799852941176473
+                ],
+                "verdict": "resolved"
+              }
+            },
+            {
+              "provider": "linkup",
+              "successes": 22,
+              "tasks": 59,
+              "rate": 0.3728813559322034,
+              "operatorCi": [
+                0.12162162162162163,
+                0.625
+              ],
+              "platformCi": [
+                0.11666666666666667,
+                0.6969982847341334
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "linkup",
+                "leader": "contextdev",
+                "difference": -0.6271186440677966,
+                "operatorCi": [
+                  -0.8783783783783784,
+                  -0.375
+                ],
+                "platformCi": [
+                  -0.8833333333333333,
+                  -0.3030017152658666
+                ],
+                "verdict": "resolved"
+              }
+            }
+          ],
+          "agent": [
+            {
+              "provider": "contextdev",
+              "successes": 58.666666666666664,
+              "tasks": 59,
+              "rate": 0.9943502824858756,
+              "operatorCi": [
+                0.9788359788359788,
+                1
+              ],
+              "platformCi": [
+                0.9848484848484849,
+                1
+              ],
+              "tier": "top",
+              "gap": null
+            },
+            {
+              "provider": "string",
+              "successes": 51,
+              "tasks": 59,
+              "rate": 0.864406779661017,
+              "operatorCi": [
+                0.6481209150326798,
+                1
+              ],
+              "platformCi": [
+                0.6610169491525424,
+                1
+              ],
+              "tier": "top",
+              "gap": {
+                "provider": "string",
+                "leader": "contextdev",
+                "difference": -0.12994350282485875,
+                "operatorCi": [
+                  -0.346960958296362,
+                  0.0049751243781094535
+                ],
+                "platformCi": [
+                  -0.3333333333333333,
+                  0
+                ],
+                "verdict": "unresolved difference"
+              }
+            },
+            {
+              "provider": "firecrawl",
+              "successes": 41,
+              "tasks": 59,
+              "rate": 0.6949152542372882,
+              "operatorCi": [
+                0.4647761569416499,
+                0.9152542372881355
+              ],
+              "platformCi": [
+                0.430282634032634,
+                0.9111111111111112
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "firecrawl",
+                "leader": "contextdev",
+                "difference": -0.2994350282485876,
+                "operatorCi": [
+                  -0.5297619047619048,
+                  -0.0773809523809524
+                ],
+                "platformCi": [
+                  -0.5679113539769277,
+                  -0.08196205794411802
+                ],
+                "verdict": "resolved"
+              }
+            },
+            {
+              "provider": "tinyfish",
+              "successes": 25.666666666666668,
+              "tasks": 59,
+              "rate": 0.43502824858757067,
+              "operatorCi": [
+                0.22413557565479555,
+                0.6666666666666667
+              ],
+              "platformCi": [
+                0.21052631578947367,
+                0.6611111111111112
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "tinyfish",
+                "leader": "contextdev",
+                "difference": -0.559322033898305,
+                "operatorCi": [
+                  -0.770118825722274,
+                  -0.3229125330687831
+                ],
+                "platformCi": [
+                  -0.7894736842105263,
+                  -0.3333333333333333
+                ],
+                "verdict": "resolved"
+              }
+            },
+            {
+              "provider": "linkup",
+              "successes": 22,
+              "tasks": 59,
+              "rate": 0.3728813559322034,
+              "operatorCi": [
+                0.12162162162162163,
+                0.625
+              ],
+              "platformCi": [
+                0.11666666666666667,
+                0.6969982847341334
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "linkup",
+                "leader": "contextdev",
+                "difference": -0.6214689265536724,
+                "operatorCi": [
+                  -0.8727344877344877,
+                  -0.3696969696969697
+                ],
+                "platformCi": [
+                  -0.8749999999999999,
+                  -0.3018867924528302
+                ],
+                "verdict": "resolved"
+              }
+            }
+          ]
+        },
+        {
+          "lane": "recommended",
+          "raw": [
+            {
+              "provider": "string",
+              "successes": 59,
+              "tasks": 59,
+              "rate": 1,
+              "operatorCi": [
+                1,
+                1
+              ],
+              "platformCi": [
+                1,
+                1
+              ],
+              "tier": "top",
+              "gap": null
+            },
+            {
+              "provider": "contextdev",
+              "successes": 55,
+              "tasks": 59,
+              "rate": 0.9322033898305084,
+              "operatorCi": [
+                0.7866428571428571,
+                1
+              ],
+              "platformCi": [
+                0.7857142857142857,
+                1
+              ],
+              "tier": "top",
+              "gap": {
+                "provider": "contextdev",
+                "leader": "string",
+                "difference": -0.06779661016949153,
+                "operatorCi": [
+                  -0.21335714285714286,
+                  0
+                ],
+                "platformCi": [
+                  -0.21428571428571427,
+                  0
+                ],
+                "verdict": "unresolved difference"
+              }
+            },
+            {
+              "provider": "linkup",
+              "successes": 20,
+              "tasks": 59,
+              "rate": 0.3389830508474576,
+              "operatorCi": [
+                0.08163265306122448,
+                0.6078644501278769
+              ],
+              "platformCi": [
+                0.08333333333333333,
+                0.6727272727272727
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "linkup",
+                "leader": "string",
+                "difference": -0.6610169491525424,
+                "operatorCi": [
+                  -0.9183673469387755,
+                  -0.39213554987212307
+                ],
+                "platformCi": [
+                  -0.9166666666666666,
+                  -0.32727272727272727
+                ],
+                "verdict": "resolved"
+              }
+            }
+          ],
+          "agent": [
+            {
+              "provider": "string",
+              "successes": 59,
+              "tasks": 59,
+              "rate": 1,
+              "operatorCi": [
+                1,
+                1
+              ],
+              "platformCi": [
+                1,
+                1
+              ],
+              "tier": "top",
+              "gap": null
+            },
+            {
+              "provider": "contextdev",
+              "successes": 54.33333333333333,
+              "tasks": 59,
+              "rate": 0.9209039548022598,
+              "operatorCi": [
+                0.7814207650273224,
+                1
+              ],
+              "platformCi": [
+                0.7738095238095238,
+                1
+              ],
+              "tier": "top",
+              "gap": {
+                "provider": "contextdev",
+                "leader": "string",
+                "difference": -0.07909604519774012,
+                "operatorCi": [
+                  -0.2185792349726776,
+                  0
+                ],
+                "platformCi": [
+                  -0.2261904761904762,
+                  0
+                ],
+                "verdict": "unresolved difference"
+              }
+            },
+            {
+              "provider": "linkup",
+              "successes": 20,
+              "tasks": 59,
+              "rate": 0.3389830508474576,
+              "operatorCi": [
+                0.08163265306122448,
+                0.6078644501278769
+              ],
+              "platformCi": [
+                0.08333333333333333,
+                0.6727272727272727
+              ],
+              "tier": "below",
+              "gap": {
+                "provider": "linkup",
+                "leader": "string",
+                "difference": -0.6610169491525424,
+                "operatorCi": [
+                  -0.9183673469387755,
+                  -0.39213554987212307
+                ],
+                "platformCi": [
+                  -0.9166666666666666,
+                  -0.32727272727272727
+                ],
+                "verdict": "resolved"
+              }
+            }
+          ]
+        }
+      ],
+      "incomplete": [],
+      "priorCores": [
+        {
+          "campaign": "20261109e",
+          "sharedTasks": 54
+        }
+      ],
+      "settingsNotes": [],
+      "keyDrift": {
+        "fields": 13,
+        "tasks": 12,
+        "compared": 59,
+        "items": [
+          {
+            "taskId": "mastodon/infosec.exchange/117586958861059725",
+            "field": "display-name",
+            "frozen": "nyan",
+            "live": "nyan (Head of AI transformation at CyberCrime Ltd.)",
+            "at": "2026-11-25T08:53:11.054Z"
+          },
+          {
+            "taskId": "appstore/1375031369",
+            "field": "version",
+            "frozen": "5.56.0",
+            "live": "5.57",
+            "at": "2026-11-25T08:58:26.715Z"
+          },
+          {
+            "taskId": "appstore/6830004679",
+            "field": "version",
+            "frozen": "26.45.1",
+            "live": "26.46.4",
+            "at": "2026-11-25T08:59:40.442Z"
+          },
+          {
+            "taskId": "appstore/6830004679",
+            "field": "seller",
+            "frozen": "seokyong kim",
+            "live": "Trappist",
+            "at": "2026-11-25T08:59:40.442Z"
+          },
+          {
+            "taskId": "appstore/650684932",
+            "field": "version",
+            "frozen": "7.4.0",
+            "live": "7.5.0",
+            "at": "2026-11-25T09:00:44.562Z"
+          },
+          {
+            "taskId": "appstore/333903271",
+            "field": "version",
+            "frozen": "12.42",
+            "live": "12.46",
+            "at": "2026-11-25T09:02:11.230Z"
+          },
+          {
+            "taskId": "github/team-spotube/spotube",
+            "field": "release",
+            "frozen": "v6.0.0-beta.0",
+            "live": "v6.0.0",
+            "at": "2026-11-25T09:10:56.911Z"
+          },
+          {
+            "taskId": "github/huginn/huginn",
+            "field": "release",
+            "frozen": "v2026.11.09",
+            "live": "v2026.11.19",
+            "at": "2026-11-25T09:12:36.521Z"
+          },
+          {
+            "taskId": "github/ocrmypdf/OCRmyPDF",
+            "field": "release",
+            "frozen": "v17.14.0",
+            "live": "v17.14.2",
+            "at": "2026-11-25T09:13:59.729Z"
+          },
+          {
+            "taskId": "github/chartjs/Chart.js",
+            "field": "release",
+            "frozen": "v4.6.1",
+            "live": "v4.6.2",
+            "at": "2026-11-25T09:16:42.624Z"
+          },
+          {
+            "taskId": "crates/nix",
+            "field": "version",
+            "frozen": "0.31.3",
+            "live": "0.32.0",
+            "at": "2026-11-25T09:39:50.804Z"
+          },
+          {
+            "taskId": "npm/typescript-eslint",
+            "field": "version",
+            "frozen": "8.72.1",
+            "live": "8.74.0",
+            "at": "2026-11-25T09:40:53.493Z"
+          },
+          {
+            "taskId": "npm/inquirer",
+            "field": "version",
+            "frozen": "14.2.5",
+            "live": "14.3.1",
+            "at": "2026-11-25T09:42:41.543Z"
+          }
+        ]
+      }
+    }
+  },
+  "rerun": {
+    "provider": "browserbase",
+    "campaign": "20261125c",
+    "runId": "wb-v3-20261125c-core",
+    "firstWindowAt": "2026-11-25T13:54:37.446Z",
+    "lastWindowAt": "2026-11-25T14:32:27.634Z",
+    "notes": [
+      "browserbase follows redirects: Fetch's allowRedirects defaults to false, so a redirecting page comes back as a blank 3xx. Every other API follows redirects on its own, so v3.2 sends allowRedirects: true, the same Fetch request at the same price. It was added after 6 of 59 Browserbase raw calls in campaign 20261125 came back as unfollowed redirects, so it is a post-hoc protocol change. The two runs happen on different days, so a score change against 20261125 mixes this setting with changes in the pages themselves; it is not a controlled comparison and is not evidence that Browserbase changed."
+    ],
+    "entry": {
+      "provider": "browserbase",
+      "lane": "default",
+      "status": {
+        "kind": "complete"
+      },
+      "agentStatus": {
+        "kind": "complete"
+      },
+      "covered": 59,
+      "agentCovered": 59,
+      "raw": {
+        "successes": 21,
+        "tasks": 59,
+        "rate": 0.3559322033898305,
+        "notApplicable": 0
+      },
+      "agent": {
+        "mean": 0.3559322033898305,
+        "runs": [
+          {
+            "seed": 1,
+            "score": {
+              "successes": 21,
+              "tasks": 59,
+              "rate": 0.3559322033898305
+            }
+          },
+          {
+            "seed": 2,
+            "score": {
+              "successes": 21,
+              "tasks": 59,
+              "rate": 0.3559322033898305
+            }
+          },
+          {
+            "seed": 3,
+            "score": {
+              "successes": 21,
+              "tasks": 59,
+              "rate": 0.3559322033898305
+            }
+          }
+        ],
+        "min": 0.3559322033898305,
+        "max": 0.3559322033898305,
+        "sd": 0
+      },
+      "latency": {
+        "calls": 59,
+        "p50Ms": 662.9590169999865,
+        "p95Ms": 1493.0742889999817
+      },
+      "errors": {
+        "calls": 59,
+        "failed": 32,
+        "rate": 0.5423728813559322,
+        "byClass": {
+          "empty": 21,
+          "http-5xx": 5,
+          "http-4xx": 6
+        }
+      },
+      "cost": {
+        "rawUsd": 0.23600000000000018,
+        "totalUsd": 0.23600000000000018,
+        "physicalCalls": 59,
+        "interruptedCalls": 0,
+        "perSolvedRaw": 0.011238095238095247,
+        "perSolvedAgent": 0.011238095238095247
+      }
+    },
+    "raw": {
+      "provider": "browserbase",
+      "successes": 21,
+      "tasks": 59,
+      "rate": 0.3559322033898305,
+      "operatorCi": [
+        0.1,
+        0.6181818181818182
+      ],
+      "platformCi": [
+        0.10294117647058823,
+        0.6851851851851852
+      ]
+    },
+    "agent": {
+      "provider": "browserbase",
+      "successes": 21,
+      "tasks": 59,
+      "rate": 0.3559322033898305,
+      "operatorCi": [
+        0.1,
+        0.6181818181818182
+      ],
+      "platformCi": [
+        0.10294117647058823,
+        0.6851851851851852
+      ]
+    },
+    "headline": {
+      "provider": "browserbase",
+      "allFields": {
+        "successes": 21,
+        "tasks": 59,
+        "rate": 0.3559322033898305,
+        "operatorCi": [
+          0.1,
+          0.6181818181818182
+        ],
+        "platformCi": [
+          0.10294117647058823,
+          0.6851851851851852
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 23.111111111111114,
+        "tasks": 59,
+        "rate": 0.39171374764595107,
+        "operatorCi": [
+          0.1458238636363636,
+          0.64
+        ],
+        "platformCi": [
+          0.14409722222222224,
+          0.7080610021786493
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 121,
+          "tasks": 276,
+          "rate": 0.4384057971014493
+        },
+        "identifier": {
+          "successes": 63,
+          "tasks": 210,
+          "rate": 0.3
+        },
+        "date": {
+          "successes": 18,
+          "tasks": 39,
+          "rate": 0.46153846153846156
+        },
+        "text-set": {
+          "successes": 6,
+          "tasks": 6,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 21,
+          "tasks": 59,
+          "rate": 0.3559322033898305
+        },
+        "fields": {
+          "successes": 74,
+          "tasks": 177,
+          "rate": 0.4180790960451977
+        }
+      },
+      "tier": "top"
+    }
+  },
+  "recommended": [
+    {
+      "provider": "browserbase",
+      "request": {},
+      "why": "Browserbase's Fetch docs recommend proxies: true only when a site blocks the request or returns 403, so a fixed lane can't send it; Fetch documents no JavaScript option.",
+      "ran": false
+    },
+    {
+      "provider": "contextdev",
+      "request": {
+        "sharedParams.mainContentOnly": true
+      },
+      "why": "Context.dev's quickstart scrapes a page with formats.markdown and sharedParams.mainContentOnly: true to return the page's main content as Markdown.",
+      "ran": true
+    },
+    {
+      "provider": "firecrawl",
+      "request": {},
+      "why": "Firecrawl's docs recommend proxy 'auto', which is already its default; no other scrape option is recommended for a single page, so this lane repeats the default request and is not run again.",
+      "ran": false
+    },
+    {
+      "provider": "linkup",
+      "request": {
+        "renderJs": true
+      },
+      "why": "Linkup's fetch docs: 'In agentic pipelines, set renderJs to true by default. Many modern sites are client-side rendered; switch to false only after confirming the specific site renders server-side.'",
+      "ran": true
+    },
+    {
+      "provider": "string",
+      "request": {
+        "executeJS": true,
+        "waitUntil": "networkidle"
+      },
+      "why": "String's fetch reference says a request with only url is its recommended default (that is the default lane) and that executeJS: true renders every request in a browser; String asked for executeJS after two JS pages failed in v3 with it off. waitUntil requires executeJS; networkidle waits for the page's network to go idle.",
+      "ran": true
+    },
+    {
+      "provider": "tinyfish",
+      "request": {},
+      "why": "TinyFish Fetch renders JavaScript-heavy pages when needed and documents no rendering or stealth option; ttl 0 (a live fetch) is already sent on the default lane as the matrix's cache setting.",
+      "ran": false
+    }
+  ]
+}

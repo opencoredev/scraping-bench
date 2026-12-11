@@ -1,0 +1,376 @@
+{
+  "profile": "v3",
+  "frozenAt": "2026-11-25",
+  "rule": "Each provider's default lane plus two harness settings where the API exposes them: US location and cache off (keys are live). From v3.2, redirects are also followed where an API leaves them unfollowed by default (Browserbase Fetch only; every other API follows them on its own). Nothing else is sent: no JS rendering, no anti-bot or proxy tier, no content filter. Wire keys are flattened request fields: `a.b` for nested body fields, `query:x` for query parameters, `header:X` for request headers. Docs read 2026-11-09, and 2026-11-25 for the redirect setting and the Spider, Scrapfly and Jina rows; no provider API was called to write it. Spider, Scrapfly and Jina rows document settings only: v3 does not run those providers.",
+  "apiAllowanceRule": "Per task, V3_LIMITS.physicalCallsPerTask (2) x maxCallUsd.usd, checked against the provider's own ledger. Model spend never counts against it.",
+  "providers": [
+    {
+      "provider": "firecrawl",
+      "lane": {
+        "value": "default",
+        "note": "POST /v2/scrape with formats [markdown], as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "The v2 scrape API has no rendering switch; Firecrawl decides. waitFor (default 0) and actions are not sent."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "proxy is left at its default `auto` (basic, falling back to enhanced). It is never set to enhanced."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "onlyMainContent is not sent. Its API default is true, so the default response is main-content filtered, as in v2."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "maxAge": 0
+        },
+        "note": "maxAge defaults to 172800000 ms (2 days); 0 always scrapes fresh. storeInCache stays at its default."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "location.country": "US"
+        },
+        "note": "location.country defaults to US, so this restates the default and makes it explicit."
+      },
+      "maxCallUsd": {
+        "usd": 0.025,
+        "note": "5 credits x $0.005 (pricing.ts), the v3 worksheet's bound. A basic scrape is 1 credit and the docs say enhanced proxies carry no surcharge."
+      },
+      "sources": [
+        "https://docs.firecrawl.dev/api-reference/endpoint/scrape",
+        "https://www.firecrawl.dev/pricing"
+      ]
+    },
+    {
+      "provider": "contextdev",
+      "lane": {
+        "value": "default",
+        "note": "POST /v1/web/scrape with formats.markdown, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "No rendering switch is sent; sharedParams.waitFor stays at its default (500 ms)."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "The API documents no anti-bot option; browser profiles and actions are not sent."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "sharedParams.mainContentOnly defaults to false and is not sent; no include or exclude selectors."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "maxAgeMs": 0
+        },
+        "note": "maxAgeMs defaults to 259200000 (3 days); 0 fetches fresh."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "sharedParams.country": "US"
+        },
+        "note": "sharedParams.country is the proxy country (two-letter, case-insensitive). The default when omitted is not documented."
+      },
+      "maxCallUsd": {
+        "usd": 0.011,
+        "note": "5 credits x $0.0022 (pricing.ts), as in the v2.1 config and the v3 worksheet. The reference says 'From 1 credit'; it doesn't say whether a country adds credits, so the pilot records credits_consumed."
+      },
+      "sources": [
+        "https://docs.context.dev/api-reference/web-scraping/scrape.md",
+        "https://docs.context.dev/scrape/freshness-and-caching.md",
+        "https://docs.context.dev/scrape/location-and-headers.md"
+      ]
+    },
+    {
+      "provider": "linkup",
+      "lane": {
+        "value": "default",
+        "note": "POST /v1/fetch with the URL only, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "renderJs defaults to false and is not sent."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "mode stays at its default `standard`; `pro` is not sent."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "The fetch endpoint has no content filter parameter."
+      },
+      "cache": {
+        "kind": "not-settable",
+        "note": "The fetch reference documents no cache or freshness parameter."
+      },
+      "location": {
+        "kind": "not-settable",
+        "note": "The fetch reference documents no location or country parameter."
+      },
+      "maxCallUsd": {
+        "usd": 0.005,
+        "note": "pricing.ts lists $0.001 for a standard fetch and $0.005 rendered; the v3 worksheet reserves $0.005."
+      },
+      "sources": [
+        "https://docs.linkup.so/pages/documentation/endpoints/fetch/reference",
+        "https://docs.linkup.so/pages/documentation/platform/pricing"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "lane": {
+        "value": "default",
+        "note": "POST api.fetch.tinyfish.ai with urls and format markdown, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "Fetch has no rendering switch; TinyFish decides."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "Fetch has no anti-bot or stealth parameter."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "include_selectors, exclude_selectors and highlights are not sent, so automatic boilerplate removal stays at its default."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "ttl": 0
+        },
+        "note": "Omitting ttl accepts any cached entry; 0 forces a live fetch."
+      },
+      "location": {
+        "kind": "not-settable",
+        "note": "Fetch documents no location, country or proxy parameter."
+      },
+      "maxCallUsd": {
+        "usd": 0.001,
+        "note": "The account's wallet contract is $0 per Fetch URL (pricing.ts) and the worksheet counts the daily grant; $0.001 is the v2.1 enforced bound."
+      },
+      "sources": [
+        "https://docs.tinyfish.ai/fetch-api/reference",
+        "https://docs.tinyfish.ai/api-reference/wallet/get-wallet"
+      ]
+    },
+    {
+      "provider": "browserbase",
+      "lane": {
+        "value": "default",
+        "note": "POST /v1/fetch with format markdown, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "Fetch never runs JavaScript; no browser session is used."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "proxies defaults to false and is not sent."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "Fetch has no content filter parameter."
+      },
+      "cache": {
+        "kind": "not-settable",
+        "note": "Fetch documents no cache parameter."
+      },
+      "location": {
+        "kind": "not-settable",
+        "note": "proxies is a boolean with no geolocation field in the current reference; turning it on would add a proxy tier, which the matrix never does."
+      },
+      "redirects": {
+        "kind": "follow",
+        "wire": {
+          "allowRedirects": true
+        },
+        "note": "Fetch's allowRedirects defaults to false, so a redirecting page comes back as a blank 3xx. Every other API follows redirects on its own, so v3.2 sends allowRedirects: true, the same Fetch request at the same price. It was added after 6 of 59 Browserbase raw calls in campaign 20261125 came back as unfollowed redirects, so it is a post-hoc protocol change. The two runs happen on different days, so a score change against 20261125 mixes this setting with changes in the pages themselves; it is not a controlled comparison and is not evidence that Browserbase changed."
+      },
+      "maxCallUsd": {
+        "usd": 0.004,
+        "note": "One Fetch request at $0.004 (pricing.ts)."
+      },
+      "sources": [
+        "https://docs.browserbase.com/reference/api/fetch-a-page",
+        "https://docs.browserbase.com/account/billing/plans",
+        "https://docs.browserbase.com/platform/fetch/overview"
+      ]
+    },
+    {
+      "provider": "string",
+      "lane": {
+        "value": "default",
+        "note": "POST /v1/fetch with format markdown, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "executeJS and waitUntil are not sent; String decides rendering from the URL."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "String has no anti-bot flag and picks its proxy tier from the URL. solveCaptcha is left at its API default (true), as in v2."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "mainContentOnly defaults to false and is not sent; markdownMode stays at its default `full`."
+      },
+      "cache": {
+        "kind": "not-settable",
+        "note": "The fetch reference documents no cache parameter, and unknown fields are rejected."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "countryCode": "US"
+        },
+        "note": "countryCode is the ISO alpha-2 proxy country, with no documented default. unsupported_geography (400) or geography_unavailable (503) is recorded as the provider's error."
+      },
+      "maxCallUsd": {
+        "usd": 0.006,
+        "note": "browser_premium, String's highest billed request type, at the Starter rate (pricing.ts)."
+      },
+      "sources": [
+        "https://portal.usestring.ai/docs/api-reference/fetch",
+        "https://portal.usestring.ai/docs/get-started/pricing"
+      ]
+    },
+    {
+      "provider": "spider",
+      "lane": {
+        "value": "default",
+        "note": "POST /scrape with return_format markdown and limit 1, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "request is not sent, so Spider picks its default mode; request: browser and wait_for are not sent."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "No proxy or stealth option is sent."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "readability is not sent; filter_output_main_only keeps its API default."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "cache": false
+        },
+        "note": "openapi.yaml: cache 'Use HTTP caching. Defaults to true.' cache: false fetches fresh."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "country_code": "us"
+        },
+        "note": "openapi.yaml: country_code is the ISO country code for the proxy exit."
+      },
+      "maxCallUsd": {
+        "usd": 0.02,
+        "note": "200 credits x $0.0001 (pricing.ts), the v2.1 config bound the worksheet uses. Spider bills by compute and bandwidth, so real calls usually cost far less."
+      },
+      "sources": [
+        "https://spider.cloud/openapi.yaml",
+        "https://spider.cloud/api/scrape.md",
+        "https://spider.cloud/pricing"
+      ]
+    },
+    {
+      "provider": "scrapfly",
+      "lane": {
+        "value": "default",
+        "note": "GET /scrape with format markdown and retry false, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "render_js is not sent (off by default)."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "asp and proxy_pool are not sent."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "format is markdown, not markdown:only_content."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "query:cache": false
+        },
+        "note": "The cache is an opt-in feature (docs: 'When cache feature is enabled'), so cache=false restates the default."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "query:country": "us"
+        },
+        "note": "By default the proxy country follows the site's domain (a .de website goes through Germany); country=us pins it."
+      },
+      "maxCallUsd": {
+        "usd": 0.0039,
+        "note": "26 credits x $0.00015 (pricing.ts), the v2.1 bound observed on retail pages; context.cost reports the real credits."
+      },
+      "sources": [
+        "https://scrapfly.io/docs/scrape-api/getting-started",
+        "https://scrapfly.io/docs/scrape-api/proxy",
+        "https://scrapfly.io/docs/scrape-api/cache",
+        "https://scrapfly.io/docs/scrape-api/billing"
+      ]
+    },
+    {
+      "provider": "jina",
+      "lane": {
+        "value": "default",
+        "note": "GET r.jina.ai/<url> with the X-Token-Budget guard, as v2's default lane."
+      },
+      "jsRendering": {
+        "sent": false,
+        "note": "X-Engine is not sent, so Reader uses its default engine; X-Respond-Timing is not sent."
+      },
+      "antiBot": {
+        "sent": false,
+        "note": "No proxy URL or anti-bot option is sent beyond the country below."
+      },
+      "contentFilter": {
+        "sent": false,
+        "note": "Return-Format and X-Target-Selector are not sent."
+      },
+      "cache": {
+        "kind": "off",
+        "wire": {
+          "header:x-no-cache": "true"
+        },
+        "note": "Reader caches URL contents for a time; X-No-Cache: true fetches the URL directly."
+      },
+      "location": {
+        "kind": "country",
+        "country": "US",
+        "wire": {
+          "header:x-proxy": "us"
+        },
+        "note": "X-Proxy sets a country-specific proxy server. Its price was not checked, because v3 does not run Jina."
+      },
+      "maxCallUsd": {
+        "usd": 0.00075,
+        "note": "15,000 tokens x $0.00000005 (pricing.ts), the v2.1 bound the worksheet uses."
+      },
+      "sources": [
+        "https://jina.ai/reader/"
+      ]
+    }
+  ]
+}

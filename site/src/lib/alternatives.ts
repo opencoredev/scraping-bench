@@ -7,7 +7,8 @@ import type { Faq } from "@/lib/faq";
 import { PROVIDER_NOTES, TESTED_AS } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
-import { NOT_TESTED } from "@/lib/site";
+import { NOT_TESTED, V2_WHEN, V3_NAME, V3_SUMMARY } from "@/lib/site";
+import { V3_PATH } from "@/lib/v3";
 
 /**
  * "<provider> alternatives" pages: every tested provider set against one provider on the tracks both ran, from results.json.
@@ -169,7 +170,7 @@ export function textKeptText(k: TextKept): string {
         ? ` Every alternative's response held more, from ${sharing(others, pct(bottom), pct)} (${pct(bottom)}) to ${sharing(others, pct(top), pct)} (${pct(top)}).`
         : ` The alternatives held from ${sharing(others, pct(bottom), pct)} (${pct(bottom)}) to ${sharing(others, pct(top), pct)} (${pct(top)}).`
       : "";
-  const coverage = `On the ${own.pages} scrape pages checked against a saved copy, ${name}'s response held ${pct(own)} of the sentences sampled from each page's own text${
+  const coverage = `In ${V2_WHEN}, on the ${own.pages} scrape pages checked against a saved copy, ${name}'s response held ${pct(own)} of the sentences sampled from each page's own text${
     lowest ? `, the lowest of the ${k.rows.length} providers measured` : ""
   }.${range}`;
 
@@ -266,7 +267,7 @@ export function jobsResultsText(c: Jobs): string | null {
   });
   const runs = full.flatMap((r) => r.cells.flatMap((cell) => (cell.run && !NO_COST_SUMMARY.has(cell.track.id) ? [cell.run] : [])));
   const caveat = zeroApiCaveat(runs);
-  return `${lines.join(" ")} Each track's table on this page says which of those gaps rule out chance.${caveat ? ` ${caveat}` : ""}`;
+  return `Results in ${V2_WHEN}, track by track. ${lines.join(" ")} Each track's table on this page says which of those gaps rule out chance.${caveat ? ` ${caveat}` : ""}`;
 }
 
 /** The alternatives that ran both tracks alongside the reference, or null when the reference didn't run both or nobody else did. */
@@ -441,8 +442,8 @@ export function alternativesFaqs(a: Alternatives): Faq[] {
     ? a.byTrack.map((t) => pickText(t)).join(" ")
     : a.byTrack.map((t) => `On ${t.track.label.toLowerCase()} (${t.track.tasks} tasks), ${name} finished ${formatPct(t.reference.agent.rate)}. ${t.standing}`).join(" ");
   const opener = allTrailing
-    ? `Every provider tested alongside ${name} finished more ${listText(a.byTrack.map((t) => t.track.label.toLowerCase()))} tasks.`
-    : `It depends on the job, and on most tracks the data can't separate ${name} from the providers around it.`;
+    ? `In ${V2_WHEN}, every provider tested alongside ${name} finished more ${listText(a.byTrack.map((t) => t.track.label.toLowerCase()))} tasks.`
+    : `In ${V2_WHEN}, it depends on the job, and on most tracks the data can't separate ${name} from the providers around it.`;
   const lowestRuns = a.byTrack.flatMap((t) => {
     const lowest = [...t.cheaper].sort((x, y) => (x.agent.costPerSuccessUsd ?? 0) - (y.agent.costPerSuccessUsd ?? 0))[0];
     return lowest ? [{ t, lowest }] : [];
@@ -488,15 +489,15 @@ export function alternativesFaqs(a: Alternatives): Faq[] {
   return [
     {
       question: `What is the best ${name} alternative for AI agents?`,
-      answer: `${opener} ${best}`,
-      links: a.byTrack.map((t) => ({ href: `/${t.track.id}`, label: `${t.track.label} results` })),
+      answer: `${V3_SUMMARY} ${opener} ${best}`,
+      links: [{ href: V3_PATH, label: `${V3_NAME} scrape results` }, ...a.byTrack.map((t) => ({ href: `/${t.track.id}`, label: `${t.track.label} results` }))],
     },
     ...both,
     ...allJobs,
     ...kept,
     {
       question: `Which ${name} alternative costs the least per finished task?`,
-      answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest alternative on each track: ${cheap.join("; ")}.${
+      answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest alternative on each track in ${V2_WHEN}: ${cheap.join("; ")}.${
         noCheaper.length > 0 ? ` On ${listText(noCheaper)}, no alternative cost less than ${name}.` : ""
       }${cheapCaveat ? ` ${cheapCaveat}` : ""}`,
       links: [{ href: "/providers", label: "Every provider's cost" }],

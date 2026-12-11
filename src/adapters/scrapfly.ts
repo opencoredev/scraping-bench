@@ -3,12 +3,16 @@ import { z } from 'zod';
 import type { Adapter, ToolData } from '../core/types.ts';
 import { ApiError, assertPageStatus, operation, queryUrl, secret, text, type Session } from './http.ts';
 import { pricing } from './pricing.ts';
+import { TUNED_RENDER_WAIT_MS } from './lanes.ts';
+import { cacheOff, requestCountry } from './settings.ts';
 const base = 'https://api.scrapfly.io';
 const contentPage = z.object({ links: z.object({ next: z.string().nullable() }), contents: z.record(z.string(), z.object({ markdown: text, html: text })) });
 export const scrapfly: Adapter = {
   id: 'scrapfly', displayName: 'Scrapfly', cohort: 'scraping-infra', apiVersion: 'Web Scraping/Crawler HTTP; docs 2026-10-17',
   scrape: ({ url }, ctx) => operation(ctx, async s => {
-    const d = await s.json(queryUrl(`${base}/scrape`, { key: secret('SCRAPFLY_API_KEY'), url, format: ctx.lane === 'tuned' ? 'markdown:only_content' : 'markdown', retry: false, ...(ctx.lane === 'tuned' ? { render_js: true } : {}) }), z.object({ result: z.object({ content: text, url: z.string().optional(), status_code: z.number().optional(), success: z.boolean().optional() }), context: z.object({ cost: z.object({ total: z.number() }).optional() }).optional() }));
+    const country = requestCountry(ctx);
+    const v3 = { ...(cacheOff(ctx) ? { cache: false } : {}), ...(country ? { country: country.toLowerCase() } : {}) };
+    const d = await s.json(queryUrl(`${base}/scrape`, { key: secret('SCRAPFLY_API_KEY'), url, format: ctx.lane === 'tuned' ? 'markdown:only_content' : 'markdown', retry: false, ...(ctx.lane === 'tuned' ? { render_js: true, rendering_wait: TUNED_RENDER_WAIT_MS } : {}), ...v3 }), z.object({ result: z.object({ content: text, url: z.string().optional(), status_code: z.number().optional(), success: z.boolean().optional() }), context: z.object({ cost: z.object({ total: z.number() }).optional() }).optional() }));
     if (d.context?.cost?.total !== undefined) s.reported(d.context.cost.total, pricing.scrapfly.credit);
     assertPageStatus(d.result.status_code);
     if (d.result.success === false) throw new ApiError('other', 'Scrape unsuccessful', s.status);

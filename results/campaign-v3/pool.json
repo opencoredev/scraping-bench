@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-11-09T16:13:20.335Z",
+  "seed": "v3-screen-20261109",
+  "rule": "per-label rule: >=10 tasks, >=6 operators, >=3 stacks, largest operator <=30%. The draw view applies the plan's allocation: effective cap = min(draw cap, core pool) with draw caps 20 Shopify, 16 Mastodon, 8 per single-operator source; shares of 60 (or of the effective caps' sum if smaller) proportional to effective caps, rounded down, leftovers to the largest remainders, ties by SHA-256(seed + source)",
+  "allocation": {
+    "shopify": {
+      "static": 1,
+      "js": 2,
+      "protected": 0
+    },
+    "mastodon": {
+      "static": 0,
+      "js": 11,
+      "protected": 0
+    },
+    "appstore": {
+      "static": 6,
+      "js": 0,
+      "protected": 0
+    },
+    "steam": {
+      "static": 5,
+      "js": 0,
+      "protected": 0
+    },
+    "github": {
+      "static": 0,
+      "js": 6,
+      "protected": 0
+    },
+    "hn": {
+      "static": 5,
+      "js": 0,
+      "protected": 0
+    },
+    "crates": {
+      "static": 0,
+      "js": 6,
+      "protected": 0
+    },
+    "npm": {
+      "static": 0,
+      "js": 0,
+      "protected": 6
+    },
+    "bluesky": {
+      "static": 3,
+      "js": 3,
+      "protected": 0
+    },
+    "huggingface": {
+      "static": 6,
+      "js": 0,
+      "protected": 0
+    }
+  },
+  "perLabel": [
+    {
+      "label": "static",
+      "pool": {
+        "tasks": 55,
+        "operators": 7,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "appstore:apple",
+          "tasks": 12,
+          "share": 0.218
+        },
+        "passes": true
+      },
+      "draw": {
+        "tasks": 26,
+        "operators": 6,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "appstore",
+          "tasks": 6,
+          "share": 0.231
+        },
+        "passes": true
+      }
+    },
+    {
+      "label": "js",
+      "pool": {
+        "tasks": 52,
+        "operators": 24,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "crates:rust-foundation",
+          "tasks": 12,
+          "share": 0.231
+        },
+        "passes": true
+      },
+      "draw": {
+        "tasks": 28,
+        "operators": 16,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "crates",
+          "tasks": 6,
+          "share": 0.214
+        },
+        "passes": true
+      }
+    },
+    {
+      "label": "protected",
+      "pool": {
+        "tasks": 8,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm:npm",
+          "tasks": 8,
+          "share": 1
+        },
+        "passes": false
+      },
+      "draw": {
+        "tasks": 6,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm",
+          "tasks": 6,
+          "share": 1
+        },
+        "passes": false
+      }
+    }
+  ]
+}

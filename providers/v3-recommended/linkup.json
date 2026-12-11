@@ -1,0 +1,18 @@
+{
+  "provider": "linkup",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {
+    "renderJs": true
+  },
+  "maxCallUsd": {
+    "usd": 0.005,
+    "note": "Linkup lists $0.005 for a rendered standard fetch, the same bound as the default lane."
+  },
+  "why": "Linkup's fetch docs: 'In agentic pipelines, set renderJs to true by default. Many modern sites are client-side rendered; switch to false only after confirming the specific site renders server-side.'",
+  "conditional": [],
+  "sources": [
+    "https://docs.linkup.so/pages/documentation/endpoints/fetch/overview",
+    "https://docs.linkup.so/pages/documentation/platform/pricing"
+  ]
+}

@@ -4,7 +4,7 @@ import { CALCULATOR_PATH } from "@/lib/calculator";
 import { cheapestFaq, zeroApiCaveat } from "@/lib/faq";
 import type { Faq } from "@/lib/faq";
 import type { Track } from "@/lib/results";
-import { MODEL } from "@/lib/site";
+import { MODEL, V2_WHEN } from "@/lib/site";
 
 export { COST_PATH } from "@/lib/site";
 
@@ -104,7 +104,7 @@ export const costFaqs: readonly Faq[] = [
   },
   {
     question: "How far can these cost figures be trusted?",
-    answer: `They come from one benchmark run, from one server, with ${MODEL} as the only agent model, at test volume. The task scores have 95% intervals, but the costs don't, so a small cost difference isn't a ranking. Check each provider's current pricing for your own volume.`,
+    answer: `They come from one benchmark run, ${V2_WHEN}, from one server, with ${MODEL} as the only agent model, at test volume. The task scores have 95% intervals, but the costs don't, so a small cost difference isn't a ranking. Check each provider's current pricing for your own volume.`,
     links: [{ href: "/faq", label: "FAQ" }],
   },
 ];

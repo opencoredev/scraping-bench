@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { costText, doneText, intervalText, listText, providerById, providers } from "@/lib/catalog";
 import type { Run } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
@@ -8,7 +8,7 @@ import { COST_DEFINITION, COST_PATH, costFaqs, limitText, trackCostText, trackCo
 import type { TrackCost } from "@/lib/cost";
 import { ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { COPY_CHANGED } from "@/lib/routes";
-import { AUTHOR_PERSON, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
+import { AUTHOR_PERSON, SITE_NAME, SITE_URL, V2_TAG, V2_WHEN, pageMetadata } from "@/lib/site";
 
 const TITLE = "Cost per finished task: what a scraping API really costs an AI agent";
 const PUBLISHED = COPY_CHANGED[COST_PATH] ?? "2026-10-31";
@@ -16,7 +16,7 @@ const PUBLISHED = COPY_CHANGED[COST_PATH] ?? "2026-10-31";
 export function generateMetadata(): Metadata {
   return pageMetadata({
     title: TITLE,
-    description: `Cost per finished task is all API and model spend, failures included, divided by tasks done. Measured for ${providers.length} web data APIs: ${trackCosts
+    description: `Cost per finished task is all API and model spend, failures included, divided by tasks done. Measured for ${providers.length} web data APIs in ${V2_WHEN}: ${trackCosts
       .map((c) => `${c.track.label.toLowerCase()} from ${costText(c.cheapest.agent)}`)
       .join(", ")}.`,
     path: COST_PATH,
@@ -35,7 +35,7 @@ function ProviderCell({ run }: { run: Run }) {
 
 function CostTable({ c }: { c: TrackCost }) {
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[520px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`${c.track.label}: cost per finished task, lowest first, with tasks done`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -96,10 +96,11 @@ export default function CostPerFinishedTaskPage() {
           A price list tells you what one call costs. An agent pays for every call it makes, pays the model to read each response, and pays for the tasks it gets wrong too. This figure puts all of
           that over the answers that came out right, so it&apos;s the number to compare when you choose a web data API for an agent.
         </p>
+        <V2Notice />
       </PageIntro>
 
       {trackCosts.map((c) => (
-        <Section key={c.track.id} id={c.track.id} title={c.track.label} note={`${c.track.tasks} tasks · ${c.track.what}`}>
+        <Section key={c.track.id} id={c.track.id} title={c.track.label} note={`${V2_TAG} · ${c.track.tasks} tasks · ${c.track.what}`}>
           <CostTable c={c} />
           <div className="mt-5 max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
             <p>{trackCostText(c)}</p>

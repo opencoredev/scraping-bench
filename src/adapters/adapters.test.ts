@@ -8,6 +8,7 @@ import { contextdev } from './contextdev.ts';
 import { browserbase } from './browserbase.ts';
 import { parallel } from './parallel.ts';
 const ctx = (timeoutMs = 10000): CallContext => ({ lane: 'default', timeoutMs, signal: new AbortController().signal });
+const v3ctx = (): CallContext => ({ ...ctx(), reportUnfollowedRedirects: true });
 const url = 'https://fixture.invalid/products/one';
 afterEach(() => mock.restoreAll());
 function transport(responses: readonly Response[]) {
@@ -163,4 +164,48 @@ test('Parallel bounds native search results before dispatch for safe billing', a
   assert.ok(parallel.search);
   const result = await parallel.search({ query: 'sensor', limit: 5 }, ctx());
   assert.equal(result.kind, 'ok');
+});
+test('pilot 20261109c: a Browserbase 3xx with blank content is a redirect with its Location, not an empty page', async () => {
+  // Fetch's allowRedirects defaults to false; the App Store and limelight.pk pilot pages redirect and came back blank.
+  credentials();
+  transport([Response.json({ statusCode: 301, content: '', headers: { Location: '/us/app/radarscope/id288419283' } }), Response.json({ statusCode: 302, content: '' })]);
+  assert.ok(browserbase.scrape);
+  const located = await browserbase.scrape({ url: 'https://apps.apple.com/us/app/id288419283' }, v3ctx());
+  assert.equal(located.kind, 'error');
+  if (located.kind === 'error') {
+    assert.equal(located.error, 'other');
+    assert.equal(located.status, 301);
+    assert.match(located.message, /^redirect-not-followed: the page answered HTTP 301 with Location https:\/\/apps\.apple\.com\/us\/app\/radarscope\/id288419283;/);
+  }
+  const bare = await browserbase.scrape({ url }, v3ctx());
+  assert.equal(bare.kind, 'error');
+  if (bare.kind === 'error') { assert.equal(bare.status, 302); assert.match(bare.message, /HTTP 302 with no usable Location/); }
+});
+test('a 200 with blank content is still empty, and a non-http Location is not passed on', async () => {
+  credentials();
+  transport([Response.json({ statusCode: 200, content: '  ' }), Response.json({ statusCode: 301, content: '', headers: { location: 'javascript:alert(1)' } })]);
+  assert.ok(browserbase.scrape);
+  const blank = await browserbase.scrape({ url }, ctx());
+  assert.equal(blank.kind, 'error'); if (blank.kind === 'error') assert.equal(blank.error, 'empty');
+  const odd = await browserbase.scrape({ url }, v3ctx());
+  assert.equal(odd.kind, 'error'); if (odd.kind === 'error') assert.match(odd.message, /no usable Location/);
+});
+test('pilot 20261109c: a transport failure keeps its cause code', async () => {
+  // Both Browserbase "network" failures took 10.49 s and recorded only "fetch failed".
+  credentials();
+  mock.method(globalThis, 'fetch', async () => { throw new TypeError('fetch failed', { cause: Object.assign(new Error('Connect Timeout Error'), { code: 'UND_ERR_CONNECT_TIMEOUT' }) }); });
+  assert.ok(browserbase.scrape);
+  const result = await browserbase.scrape({ url }, ctx());
+  assert.equal(result.kind, 'error');
+  if (result.kind === 'error') { assert.equal(result.error, 'network'); assert.equal(result.message, 'fetch failed (UND_ERR_CONNECT_TIMEOUT)'); }
+});
+
+test('v2 Browserbase redirects keep their original results: a blank 3xx is empty and a 3xx with a body is that body', async () => {
+  credentials();
+  transport([Response.json({ statusCode: 301, content: '', headers: { Location: '/elsewhere' } }), Response.json({ statusCode: 302, content: '# Moved here', headers: { Location: '/elsewhere' } })]);
+  assert.ok(browserbase.scrape);
+  const blank = await browserbase.scrape({ url }, ctx());
+  assert.equal(blank.kind, 'error'); if (blank.kind === 'error') assert.equal(blank.error, 'empty');
+  const body = await browserbase.scrape({ url }, ctx());
+  assert.equal(body.kind, 'ok'); if (body.kind === 'ok' && body.data.track === 'scrape') assert.equal(body.data.markdown, '# Moved here');
 });

@@ -1,0 +1,18 @@
+{
+  "provider": "browserbase",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {},
+  "maxCallUsd": {
+    "usd": 0.004,
+    "note": "Same as the default lane."
+  },
+  "why": "Browserbase's Fetch docs recommend proxies: true only when a site blocks the request or returns 403, so a fixed lane can't send it; Fetch documents no JavaScript option.",
+  "conditional": [
+    "proxies: true after a block or a 403"
+  ],
+  "sources": [
+    "https://docs.browserbase.com/platform/fetch/proxies",
+    "https://docs.browserbase.com/reference/api/fetch-a-page"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "probe": "extraction",
+  "campaign": "20261202a",
+  "tasks": 21,
+  "eligible": 21,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 21,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 2555.075391999999,
+      "p95Ms": 4917.846954999999,
+      "usdPer1k": 11.000000000000004,
+      "costBasis": "reported",
+      "families": {
+        "product": {
+          "pass": 3,
+          "total": 3
+        },
+        "units": {
+          "pass": 3,
+          "total": 3
+        },
+        "not-on-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "category-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "article": {
+          "pass": 3,
+          "total": 3
+        },
+        "docs": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 21,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 1489.455191000001,
+      "p95Ms": 3143.51943700001,
+      "usdPer1k": 20.000000000000004,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 3,
+          "total": 3
+        },
+        "units": {
+          "pass": 3,
+          "total": 3
+        },
+        "not-on-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "category-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "article": {
+          "pass": 3,
+          "total": 3
+        },
+        "docs": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 21,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 1889.4067789999972,
+      "p95Ms": 3334.637495999981,
+      "usdPer1k": 50.00000000000001,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 3,
+          "total": 3
+        },
+        "units": {
+          "pass": 3,
+          "total": 3
+        },
+        "not-on-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "category-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "article": {
+          "pass": 3,
+          "total": 3
+        },
+        "docs": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 21,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 2220.0716040000007,
+      "p95Ms": 2993.048355999985,
+      "usdPer1k": 2.000000000000001,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 3,
+          "total": 3
+        },
+        "units": {
+          "pass": 3,
+          "total": 3
+        },
+        "not-on-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "category-list": {
+          "pass": 3,
+          "total": 3
+        },
+        "article": {
+          "pass": 3,
+          "total": 3
+        },
+        "docs": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    },
+    {
+      "provider": "tinyfish",
+      "reason": "it fills a schema only through its browsing agent, billed per agent step, which is a different product from a single extraction call"
+    }
+  ]
+}

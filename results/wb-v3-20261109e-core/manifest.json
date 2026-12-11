@@ -1,0 +1,868 @@
+{
+  "identity": "6661dff21ea68d2e01e3169f12905d19fc3e84e91f9edfc37431d403e1ff2c23",
+  "profile": "v3",
+  "runId": "wb-v3-20261109e-core",
+  "campaign": "20261109e",
+  "phase": "core",
+  "freezeManifestSha256": "d4b46f64441dd2df9dac1e25acef37c584f7ed5ec9e530e4b8eaa5acc81eb8f9",
+  "implementationSha256": "34d14a6324105d3172b56e4e2c8501f7499c97b3186dcd5071976c20c98b4140",
+  "seed": "v3-draw-20261109",
+  "client": "ms-a2",
+  "limits": {
+    "providerCalls": 2,
+    "physicalCallsPerTask": 2,
+    "taskDeadlineMs": 120000,
+    "readMorePageBytes": 32000,
+    "readingBudgetBytes": 256000,
+    "readMoreCalls": 8,
+    "modelTurns": 11,
+    "maxTokens": 4096,
+    "modelRetries": 2,
+    "maxPagesPerResult": 999,
+    "maxAssistantMessageBytes": 16384
+  },
+  "modelAllowanceUsd": 14.12,
+  "systemPromptSha256": "5205b1462b1e8e0e82634afdd67587981436c91b8b8366f2ebf273414ffba4df",
+  "toolsSha256": "d0ed45e839252da8e64ebed781b27718731ed285a4c17eb2ee3538b7b8cf9296",
+  "units": [
+    {
+      "taskId": "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/mstdn.business/117586866871946367",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodonapp.uk/117586913187067572",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/opalstack.social/117586459617245006",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/rail.chat/117580685300573101",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/nerdculture.de/117586711114078421",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/silversword.online/117583278541173446",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/theblower.au/117586603876468697",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/nfld.me/117583711324117989",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodon.la/117586844244409252",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/1010311475",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/1375031369",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/6830004679",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/650684932",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/5428760",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/4492500",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/5472780",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/5496620",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/4767740",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/huginn/huginn",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/ocrmypdf/OCRmyPDF",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/google/leveldb",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/chartjs/Chart.js",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50423342",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50422069",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50404599",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50405678",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50417144",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50420265",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/hermit-abi",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/rand_core",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/pin-utils",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/textwrap",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/nix",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/typescript-eslint",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/inquirer",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/quote-js-string",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/is-identifier",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/@hey-api/codegen-core",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/reserved-identifiers",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/BAAI/bge-base-en-v1.5",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3.6-35B-A3B",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/HuggingFaceTB/SmolLM2-135M",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/hachyderm.io/117586935861791852",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/techtoots.com/117527377653186362",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/309735670",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/5447060",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/pathwaycom/serviette",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/nestjs/nest",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "kind": "run",
+      "provider": "firecrawl",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.025,
+      "needUsd": 3,
+      "runCapUsd": 3,
+      "usableUsd": 4.75,
+      "spentUsd": 0.09500000000000007,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 950,
+        "perCall": 5
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "contextdev",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.011,
+      "needUsd": 1.3199999999999998,
+      "runCapUsd": 1.3199999999999998,
+      "usableUsd": 129.00799999999998,
+      "spentUsd": 0.04839999999999996,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 58641,
+        "perCall": 5
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "linkup",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.005,
+      "needUsd": 0.6,
+      "runCapUsd": 0.6,
+      "usableUsd": 15.01,
+      "spentUsd": 0.03900000000000001,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "usd",
+        "usable": 15.01,
+        "perCall": 0.005
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "tinyfish",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.001,
+      "needUsd": 0.12,
+      "runCapUsd": 0.12,
+      "usableUsd": 0.9500000000000001,
+      "spentUsd": 0.022000000000000013,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 950
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "browserbase",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.004,
+      "needUsd": 0.48,
+      "runCapUsd": 0.48,
+      "usableUsd": 2.744,
+      "spentUsd": 0.12000000000000008,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 686
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "string",
+      "runId": "wb-v3-20261109e-core",
+      "maxCallUsd": 0.006,
+      "needUsd": 0.72,
+      "runCapUsd": 0.72,
+      "usableUsd": null,
+      "spentUsd": 0.013500000000000002,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 120,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "unknown",
+        "note": "the provider exposes no balance"
+      }
+    }
+  ]
+}

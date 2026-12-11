@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "note": "Grader corrections found after the campaign ran. The frozen manifest.json is unchanged. drop-assertion entries apply to report.json only, and report-frozen.json grades the same rows with the frozen checks. grader-fix entries change grader code, so both reports use them; the cells they changed are listed with their earlier counts.",
+  "corrections": [
+    {
+      "taskId": "live-walmart-pdp-lego-10698",
+      "kind": "drop-assertion",
+      "text": "Visit the LEGO Store",
+      "foundAt": "2026-10-30T05:10:00.000Z",
+      "reason": "In every stored body that contains it, the phrase is the text of a Markdown link on its own line ([Visit the LEGO Store](https://www.walmart.com/brand/lego/10030096)). mainContent removes link-only lines as navigation by design, so the check could not pass for any provider that kept the link. Found by auditing every retail check for phrases present in the body but removed by the filter; this was the only one (9 provider/lane bodies affected).",
+      "short": "the phrase appears only as link text, which the grader removes as navigation, so no provider that kept the link could pass"
+    },
+    {
+      "kind": "grader-fix",
+      "code": "src/expansion/markdown.ts markdownH1s",
+      "commit": "997e46b",
+      "foundAt": "2026-10-30T05:55:00.000Z",
+      "reason": "Spider wrote permalink markers as [&para;](#anchor). The H1 parser did not decode character references, so the marker stayed in the heading text and a correct H1 graded as 'other'. CommonMark decodes character references in headings; the parser now does too. Found by the independent results review.",
+      "short": "permalink markers written as an HTML entity (&para;) were left in the heading text, so two correct H1s graded as wrong",
+      "changes": [
+        {
+          "track": "markdown-structure",
+          "provider": "spider",
+          "lane": "default",
+          "evaluation": "raw",
+          "before": 7,
+          "after": 9,
+          "n": 10
+        }
+      ]
+    }
+  ]
+}

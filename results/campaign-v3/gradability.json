@@ -1,0 +1,4681 @@
+{
+  "generatedBy": "src/v3/gradability.ts",
+  "code": {
+    "commit": "2cbd2a2c7eb58d91fbe1a40bd0bab947e6deb97d",
+    "gradingDirty": false
+  },
+  "input": {
+    "path": "results/campaign-v3/candidates.jsonl",
+    "sha256": "84842bb53195b2e61ab855504a906c7d30f45bb75120db672ce5a923d40d9e96",
+    "admitted": 137
+  },
+  "rule": "Each admitted key field must pass its grader on the key value and on every preregistered variant, must not be vacuous after normalization, must fail one deliberately wrong value (and, for a set, one with an extra item), and, for identifiers, must fail every punctuation collision of the key (each . - _ swapped or dropped, and a trailing digit added). Raw presence (v3 rules) must find the value in each display form and must not find it in the wrong value. A failing field is reported here and dropped like any other screening failure; it is never silently kept.",
+  "caseRules": [
+    {
+      "source": "bluesky",
+      "field": "handle",
+      "rule": "insensitive",
+      "documentedBy": "AT Protocol handle spec: handles are case-insensitive and normalized to lowercase"
+    },
+    {
+      "source": "github",
+      "field": "license",
+      "rule": "spdx",
+      "documentedBy": "keyed by license.spdx_id; SPDX license expressions annex: ids match case-insensitively, operators case-sensitively"
+    },
+    {
+      "source": "npm",
+      "field": "license",
+      "rule": "spdx",
+      "documentedBy": "npm documents the license field as an SPDX expression"
+    },
+    {
+      "source": "crates",
+      "field": "license",
+      "rule": "spdx",
+      "documentedBy": "crates.io documents the license field as an SPDX 2.1 expression"
+    }
+  ],
+  "totals": {
+    "all": {
+      "fields": 411,
+      "passed": 410,
+      "failed": 1
+    },
+    "core": {
+      "fields": 345,
+      "passed": 344,
+      "failed": 1
+    },
+    "dev": {
+      "fields": 66,
+      "passed": 66,
+      "failed": 0
+    },
+    "checks": 2808,
+    "collisionsChecked": 743,
+    "tasks": {
+      "all": 137,
+      "everyFieldGradable": 136
+    }
+  },
+  "failures": [
+    {
+      "source": "mastodon",
+      "id": "syzito.xyz/117585748858468265",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "failedChecks": [
+        {
+          "check": "non-vacuous",
+          "answer": "🐳 🇧🇯 🧛",
+          "mustPass": true,
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "bySourceField": {
+    "shopify/title": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 9,
+      "passed": 9,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "shopify/vendor": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 6,
+      "passed": 6,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "shopify/options": {
+      "kind": "text-set",
+      "caseRule": null,
+      "fields": 5,
+      "passed": 5,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "shopify/sku": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 7,
+      "passed": 7,
+      "failed": 0,
+      "collisionsChecked": 30,
+      "keysWithoutSeparators": 4,
+      "formsNotAccepted": []
+    },
+    "mastodon/display-name": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 18,
+      "passed": 17,
+      "failed": 1,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "mastodon/username": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 20,
+      "passed": 20,
+      "failed": 0,
+      "collisionsChecked": 8,
+      "keysWithoutSeparators": 18,
+      "formsNotAccepted": [
+        {
+          "id": "mastodon.hosnet.fr/116368160464870280",
+          "form": "@man_alive"
+        },
+        {
+          "id": "mastodon.hosnet.fr/116368160464870280",
+          "form": "@man_alive@mastodon.hosnet.fr"
+        },
+        {
+          "id": "skastodon.com/117583231739831030",
+          "form": "@arcanasphere"
+        },
+        {
+          "id": "skastodon.com/117583231739831030",
+          "form": "@arcanasphere@skastodon.com"
+        },
+        {
+          "id": "rail.chat/117580685300573101",
+          "form": "@andreaswiedenhoff"
+        },
+        {
+          "id": "rail.chat/117580685300573101",
+          "form": "@andreaswiedenhoff@rail.chat"
+        },
+        {
+          "id": "eupolicy.social/117586675609306385",
+          "form": "@rapporteur_politics"
+        },
+        {
+          "id": "eupolicy.social/117586675609306385",
+          "form": "@rapporteur_politics@eupolicy.social"
+        },
+        {
+          "id": "theblower.au/117586603876468697",
+          "form": "@Caprica"
+        },
+        {
+          "id": "theblower.au/117586603876468697",
+          "form": "@Caprica@theblower.au"
+        },
+        {
+          "id": "opalstack.social/117586459617245006",
+          "form": "@BlackPhillip"
+        },
+        {
+          "id": "opalstack.social/117586459617245006",
+          "form": "@BlackPhillip@opalstack.social"
+        },
+        {
+          "id": "nfld.me/117583711324117989",
+          "form": "@NTVNewsNL"
+        },
+        {
+          "id": "nfld.me/117583711324117989",
+          "form": "@NTVNewsNL@nfld.me"
+        },
+        {
+          "id": "syzito.xyz/117585748858468265",
+          "form": "@gevans"
+        },
+        {
+          "id": "syzito.xyz/117585748858468265",
+          "form": "@gevans@syzito.xyz"
+        },
+        {
+          "id": "nerdculture.de/117586711114078421",
+          "form": "@hvlint"
+        },
+        {
+          "id": "nerdculture.de/117586711114078421",
+          "form": "@hvlint@nerdculture.de"
+        },
+        {
+          "id": "techtoots.com/117527377653186362",
+          "form": "@dthacker9"
+        },
+        {
+          "id": "techtoots.com/117527377653186362",
+          "form": "@dthacker9@techtoots.com"
+        },
+        {
+          "id": "wargamers.social/117586861089018250",
+          "form": "@CGHildebrandt"
+        },
+        {
+          "id": "wargamers.social/117586861089018250",
+          "form": "@CGHildebrandt@wargamers.social"
+        },
+        {
+          "id": "mastodonapp.uk/117586913187067572",
+          "form": "@NorthEastJobs"
+        },
+        {
+          "id": "mastodonapp.uk/117586913187067572",
+          "form": "@NorthEastJobs@mastodonapp.uk"
+        },
+        {
+          "id": "silversword.online/117583278541173446",
+          "form": "@dragmine149"
+        },
+        {
+          "id": "silversword.online/117583278541173446",
+          "form": "@dragmine149@silversword.online"
+        },
+        {
+          "id": "mstdn.business/117586866871946367",
+          "form": "@redoctor"
+        },
+        {
+          "id": "mstdn.business/117586866871946367",
+          "form": "@redoctor@mstdn.business"
+        },
+        {
+          "id": "elekk.xyz/117586359355148116",
+          "form": "@magicalmilly"
+        },
+        {
+          "id": "elekk.xyz/117586359355148116",
+          "form": "@magicalmilly@elekk.xyz"
+        },
+        {
+          "id": "phpc.social/117586896156139581",
+          "form": "@albertoarena"
+        },
+        {
+          "id": "phpc.social/117586896156139581",
+          "form": "@albertoarena@phpc.social"
+        },
+        {
+          "id": "mindly.social/117586945953468224",
+          "form": "@JohnAutry"
+        },
+        {
+          "id": "mindly.social/117586945953468224",
+          "form": "@JohnAutry@mindly.social"
+        },
+        {
+          "id": "mastodon.la/117586844244409252",
+          "form": "@PabloBzz"
+        },
+        {
+          "id": "mastodon.la/117586844244409252",
+          "form": "@PabloBzz@mastodon.la"
+        },
+        {
+          "id": "hachyderm.io/117586935861791852",
+          "form": "@thejtoken"
+        },
+        {
+          "id": "hachyderm.io/117586935861791852",
+          "form": "@thejtoken@hachyderm.io"
+        },
+        {
+          "id": "infosec.exchange/117586958861059725",
+          "form": "@nyanbinary"
+        },
+        {
+          "id": "infosec.exchange/117586958861059725",
+          "form": "@nyanbinary@infosec.exchange"
+        }
+      ]
+    },
+    "mastodon/posted": {
+      "kind": "date",
+      "caseRule": null,
+      "fields": 15,
+      "passed": 15,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": [
+        {
+          "id": "mastodon.hosnet.fr/116368160464870280",
+          "form": "Apr 08, 2026, 08:33 AM"
+        },
+        {
+          "id": "skastodon.com/117583231739831030",
+          "form": "Nov 08, 2026, 10:42 PM"
+        },
+        {
+          "id": "rail.chat/117580685300573101",
+          "form": "Nov 08, 2026, 11:54 AM"
+        },
+        {
+          "id": "eupolicy.social/117586675609306385",
+          "form": "Nov 09, 2026, 01:17 PM"
+        },
+        {
+          "id": "nfld.me/117583711324117989",
+          "form": "Nov 09, 2026, 12:44 AM"
+        },
+        {
+          "id": "syzito.xyz/117585748858468265",
+          "form": "Nov 09, 2026, 09:22 AM"
+        },
+        {
+          "id": "nerdculture.de/117586711114078421",
+          "form": "Nov 09, 2026, 01:27 PM"
+        },
+        {
+          "id": "techtoots.com/117527377653186362",
+          "form": "Oct 30, 2026, 01:57 AM"
+        },
+        {
+          "id": "mastodonapp.uk/117586913187067572",
+          "form": "Nov 09, 2026, 02:18 PM"
+        },
+        {
+          "id": "mstdn.business/117586866871946367",
+          "form": "Nov 09, 2026, 02:06 PM"
+        },
+        {
+          "id": "elekk.xyz/117586359355148116",
+          "form": "Nov 09, 2026, 11:57 AM"
+        },
+        {
+          "id": "phpc.social/117586896156139581",
+          "form": "Nov 09, 2026, 02:14 PM"
+        },
+        {
+          "id": "mindly.social/117586945953468224",
+          "form": "Nov 09, 2026, 02:26 PM"
+        },
+        {
+          "id": "mastodon.la/117586844244409252",
+          "form": "Nov 09, 2026, 02:00 PM"
+        },
+        {
+          "id": "hachyderm.io/117586935861791852",
+          "form": "Nov 09, 2026, 02:24 PM"
+        }
+      ]
+    },
+    "mastodon/post": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 7,
+      "passed": 7,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "appstore/version": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 83,
+      "keysWithoutSeparators": 0,
+      "formsNotAccepted": [
+        {
+          "id": "6756442328",
+          "form": "Version 454.0"
+        },
+        {
+          "id": "288419283",
+          "form": "Version 5.7.3"
+        },
+        {
+          "id": "309735670",
+          "form": "Version 334.0.0"
+        },
+        {
+          "id": "650684932",
+          "form": "Version 7.4.0"
+        },
+        {
+          "id": "459313476",
+          "form": "Version 5.1"
+        },
+        {
+          "id": "1241909999",
+          "form": "Version 6.4"
+        },
+        {
+          "id": "1375031369",
+          "form": "Version 5.56.0"
+        },
+        {
+          "id": "6830004679",
+          "form": "Version 26.45.1"
+        },
+        {
+          "id": "6448849666",
+          "form": "Version 5.1.5"
+        },
+        {
+          "id": "1010311475",
+          "form": "Version 4.2.3"
+        },
+        {
+          "id": "6822194774",
+          "form": "Version 1.9"
+        },
+        {
+          "id": "1488269261",
+          "form": "Version 26.45.5"
+        },
+        {
+          "id": "1605170923",
+          "form": "Version 9.2.7"
+        },
+        {
+          "id": "333903271",
+          "form": "Version 12.42"
+        }
+      ]
+    },
+    "appstore/seller": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "appstore/genre": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "steam/developer": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "steam/publisher": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 13,
+      "passed": 13,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "steam/released": {
+      "kind": "date",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "steam/genres": {
+      "kind": "text-set",
+      "caseRule": null,
+      "fields": 1,
+      "passed": 1,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "github/release": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 13,
+      "passed": 13,
+      "failed": 0,
+      "collisionsChecked": 192,
+      "keysWithoutSeparators": 0,
+      "formsNotAccepted": [
+        {
+          "id": "team-spotube/spotube",
+          "form": "Spotube v6.0.0-beta.0"
+        },
+        {
+          "id": "pathwaycom/serviette",
+          "form": "serviette 0.1.8 — llm-app is now serviette"
+        },
+        {
+          "id": "Egonex-AI/Understand-Anything",
+          "form": "v2.9.0 — Figma design graphs + .ua data directory"
+        },
+        {
+          "id": "anywhere-labs/dsh-desktop",
+          "form": "DSH NEXT v2.0.22-next"
+        },
+        {
+          "id": "JustVugg/colibri",
+          "form": "colibri v2.1.0"
+        }
+      ]
+    },
+    "github/license": {
+      "kind": "identifier",
+      "caseRule": "spdx",
+      "fields": 13,
+      "passed": 13,
+      "failed": 0,
+      "collisionsChecked": 34,
+      "keysWithoutSeparators": 8,
+      "formsNotAccepted": [
+        {
+          "id": "sxyazi/yazi",
+          "form": "MIT license"
+        },
+        {
+          "id": "team-spotube/spotube",
+          "form": "AGPL-3.0 license"
+        },
+        {
+          "id": "nestjs/nest",
+          "form": "MIT license"
+        },
+        {
+          "id": "pathwaycom/serviette",
+          "form": "MIT license"
+        },
+        {
+          "id": "Egonex-AI/Understand-Anything",
+          "form": "MIT license"
+        },
+        {
+          "id": "anywhere-labs/dsh-desktop",
+          "form": "MIT license"
+        },
+        {
+          "id": "ocrmypdf/OCRmyPDF",
+          "form": "MPL-2.0 license"
+        },
+        {
+          "id": "huginn/huginn",
+          "form": "MIT license"
+        },
+        {
+          "id": "chartjs/Chart.js",
+          "form": "MIT license"
+        },
+        {
+          "id": "openai/codex",
+          "form": "Apache-2.0 license"
+        },
+        {
+          "id": "google/leveldb",
+          "form": "BSD-3-Clause license"
+        },
+        {
+          "id": "JustVugg/colibri",
+          "form": "Apache-2.0 license"
+        },
+        {
+          "id": "pmndrs/zustand",
+          "form": "MIT license"
+        }
+      ]
+    },
+    "github/language": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "github/description": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 2,
+      "passed": 2,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "hn/title": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "hn/author": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 1,
+      "keysWithoutSeparators": 14,
+      "formsNotAccepted": []
+    },
+    "hn/site": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": [
+        {
+          "id": "50414215",
+          "form": "arstechnica.com/gaming"
+        },
+        {
+          "id": "50416263",
+          "form": "cbsnews.com/losangeles"
+        },
+        {
+          "id": "50422168",
+          "form": "arxiv.org/abs"
+        },
+        {
+          "id": "50422069",
+          "form": "twitter.com/shanemelaugh"
+        },
+        {
+          "id": "50421644",
+          "form": "githubstatus.com/incidents"
+        },
+        {
+          "id": "50414427",
+          "form": "cleantechnica.com/2026"
+        },
+        {
+          "id": "50417144",
+          "form": "scitechdaily.com/scientists-discover-crows-make-decisions-twice-as-fast-as-humans"
+        },
+        {
+          "id": "50405678",
+          "form": "kevinboone.me/tpwin.html"
+        },
+        {
+          "id": "50404599",
+          "form": "thelittleengineerthatcould.blogspot.com/2022"
+        },
+        {
+          "id": "50419645",
+          "form": "larrymurdock.substack.com/p"
+        },
+        {
+          "id": "50423342",
+          "form": "youtube.com/watch"
+        },
+        {
+          "id": "50420265",
+          "form": "economist.com/culture"
+        },
+        {
+          "id": "50414021",
+          "form": "bloomberg.com/news"
+        },
+        {
+          "id": "50404428",
+          "form": "worldhistory.org/Ur-Nammu"
+        }
+      ]
+    },
+    "crates/version": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 98,
+      "keysWithoutSeparators": 0,
+      "formsNotAccepted": [
+        {
+          "id": "portable-atomic",
+          "form": "v1.15.0"
+        },
+        {
+          "id": "rustls-pki-types",
+          "form": "v1.15.1"
+        },
+        {
+          "id": "textwrap",
+          "form": "v0.16.4"
+        },
+        {
+          "id": "nix",
+          "form": "v0.31.3"
+        },
+        {
+          "id": "pin-utils",
+          "form": "v0.1.1"
+        },
+        {
+          "id": "serde_json",
+          "form": "v1.0.154"
+        },
+        {
+          "id": "allocator-api2",
+          "form": "v0.4.0"
+        },
+        {
+          "id": "num-integer",
+          "form": "v0.1.47"
+        },
+        {
+          "id": "mio",
+          "form": "v1.2.4"
+        },
+        {
+          "id": "hermit-abi",
+          "form": "v0.5.3"
+        },
+        {
+          "id": "anstream",
+          "form": "v1.0.0"
+        },
+        {
+          "id": "futures-core",
+          "form": "v0.3.34"
+        },
+        {
+          "id": "rand_core",
+          "form": "v0.10.1"
+        },
+        {
+          "id": "quote",
+          "form": "v1.0.47"
+        }
+      ]
+    },
+    "crates/description": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "crates/license": {
+      "kind": "identifier",
+      "caseRule": "spdx",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 76,
+      "keysWithoutSeparators": 3,
+      "formsNotAccepted": []
+    },
+    "npm/version": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 10,
+      "passed": 10,
+      "failed": 0,
+      "collisionsChecked": 70,
+      "keysWithoutSeparators": 0,
+      "formsNotAccepted": []
+    },
+    "npm/description": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 10,
+      "passed": 10,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "npm/license": {
+      "kind": "identifier",
+      "caseRule": "spdx",
+      "fields": 10,
+      "passed": 10,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": 10,
+      "formsNotAccepted": []
+    },
+    "bluesky/display-name": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "bluesky/handle": {
+      "kind": "identifier",
+      "caseRule": "insensitive",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 75,
+      "keysWithoutSeparators": 0,
+      "formsNotAccepted": [
+        {
+          "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+          "form": "@basicallygames.bsky.social"
+        },
+        {
+          "id": "did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+          "form": "@bookshop.org"
+        },
+        {
+          "id": "did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+          "form": "@fiveminutenews.bsky.social"
+        },
+        {
+          "id": "did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+          "form": "@therestpolitics.bsky.social"
+        },
+        {
+          "id": "did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+          "form": "@thejop.bsky.social"
+        },
+        {
+          "id": "did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+          "form": "@greerjacksonfood.bsky.social"
+        },
+        {
+          "id": "did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y",
+          "form": "@necrosoftgames.com"
+        },
+        {
+          "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+          "form": "@pnas.org"
+        },
+        {
+          "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+          "form": "@cogscisociety.bsky.social"
+        },
+        {
+          "id": "did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+          "form": "@thousportsguy.bsky.social"
+        },
+        {
+          "id": "did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+          "form": "@500songspodcast.bsky.social"
+        },
+        {
+          "id": "did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m",
+          "form": "@artcrimeprof.bsky.social"
+        },
+        {
+          "id": "did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b",
+          "form": "@onionsports.bsky.social"
+        },
+        {
+          "id": "did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o",
+          "form": "@biggreenbooks.bsky.social"
+        }
+      ]
+    },
+    "bluesky/posted": {
+      "kind": "date",
+      "caseRule": null,
+      "fields": 3,
+      "passed": 3,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": [
+        {
+          "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+          "form": "2:51 AM · Aug 23, 2026"
+        },
+        {
+          "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+          "form": "2:51 AM · Aug 23, 2026"
+        },
+        {
+          "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+          "form": "10:00 PM · Nov 7, 2026"
+        },
+        {
+          "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+          "form": "10:00 PM · Nov 7, 2026"
+        },
+        {
+          "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+          "form": "2:25 PM · Nov 9, 2026"
+        },
+        {
+          "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+          "form": "2:25 PM · Nov 9, 2026"
+        }
+      ]
+    },
+    "bluesky/post": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 11,
+      "passed": 11,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "huggingface/task": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "huggingface/library": {
+      "kind": "text",
+      "caseRule": null,
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 0,
+      "keysWithoutSeparators": null,
+      "formsNotAccepted": []
+    },
+    "huggingface/license": {
+      "kind": "identifier",
+      "caseRule": "sensitive",
+      "fields": 14,
+      "passed": 14,
+      "failed": 0,
+      "collisionsChecked": 76,
+      "keysWithoutSeparators": 4,
+      "formsNotAccepted": []
+    }
+  },
+  "fields": [
+    {
+      "source": "shopify",
+      "id": "nanit.com/floor-stand",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "nanit.com/floor-stand",
+      "group": "core",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "nanit.com/floor-stand",
+      "group": "core",
+      "field": "options",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "chiikawamarket.jp/4570189213189",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "chiikawamarket.jp/4570189213189",
+      "group": "dev",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "chiikawamarket.jp/4570189213189",
+      "group": "dev",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "limelight.pk/r194801-fre-091",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "limelight.pk/r194801-fre-091",
+      "group": "dev",
+      "field": "options",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "limelight.pk/r194801-fre-091",
+      "group": "dev",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "bodybuilding.com/elev8-creamy-rice-salted-caramel",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "bodybuilding.com/elev8-creamy-rice-salted-caramel",
+      "group": "dev",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "bodybuilding.com/elev8-creamy-rice-salted-caramel",
+      "group": "dev",
+      "field": "options",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "lockly.com/lockly-secure-pro-latch-latest-version",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "lockly.com/lockly-secure-pro-latch-latest-version",
+      "group": "core",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "lockly.com/lockly-secure-pro-latch-latest-version",
+      "group": "core",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stylo.pk/black-casual-softy-for-women-cl5689",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stylo.pk/black-casual-softy-for-women-cl5689",
+      "group": "core",
+      "field": "options",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stylo.pk/black-casual-softy-for-women-cl5689",
+      "group": "core",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "deodap.in/smiley-cartoon-stampers-for-kids-paper-crafts-and-rewards-10-pc-set",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "deodap.in/smiley-cartoon-stampers-for-kids-paper-crafts-and-rewards-10-pc-set",
+      "group": "dev",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "deodap.in/smiley-cartoon-stampers-for-kids-paper-crafts-and-rewards-10-pc-set",
+      "group": "dev",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 17,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stanley1913.com/aerolight-transit-bottle-16-oz-0-47-l-bts",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stanley1913.com/aerolight-transit-bottle-16-oz-0-47-l-bts",
+      "group": "core",
+      "field": "vendor",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "stanley1913.com/aerolight-transit-bottle-16-oz-0-47-l-bts",
+      "group": "core",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "group": "core",
+      "field": "options",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "shopify",
+      "id": "littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "group": "core",
+      "field": "sku",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.hosnet.fr/116368160464870280",
+      "group": "dev",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.hosnet.fr/116368160464870280",
+      "group": "dev",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.hosnet.fr/116368160464870280",
+      "group": "dev",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "skastodon.com/117583231739831030",
+      "group": "dev",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "skastodon.com/117583231739831030",
+      "group": "dev",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "skastodon.com/117583231739831030",
+      "group": "dev",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "rail.chat/117580685300573101",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "rail.chat/117580685300573101",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "rail.chat/117580685300573101",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "eupolicy.social/117586675609306385",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "eupolicy.social/117586675609306385",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "eupolicy.social/117586675609306385",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "theblower.au/117586603876468697",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "theblower.au/117586603876468697",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "theblower.au/117586603876468697",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "opalstack.social/117586459617245006",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "opalstack.social/117586459617245006",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "opalstack.social/117586459617245006",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nfld.me/117583711324117989",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nfld.me/117583711324117989",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nfld.me/117583711324117989",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "syzito.xyz/117585748858468265",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": false
+    },
+    {
+      "source": "mastodon",
+      "id": "syzito.xyz/117585748858468265",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "syzito.xyz/117585748858468265",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nerdculture.de/117586711114078421",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nerdculture.de/117586711114078421",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "nerdculture.de/117586711114078421",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "techtoots.com/117527377653186362",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "techtoots.com/117527377653186362",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 7,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "techtoots.com/117527377653186362",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "wargamers.social/117586861089018250",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "wargamers.social/117586861089018250",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "wargamers.social/117586861089018250",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodonapp.uk/117586913187067572",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodonapp.uk/117586913187067572",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodonapp.uk/117586913187067572",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "silversword.online/117583278541173446",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "silversword.online/117583278541173446",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 7,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "silversword.online/117583278541173446",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mstdn.business/117586866871946367",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mstdn.business/117586866871946367",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mstdn.business/117586866871946367",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "elekk.xyz/117586359355148116",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "elekk.xyz/117586359355148116",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "elekk.xyz/117586359355148116",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "phpc.social/117586896156139581",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "phpc.social/117586896156139581",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "phpc.social/117586896156139581",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mindly.social/117586945953468224",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mindly.social/117586945953468224",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mindly.social/117586945953468224",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.la/117586844244409252",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.la/117586844244409252",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "mastodon.la/117586844244409252",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "hachyderm.io/117586935861791852",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "hachyderm.io/117586935861791852",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "hachyderm.io/117586935861791852",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "infosec.exchange/117586958861059725",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "infosec.exchange/117586958861059725",
+      "group": "core",
+      "field": "username",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "mastodon",
+      "id": "infosec.exchange/117586958861059725",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6756442328",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6756442328",
+      "group": "dev",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6756442328",
+      "group": "dev",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "288419283",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "288419283",
+      "group": "dev",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "288419283",
+      "group": "dev",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "309735670",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "309735670",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "309735670",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "650684932",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "650684932",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "650684932",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "459313476",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "459313476",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "459313476",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1241909999",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1241909999",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1241909999",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1375031369",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1375031369",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1375031369",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6830004679",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6830004679",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6830004679",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6448849666",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6448849666",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6448849666",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1010311475",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1010311475",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1010311475",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6822194774",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6822194774",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "6822194774",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1488269261",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1488269261",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1488269261",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1605170923",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1605170923",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "1605170923",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "333903271",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 9,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "333903271",
+      "group": "core",
+      "field": "seller",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "appstore",
+      "id": "333903271",
+      "group": "core",
+      "field": "genre",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4863540",
+      "group": "dev",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4863540",
+      "group": "dev",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4863540",
+      "group": "dev",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "2869560",
+      "group": "dev",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "2869560",
+      "group": "dev",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "2869560",
+      "group": "dev",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5447060",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5447060",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5447060",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5307520",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5307520",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5307520",
+      "group": "core",
+      "field": "genres",
+      "kind": "text-set",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5496620",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5496620",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5496620",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4767740",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4767740",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4767740",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5428760",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5428760",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5428760",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5472780",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5472780",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5472780",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4864810",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4864810",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4864810",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4145780",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4145780",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4145780",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5416650",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5416650",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "5416650",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "3415530",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "3415530",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "3415530",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4492500",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4492500",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4492500",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4611240",
+      "group": "core",
+      "field": "developer",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4611240",
+      "group": "core",
+      "field": "publisher",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "steam",
+      "id": "4611240",
+      "group": "core",
+      "field": "released",
+      "kind": "date",
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "sxyazi/yazi",
+      "group": "dev",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "sxyazi/yazi",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "sxyazi/yazi",
+      "group": "dev",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "animate-css/animate.css",
+      "group": "dev",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "animate-css/animate.css",
+      "group": "dev",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "animate-css/animate.css",
+      "group": "dev",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "team-spotube/spotube",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 32,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "team-spotube/spotube",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "team-spotube/spotube",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "nestjs/nest",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "nestjs/nest",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "nestjs/nest",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pathwaycom/serviette",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pathwaycom/serviette",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pathwaycom/serviette",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "Egonex-AI/Understand-Anything",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "Egonex-AI/Understand-Anything",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "Egonex-AI/Understand-Anything",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "anywhere-labs/dsh-desktop",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 24,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "anywhere-labs/dsh-desktop",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "anywhere-labs/dsh-desktop",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "ocrmypdf/OCRmyPDF",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "ocrmypdf/OCRmyPDF",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "ocrmypdf/OCRmyPDF",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "huginn/huginn",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "huginn/huginn",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "huginn/huginn",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "chartjs/Chart.js",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "chartjs/Chart.js",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "chartjs/Chart.js",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "openai/codex",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "openai/codex",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "openai/codex",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "google/leveldb",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 14,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "google/leveldb",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "google/leveldb",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "JustVugg/colibri",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "JustVugg/colibri",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "JustVugg/colibri",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pmndrs/zustand",
+      "group": "core",
+      "field": "release",
+      "kind": "identifier",
+      "checks": 20,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pmndrs/zustand",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "github",
+      "id": "pmndrs/zustand",
+      "group": "core",
+      "field": "language",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414215",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414215",
+      "group": "dev",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 6,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414215",
+      "group": "dev",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50416263",
+      "group": "dev",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50416263",
+      "group": "dev",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50416263",
+      "group": "dev",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422168",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422168",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422168",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422069",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422069",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50422069",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50421644",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50421644",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50421644",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414427",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414427",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414427",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50417144",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50417144",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50417144",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50405678",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50405678",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50405678",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404599",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404599",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404599",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50419645",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50419645",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50419645",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50423342",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50423342",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50423342",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50420265",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50420265",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50420265",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414021",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414021",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50414021",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404428",
+      "group": "core",
+      "field": "title",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404428",
+      "group": "core",
+      "field": "author",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "hn",
+      "id": "50404428",
+      "group": "core",
+      "field": "site",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "portable-atomic",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "portable-atomic",
+      "group": "dev",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "portable-atomic",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rustls-pki-types",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rustls-pki-types",
+      "group": "dev",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rustls-pki-types",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "textwrap",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "textwrap",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "textwrap",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "nix",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "nix",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "nix",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "pin-utils",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "pin-utils",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "pin-utils",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "serde_json",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "serde_json",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "serde_json",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "allocator-api2",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "allocator-api2",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "allocator-api2",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "num-integer",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "num-integer",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "num-integer",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "mio",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "mio",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "mio",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "hermit-abi",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "hermit-abi",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "hermit-abi",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "anstream",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "anstream",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "anstream",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "futures-core",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "futures-core",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "futures-core",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rand_core",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rand_core",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "rand_core",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "quote",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "quote",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "crates",
+      "id": "quote",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@webassemblyjs/ast",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@webassemblyjs/ast",
+      "group": "dev",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@webassemblyjs/ast",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@babel/parser",
+      "group": "dev",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@babel/parser",
+      "group": "dev",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@babel/parser",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@hey-api/codegen-core",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@hey-api/codegen-core",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@hey-api/codegen-core",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "quote-js-string",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "quote-js-string",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "quote-js-string",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "inquirer",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "inquirer",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "inquirer",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "typescript-eslint",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "typescript-eslint",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "typescript-eslint",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "reserved-identifiers",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "reserved-identifiers",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "reserved-identifiers",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@lingui/message-utils",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@lingui/message-utils",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "@lingui/message-utils",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "data-view-buffer",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "data-view-buffer",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "data-view-buffer",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "is-identifier",
+      "group": "core",
+      "field": "version",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "is-identifier",
+      "group": "core",
+      "field": "description",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "npm",
+      "id": "is-identifier",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 8,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "group": "dev",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "group": "dev",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "group": "dev",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "group": "dev",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "group": "dev",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "group": "dev",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 8,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 8,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "group": "core",
+      "field": "posted",
+      "kind": "date",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o",
+      "group": "core",
+      "field": "display-name",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o",
+      "group": "core",
+      "field": "handle",
+      "kind": "identifier",
+      "checks": 11,
+      "pass": true
+    },
+    {
+      "source": "bluesky",
+      "id": "did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o",
+      "group": "core",
+      "field": "post",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "FacebookAI/xlm-roberta-base",
+      "group": "dev",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "FacebookAI/xlm-roberta-base",
+      "group": "dev",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "FacebookAI/xlm-roberta-base",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cross-encoder/ms-marco-MiniLM-L4-v2",
+      "group": "dev",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cross-encoder/ms-marco-MiniLM-L4-v2",
+      "group": "dev",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cross-encoder/ms-marco-MiniLM-L4-v2",
+      "group": "dev",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "BAAI/bge-base-en-v1.5",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "BAAI/bge-base-en-v1.5",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "BAAI/bge-base-en-v1.5",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 15,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.5-9B",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.5-9B",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.5-9B",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 15,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "baidu/Unlimited-OCR",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "baidu/Unlimited-OCR",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "baidu/Unlimited-OCR",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "group": "core",
+      "field": "task",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "group": "core",
+      "field": "library",
+      "kind": "text",
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "group": "core",
+      "field": "license",
+      "kind": "identifier",
+      "checks": 12,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "provider": "string",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {
+    "executeJS": true,
+    "waitUntil": "networkidle"
+  },
+  "maxCallUsd": {
+    "usd": 0.006,
+    "note": "executeJS bills every call at the browser-based fetch rate; browser_premium, String's highest billed request type, is the same $0.006 bound as the default lane."
+  },
+  "why": "String's fetch reference says a request with only url is its recommended default (that is the default lane) and that executeJS: true renders every request in a browser; String asked for executeJS after two JS pages failed in v3 with it off. waitUntil requires executeJS; networkidle waits for the page's network to go idle.",
+  "conditional": [
+    "captureXHR, includeIframes and actions only for pages that need them"
+  ],
+  "sources": [
+    "https://docs.usestring.ai/api-reference/fetch",
+    "https://docs.usestring.ai/fetch/javascript-rendering",
+    "https://docs.usestring.ai/fetch/waiting-for-page-load"
+  ]
+}

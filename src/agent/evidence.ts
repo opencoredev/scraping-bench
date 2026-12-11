@@ -1,11 +1,21 @@
 import type { ToolOutcome } from '../core/types.ts';
 import { TOOL_OUTPUT_TOKEN_CAP, CRAWL_TOOL_OUTPUT_TOKEN_CAP } from '../run/config.ts';
 
+/**
+ * An outcome as the v2 model sees it: the v3 billing provenance fields (providerStatus, billingRefusal) are left out,
+ * so v2 tool replies keep their bytes.
+ */
+function wire(value: unknown): unknown {
+  if (typeof value !== 'object' || value === null || !('kind' in value) || value.kind !== 'error') return value;
+  const { providerStatus: _status, billingRefusal: _refusal, ...rest } = value as Record<string, unknown>;
+  return rest;
+}
+
 export function truncateOutput(
   value: unknown,
   cap = TOOL_OUTPUT_TOKEN_CAP,
 ): { text: string; truncated: boolean; tokenUpperBound: number } {
-  const full = JSON.stringify(value);
+  const full = JSON.stringify(wire(value));
   const buffer = Buffer.from(full);
   const truncated = buffer.length > cap;
   const text = truncated

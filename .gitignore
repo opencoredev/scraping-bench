@@ -14,3 +14,6 @@ results/harness-*
 results/**/.lock
 results/**/.campaign.lock
 !.env.example
+results/**/.v3.lock
+results/v3-wallets/*.lock
+results/v3-wallets/*.lock.stale-*

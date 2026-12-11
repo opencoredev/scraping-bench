@@ -1,6 +1,7 @@
 import { comparisons, costText, doneText, fastest, intervalText, leaders, listText, providers, rankedRuns, standingText, timeText, tracks } from "@/lib/catalog";
 import { results } from "@/lib/results";
-import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, absoluteUrl, notTestedText } from "@/lib/site";
+import { MODEL, REPO, RESULTS_JSON_RAW, SITE_URL, V2_DIFFERS, V3_JSON_RAW, V2_WHEN, V3_NAME, V3_RANKED_IDS, V3_SUMMARY, V3_WHEN, absoluteUrl, notTestedText, v3ScrapeShort } from "@/lib/site";
+import { V3_PATH, providerName, v3 } from "@/lib/v3";
 import { CALL_LIMIT, CALL_LIMIT_SHORT, PROVIDER_NOTES, RUN_BY, TESTED_AS } from "@/lib/notes";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { CALCULATOR_PATH, CALCULATOR_SUMMARY } from "@/lib/calculator";
@@ -14,15 +15,15 @@ const ROWS_JSONL = "https://raw.githubusercontent.com/opencoredev/scraping-bench
 
 export const dynamic = "force-static";
 
-/** llms.txt (llmstxt.org): a plain summary for AI assistants, rebuilt from results.json with every deploy. */
+/** llms.txt (llmstxt.org): a plain summary for AI assistants, rebuilt from v3.json and results.json with every deploy. */
 function body(): string {
   const gapCount = tracks.reduce((n, t) => n + t.detected.length, 0);
   const lines: string[] = [
     "# scrapingbench",
     "",
-    `> A benchmark of ${providers.length} web data APIs for AI agents (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl. Every provider gets the same tasks, the same model (${MODEL}), the same prompt and the same agent limits${providers.some((p) => CALL_LIMIT[p.id]) ? `; some providers also ran under their own per-call caps, such as ${listText(providers.filter((p) => CALL_LIMIT[p.id]).map((p) => `${p.label}'s`))} token budget (see Caveats)` : ""}. A task counts only when a script confirms every graded field of the answer; on crawl, the headline score grades the returned URLs and page titles are reported separately. Run ${results.runId}.`,
+    `> A benchmark of web data APIs for AI agents. The latest scrape results are ${V3_WHEN}, run ${v3.runId}, on real pages checked against each site's live API. The earlier ${V2_WHEN} tested ${providers.length} APIs (${providers.map((p) => p.label).join(", ")}) on four tracks: scrape, search, map and crawl, with the same tasks, the same model (${MODEL}), the same prompt and the same agent limits for every provider${providers.some((p) => CALL_LIMIT[p.id]) ? `; some providers also ran under their own per-call caps, such as ${listText(providers.filter((p) => CALL_LIMIT[p.id]).map((p) => `${p.label}'s`))} token budget (see Caveats)` : ""}, and a task counted only when a script confirmed every graded field of the answer; on crawl, the headline score graded the returned URLs and page titles were reported separately. Run ${results.runId}. ${V2_DIFFERS}`,
     "",
-    `Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real. On this run, ${gapCount} ${gapCount === 1 ? "gap rules" : "gaps rule"} out chance across the ${tracks.length} tracks.`,
+    `Most gaps between providers are too small to call. Tasks from the same site are counted as one group, and the 95% intervals come from resampling whole sites, so only gaps whose interval excludes zero are reported as real. In ${V2_WHEN}, ${gapCount} ${gapCount === 1 ? "gap rules" : "gaps rule"} out chance across the ${tracks.length} tracks.`,
     "",
     `${RUN_BY} Code and data: ${REPO}`,
     "",
@@ -30,11 +31,17 @@ function body(): string {
     "",
     notTestedText(results),
     "",
-    ...(results.campaignVersion === 2
-      ? [`These are the v2 results. The earlier, smaller v1 run is at ${absoluteUrl("/v1")}.`, ""]
-      : []),
-    "## Results",
+    `## Latest scrape results: ${V3_WHEN}`,
     "",
+    V3_SUMMARY,
+    "",
+    ...V3_RANKED_IDS.map((id) => `- ${providerName(id)}: ${v3ScrapeShort(id)}`),
+    "",
+    `Full ${V3_NAME} results, with agent mode, both configs and cost: ${absoluteUrl(V3_PATH)}`,
+    "",
+    `## ${V2_WHEN} results: scrape, search, map and crawl`,
+    "",
+    ...(results.campaignVersion === 2 ? [`The earlier, smaller v1 run is at ${absoluteUrl("/v1")}.`, ""] : []),
   ];
   for (const t of tracks) {
     lines.push(`### ${t.label} (${t.tasks} tasks): ${t.what}`, "");
@@ -62,7 +69,7 @@ function body(): string {
       lines.push(`Full set (descriptive only): ${t.population.fullTasks} retained tasks${frozenNote} across ${t.population.fullClusters} sites.`, "");
     }
   }
-  lines.push("## Caveats", "");
+  lines.push(`## Caveats for the ${V2_WHEN} results`, "");
   for (const p of providers) {
     const tested = TESTED_AS[p.id];
     if (tested) lines.push(`- ${p.label}: ${tested}`);
@@ -72,31 +79,33 @@ function body(): string {
     "",
     "## Pages",
     "",
-    `- [Results](${SITE_URL}): all four tracks with charts`,
-    ...tracks.map((t) => `- [${t.label}](${absoluteUrl(`/${t.id}`)}): ${t.what}`),
-    `- [Providers](${absoluteUrl("/providers")}): all ${providers.length} providers with tasks done and cost per finished task on every track they ran`,
-    ...providers.map((p) => `- [${p.label}](${absoluteUrl(`/providers/${p.slug}`)}): ${p.label}'s results on ${p.runs.map((r) => r.track.label.toLowerCase()).join(", ")}`),
-    `- [Comparisons](${absoluteUrl("/compare")}): ${comparisons.length} head-to-head comparisons on the tracks both providers ran`,
+    `- [Results](${SITE_URL}): the ${V3_NAME} scrape scoreboard, then the ${V2_WHEN} tracks with charts`,
+    `- [${V3_NAME}](${absoluteUrl(V3_PATH)}): the full ${V3_NAME} scrape results, raw and agent mode, both configs, cost and caveats`,
+    ...tracks.map((t) => `- [${t.label}](${absoluteUrl(`/${t.id}`)}): ${t.what} (${V2_WHEN})`),
+    `- [Providers](${absoluteUrl("/providers")}): all ${providers.length} providers with each one's ${V3_NAME} scrape score, and tasks done and cost per finished task on every track they ran in ${V2_WHEN}`,
+    ...providers.map((p) => `- [${p.label}](${absoluteUrl(`/providers/${p.slug}`)}): ${p.label}'s ${V2_WHEN} results on ${p.runs.map((r) => r.track.label.toLowerCase()).join(", ")}; ${V3_NAME} scrape: ${v3ScrapeShort(p.id)}`),
+    `- [Comparisons](${absoluteUrl("/compare")}): ${comparisons.length} head-to-head comparisons on the tracks both providers ran in ${V2_WHEN}`,
     ...comparisons.map((c) => {
       const summary = pairSummary(c);
       return `- [${c.a.label} vs ${c.b.label}](${absoluteUrl(`/compare/${c.slug}`)})${summary ? `: ${summary}` : ""}`;
     }),
-    `- [Firecrawl alternatives](${absoluteUrl(ALTERNATIVES_PATH)}): every tested provider against Firecrawl, track by track`,
-    `- [Jina Reader alternatives](${absoluteUrl(JINA_ALTERNATIVES_PATH)}): every scrape provider against the Jina Reader API`,
-    `- [Context.dev alternatives](${absoluteUrl(CONTEXT_DEV_ALTERNATIVES_PATH)}): every tested provider against Context.dev, track by track`,
+    `- [Firecrawl alternatives](${absoluteUrl(ALTERNATIVES_PATH)}): every tested provider against Firecrawl, track by track, in ${V2_WHEN}`,
+    `- [Jina Reader alternatives](${absoluteUrl(JINA_ALTERNATIVES_PATH)}): every scrape provider against the Jina Reader API in ${V2_WHEN}`,
+    `- [Context.dev alternatives](${absoluteUrl(CONTEXT_DEV_ALTERNATIVES_PATH)}): every tested provider against Context.dev, track by track, in ${V2_WHEN}`,
     `- [Methodology](${absoluteUrl("/methodology")}): how tasks are graded and when a gap counts`,
-    `- [Cost per finished task](${absoluteUrl(COST_PATH)}): what the cost figure means and the cheapest provider on each track`,
+    `- [Cost per finished task](${absoluteUrl(COST_PATH)}): what the cost figure means and the cheapest provider on each track in ${V2_WHEN}`,
     `- [Scraping API cost calculator](${absoluteUrl(CALCULATOR_PATH)}): ${CALCULATOR_SUMMARY}`,
     `- [Scraping API picker](${absoluteUrl(PICKER_PATH)}): ${PICKER_SUMMARY}`,
     `- [Why most gaps are noise](${absoluteUrl(NOISE_PATH)}): ${NOISE_SUMMARY}`,
     `- [FAQ](${absoluteUrl("/faq")})`,
-    `- [Blog](${absoluteUrl(BLOG_PATH)}): guides built on these results`,
+    `- [Blog](${absoluteUrl(BLOG_PATH)}): guides built on the ${V2_WHEN} results`,
     `- [Blog RSS feed](${absoluteUrl(BLOG_FEED_PATH)}): new guides as they are published`,
     ...posts.map((p) => `- [${p.title}](${absoluteUrl(p.path)}): ${p.description}`),
     "",
     "## Data",
     "",
-    `- [results.json](${RESULTS_JSON_RAW}): every number on the site, MIT licensed`,
+    `- [v3.json](${V3_JSON_RAW}): every ${V3_NAME} number on the site, MIT licensed`,
+    `- [results.json](${RESULTS_JSON_RAW}): every ${V2_WHEN} number on the site, MIT licensed`,
     ...(results.campaignVersion === 2 ? [`- [rows.jsonl](${ROWS_JSONL}): one graded row per provider and task, MIT licensed`] : []),
     "",
     "## Run it",

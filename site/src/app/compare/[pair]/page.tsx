@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bars } from "@/components/bench/charts";
 import { ALTERNATIVES_PAGES } from "@/lib/alternatives";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { ScoreTable } from "@/components/site/score-table";
 import { comparisonBySlug, comparisons, comparisonsWith, costText, listText, pairVerdict, runOn, tracks } from "@/lib/catalog";
 import type { Comparison, Provider, Run } from "@/lib/catalog";
@@ -15,7 +15,8 @@ import type { Track } from "@/lib/results";
 import { trackRows } from "@/lib/rows";
 import { pairDepth } from "@/lib/pairs";
 import type { PairDepth } from "@/lib/pairs";
-import { MODEL, SITE_URL, pageMetadata } from "@/lib/site";
+import { MODEL, SITE_URL, V2_TAG, V2_WHEN, V3_DAY, V3_NAME, pageMetadata, v3ScrapeShort } from "@/lib/site";
+import { V3_PATH } from "@/lib/v3";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,9 @@ const comparisonOf = async (params: Promise<{ pair: string }>): Promise<Comparis
 };
 
 const sharedNames = (c: Comparison) => listText(c.shared.map((t) => t.label.toLowerCase()));
+
+/** Both providers' v3.1 scrape scores: "v3.1 scrape (November 25, 2026): Firecrawl 63% (default settings), Context.dev 100% (default settings)." */
+const v3PairText = (c: Comparison): string => `${V3_NAME} scrape (${V3_DAY}): ${searchedName(c.a)} ${v3ScrapeShort(c.a.id)}, ${searchedName(c.b)} ${v3ScrapeShort(c.b.id)}.`;
 
 /** Both runs on a shared track. `shared` only holds tracks where both ran, so a miss means the data changed under us. */
 function bothOn(c: Comparison, track: Track): [Run, Run] | null {
@@ -53,8 +57,8 @@ export async function generateMetadata({ params }: PageProps<"/compare/[pair]">)
     title: pairAnswer(c) ? `${searchedName(c.a)} vs ${searchedName(c.b)}: which is better for AI agents?` : `${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`,
     description:
       callLimits([c.a, c.b]).length > 0
-        ? `${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks and model: ${figures.join(", ")}. Cost per task, time and intervals.`
-        : `${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks, same model and limits: ${figures.join(", ")}. Cost per task, time, intervals, and whether the gap is real.`,
+        ? `${v3PairText(c)} In ${V2_WHEN}, ${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks and model: ${figures.join(", ")}. Cost per task, time and intervals.`
+        : `${v3PairText(c)} In ${V2_WHEN}, ${searchedName(c.a)} and ${searchedName(c.b)} on the same ${sharedNames(c)} tasks, same model and limits: ${figures.join(", ")}. Cost per task, time, intervals, and whether the gap is real.`,
     path: `/compare/${c.slug}`,
     image: c.shared.length === 1 ? c.shared[0].id : "overview",
   });
@@ -69,7 +73,7 @@ function PairTrack({ c, track }: { c: Comparison; track: Track }) {
   const [lo, hi] = cheaper;
 
   return (
-    <Section id={track.id} title={track.label} note={`${track.tasks} tasks · ${track.what}`}>
+    <Section id={track.id} title={track.label} note={`${V2_TAG} · ${track.tasks} tasks · ${track.what}`}>
       <Bars rows={rows} empty="No results." scaleMax={1} />
       <div className="max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
         <p>{pairVerdict(track, a, b)}</p>
@@ -93,7 +97,7 @@ function Glance({ c, depth }: { c: Comparison; depth: PairDepth }) {
   const pair = (v: readonly [string, string]) => `${v[0]} vs ${v[1]}`;
   return (
     <Section title="At a glance" note={`${a} first, then ${b}`}>
-      <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
         <table className="w-full min-w-[600px] table-fixed text-left text-sm tabular-nums">
           <caption className="sr-only">{`${a} vs ${b} on ${listText(depth.rows.map((r) => r.track.label.toLowerCase()))}: tasks done, cost per finished task, median time and whether the gap is real`}</caption>
           <thead className="text-xs text-muted-foreground">
@@ -177,6 +181,10 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         />
       ) : null}
       <PageIntro title={`${searchedName(c.a)} vs ${searchedName(c.b)} for AI agents`}>
+        <p className="text-foreground">
+          {v3PairText(c)} <TextLink href={V3_PATH}>All {V3_NAME} results</TextLink>
+        </p>
+        <V2Notice />
         {scopeUpFront ? <p className="text-foreground">{scope.join(" ")}</p> : null}
         {answer ? (
           <>
@@ -185,7 +193,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
           </>
         ) : null}
         <p>
-          <ProviderName p={c.a} /> and <ProviderName p={c.b} /> both ran {sharedNames(c)}, with the same tasks, the same model ({MODEL})
+          <ProviderName p={c.a} /> and <ProviderName p={c.b} /> both ran {sharedNames(c)} in {V2_WHEN}, with the same tasks, the same model ({MODEL})
           {limits.length > 0 ? ` and the same prompt.${answer ? "" : ` ${limits.join(" ")}`}` : ", the same prompt and the same limits."} A task counts only when a script confirms every
           answer.{onlyOne.length > 0 ? ` Beyond that, ${listText(onlyOne)}.` : ""}
         </p>

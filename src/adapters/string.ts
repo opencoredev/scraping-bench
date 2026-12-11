@@ -1,7 +1,10 @@
 import { z } from 'zod';
-import type { Adapter } from '../core/types.ts';
+import type { Adapter, CallContext } from '../core/types.ts';
 import { ApiError, assertPageStatus, bearer, nullableText, operation, queryUrl, text, type Session } from './http.ts';
 import { pricing } from './pricing.ts';
+import { requestCountry, withExtra } from './settings.ts';
+// v3 settings matrix: countryCode is the proxy country. String documents no cache parameter. Empty for v2.
+const v3Settings = (ctx: CallContext) => { const country = requestCountry(ctx); return country ? { countryCode: country } : {}; };
 const base = 'https://request.usestring.ai/v1';
 const billedType = z.enum(['request_standard', 'request_premium', 'browser_standard', 'browser_premium', 'search']);
 // String bills a request only when it carries x-billed-request-type (a 502 can, per its pricing docs). An HTTP
@@ -47,7 +50,7 @@ export const string: Adapter = {
   scrape: ({ url }, ctx) => operation(ctx, async s => {
     let response: Response;
     try {
-      response = await s.response(`${base}/fetch`, { headers: { ...bearer('STRING_API_KEY'), Accept: 'text/markdown' }, body: { url, format: 'markdown', ...(ctx.lane === 'tuned' ? { mainContentOnly: true, executeJS: true } : {}) } });
+      response = await s.response(`${base}/fetch`, { headers: { ...bearer('STRING_API_KEY'), Accept: 'text/markdown' }, body: withExtra({ url, format: 'markdown', ...(ctx.lane === 'tuned' ? { mainContentOnly: true, executeJS: true, waitUntil: 'networkidle' } : {}), ...v3Settings(ctx) }, ctx) });
     } finally { bill(s); }
     const markdown = await response.text();
     const status = response.headers.get('x-status-code');

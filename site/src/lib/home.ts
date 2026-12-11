@@ -1,4 +1,4 @@
-import { cheapest, comparisonsOn, costText, detectedGap, doneText, leaders, listText, providerById, rankedRuns, tracks } from "@/lib/catalog";
+import { cheapest, comparisonsOn, costText, detectedGap, doneText, leaders, listText, providerById, rankedRuns, tracks as allTracks } from "@/lib/catalog";
 import type { Run, TrackId } from "@/lib/catalog";
 import { formatPct, results } from "@/lib/results";
 import type { Track } from "@/lib/results";
@@ -8,7 +8,10 @@ import { MODEL } from "@/lib/site";
 /**
  * Prose for the home page, built from results.json so every number follows the data. Hand-written facts that only
  * hold for one run sit in RUN_FACTS and show only when that run is the one on the page. Sources: docs/FINDINGS.md.
+ * The home page's scrape results are v3.1 (lib/v3.ts), so this v2 prose covers only the tracks v3.1 didn't rerun.
  */
+
+const tracks = allTracks.filter((t) => t.id !== "scrape");
 
 export type HomeLink = { href: string; label: string };
 
@@ -107,7 +110,6 @@ const WORKFLOWS: Record<TrackId, { title: string; need: string }> = {
 /** Hand-written notes for one workflow, true only for the v2 run. */
 const PICK_NOTES: Partial<Record<TrackId, string>> = RUN_FACTS
   ? {
-      scrape: "Spider ran scrape only. Most scrape tasks ask for a docs heading, so test your own pages too.",
       crawl: "A crawl task counts as done when the right pages come back. Exact page titles are shown separately on the crawl page.",
     }
   : {};
@@ -157,8 +159,7 @@ export const coverageText = (): string => listText(tracks.map((t) => `${rankedRu
 export function runCaveats(): string[] {
   if (!RUN_FACTS) return [];
   return [
-    "Spider ran scrape only, because its small free wallet couldn't safely cover the multi-page tracks. It refused the JavaScript test pages hosted on our workers.dev domain, so it couldn't pass those.",
-    "Jina Reader ran under a rejecting token budget to fit its free allowance, so its scrape score describes that setup, not Jina Reader in general. Its search was left out because that API has no hard cap on tokens per call.",
+    "Jina Reader's search was left out because that API has no hard cap on tokens per call.",
     "Browserbase here means its HTTP Fetch and Search APIs, not its browser sessions.",
   ];
 }

@@ -1,0 +1,21 @@
+{
+  "provider": "contextdev",
+  "lane": "recommended",
+  "readAt": "2026-11-25",
+  "request": {
+    "sharedParams.mainContentOnly": true
+  },
+  "maxCallUsd": {
+    "usd": 0.011,
+    "note": "Same 5-credit bound as the default lane; the pricing page says rendering and proxies are included on every plan."
+  },
+  "why": "Context.dev's quickstart scrapes a page with formats.markdown and sharedParams.mainContentOnly: true to return the page's main content as Markdown.",
+  "conditional": [
+    "sharedParams.waitFor appears in examples ('main', 500) without a recommendation"
+  ],
+  "sources": [
+    "https://docs.context.dev",
+    "https://docs.context.dev/api-reference/web/scrape",
+    "https://docs.context.dev/pricing"
+  ]
+}

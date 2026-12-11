@@ -6,7 +6,7 @@ import { colorOf } from "@/lib/colors";
 /** The numbers behind a chart, as a real table: readable without hover, by screen readers and by crawlers. */
 export function ScoreTable({ runs, caption, highlight }: { runs: readonly Run[]; caption: string; highlight?: readonly string[] }) {
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[560px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-xs text-muted-foreground">

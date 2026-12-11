@@ -1,4 +1,4 @@
-import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_NAME, SITE_URL, V2_WHEN } from "@/lib/site";
 import { trackById } from "@/lib/catalog";
 import type { TrackId } from "@/lib/catalog";
 
@@ -36,9 +36,9 @@ export const SCRAPING_APIS_POST: Post = {
   path: `${BLOG_PATH}/best-web-scraping-apis`,
   title: `The 7 best web scraping APIs in 2026, tested on ${scrapeTasks} agent tasks`,
   metaTitle: "The 7 best web scraping APIs in 2026, tested",
-  description: `Seven scraping APIs picked from measured results on ${scrapeTasks} agent tasks, with 95% intervals, cost per finished task and list prices checked November 18, 2026.`,
+  description: `Seven scraping APIs picked from ${V2_WHEN} results on ${scrapeTasks} agent tasks, with 95% intervals, cost per finished task and list prices checked November 18, 2026.`,
   published: "2026-11-18",
-  modified: "2026-11-18",
+  modified: "2026-11-25",
   tracks: ["scrape"],
 };
 
@@ -49,7 +49,7 @@ export const WEB_DATA_APIS_POST: Post = {
   metaTitle: "Top 10 web data APIs in 2026, sorted by job",
   description: "Ten web data APIs for AI agents, grouped by job: scrape, search, map, crawl, browser sessions, protected sites and ready-made scrapers. Untested ones marked.",
   published: "2026-11-18",
-  modified: "2026-11-18",
+  modified: "2026-11-25",
   tracks: ["scrape", "search", "map", "crawl"],
 };
 

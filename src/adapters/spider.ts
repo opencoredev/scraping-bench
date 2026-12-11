@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { pricing } from './pricing.ts';
+import { SPIDER_IDLE_NETWORK_S } from './lanes.ts';
+import { cacheOff, requestCountry } from './settings.ts';
 import type { Adapter } from '../core/types.ts';
 import { ApiError, assertPageStatus, bearer, first, nullableText, operation, pageFailure, scopeRegex, text, type Session } from './http.ts';
 const page = z.object({ url: z.string(), content: text, title: text, description: text, status: z.number().nullish(), error: nullableText,
@@ -20,7 +22,11 @@ export const spider: Adapter = {
     const before = metered ? await readCredits() : null;
     if (before !== null && before < 324) throw new ApiError('other', 'Spider budget exhausted: retain 124 credits and reserve 200 for a single-page request');
     try {
-      const d = await s.json('https://api.spider.cloud/scrape', pages, { headers, body: { url, ...settings(ctx.lane), limit: 1 } });
+      // Tuned scrape waits for an idle network, capped; wait_for applies only to browser and smart requests.
+      const settle = ctx.lane === 'tuned' ? { wait_for: { idle_network: { timeout: { secs: SPIDER_IDLE_NETWORK_S, nanos: 0 } } } } : {};
+      const country = requestCountry(ctx);
+      const v3 = { ...(cacheOff(ctx) ? { cache: false } : {}), ...(country ? { country_code: country.toLowerCase() } : {}) };
+      const d = await s.json('https://api.spider.cloud/scrape', pages, { headers, body: { url, ...settings(ctx.lane), ...settle, ...v3, limit: 1 } });
       bill(s, d); if (keyless) s.estimate(0); const p = first(d); assertPageStatus(p.status, p.error ?? '');
       return { track: 'scrape', markdown: p.content, finalUrl: p.url };
     } finally {

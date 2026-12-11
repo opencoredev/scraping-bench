@@ -59,6 +59,15 @@ function errorMessage(raw: string): string {
     return [d.code, d.error_code, d.message, typeof d.error === 'string' ? d.error : d.error?.code ?? d.error?.message].filter(Boolean).join(': ') || 'Provider request failed';
   } catch { return 'Provider request failed'; }
 }
+/**
+ * Whether a provider's own failed API response refuses the call for credits, quota, payment or plan: HTTP 402, or a
+ * 403 or 429 whose body (JSON or plain text, read privately) says so. A plain rate limit is not one. Target-page
+ * statuses a provider relays inside a successful response never reach this.
+ */
+export function billingRefusalResponse(status: number, body: string): boolean {
+  if (status === 402) return true;
+  return (status === 403 || status === 429) && /credit|quota|payment|billing|insufficient|top.?up|upgrade your plan/i.test(body);
+}
 export function redact(message: string): string {
   let result = message;
   for (const [name, value] of Object.entries(process.env)) {
@@ -86,10 +95,20 @@ export function reserveUnknownBilling(billing: Billing, upperUsd: number): Billi
 export class Session {
   billing: Billing = reserveUnknownBilling({ usd: 0, basis: 'list-price', credits: null }, 0);
   status: number | null = null;
+  /** The provider API's own failing status and billing verdict, kept apart from any target-page status. */
+  providerStatus: number | null = null;
+  billingRefusal = false;
   errorBody: string | undefined;
   headers = new Headers();
   readonly signal: AbortSignal;
-  constructor(signal: AbortSignal) { this.signal = signal; }
+  private readonly onRefusal: ((status: number) => void) | undefined;
+  constructor(signal: AbortSignal, onRefusal?: (status: number) => void) { this.signal = signal; this.onRefusal = onRefusal; }
+  /** Records the provider's billing refusal once and tells the caller at once, before anything else can fail. */
+  private refuse(status: number): void {
+    if (this.billingRefusal) return;
+    this.billingRefusal = true;
+    this.onRefusal?.(status);
+  }
   estimate(usd: number, credits: number | null = null): void { this.billing = { usd, basis: 'list-price', credits }; }
   reported(credits: number, usdPerCredit: number): void { this.billing = { credits, usd: credits * usdPerCredit, basis: 'reported' }; }
   reportedUsd(usd: number): void { this.billing = { usd, basis: 'reported', credits: null }; }
@@ -103,6 +122,10 @@ export class Session {
     });
     this.status = response.status;
     this.headers = response.headers;
+    // A 402 needs no body to be a refusal: it is recorded as soon as the headers arrive, so a failed body read or an
+    // abort can't lose it.
+    if (!response.ok) this.providerStatus = response.status;
+    if (response.status === 402) this.refuse(402);
     const headers: Record<string, string> = {};
     for (const name of safeHeaders) { const value = response.headers.get(name); if (value !== null) headers[name] = value; }
     const used = response.headers.get('x-credits-used');
@@ -111,6 +134,7 @@ export class Session {
     if (new URL(url).origin === 'https://api.scrapfly.io' && scrapfly !== null && Number.isFinite(Number(scrapfly))) this.reported(Number(scrapfly), pricing.scrapfly.credit);
     const errorBody = response.ok ? undefined : redact(await response.text());
     this.errorBody = errorBody;
+    if (!response.ok && billingRefusalResponse(response.status, errorBody ?? '')) this.refuse(response.status);
     if (process.env.WEB_BENCH_SMOKE === '1') {
       const u = new URL(url);
       responseEvents.push({ origin: u.origin, path: u.pathname, status: response.status, headers, ...(errorBody === undefined ? {} : { errorBody }) });
@@ -148,12 +172,28 @@ function hasContent(data: ToolData): boolean {
     case 'crawl': return data.pages.some(page => page.markdown.trim());
   }
 }
+/**
+ * The transport's own code for a failed fetch (`UND_ERR_CONNECT_TIMEOUT`, `ECONNRESET`, `ENOTFOUND`, ...), which
+ * Node keeps on `error.cause`. Without it every transport failure reads only "fetch failed", and a client-side
+ * connect timeout can't be told from a provider outage. Only the code is kept, never the cause's message.
+ */
+export function transportCode(error: unknown): string | null {
+  const cause: unknown = error instanceof Error ? error.cause : undefined;
+  if (typeof cause !== 'object' || cause === null || !('code' in cause)) return null;
+  const code: unknown = cause.code;
+  return typeof code === 'string' && /^[A-Z0-9_]{1,64}$/.test(code) ? code : null;
+}
+function failureMessage(error: unknown): string {
+  if (!(error instanceof Error)) return 'Unknown provider failure';
+  const code = error instanceof TypeError ? transportCode(error) : null;
+  return `${redact(error.message).slice(0, 400)}${code ? ` (${code})` : ''}`;
+}
 export async function operation(ctx: CallContext, work: (session: Session) => Promise<ToolData>): Promise<ToolOutcome> {
   const start = performance.now();
   const deadline = new AbortController();
   const timer = setTimeout(() => deadline.abort(new DOMException('Deadline exceeded', 'TimeoutError')), Math.max(1, ctx.timeoutMs));
   const signal = AbortSignal.any([ctx.signal, deadline.signal]);
-  const session = new Session(signal);
+  const session = new Session(signal, ctx.onBillingRefusal);
   try {
     signal.throwIfAborted();
     const data = await work(session);
@@ -163,8 +203,8 @@ export async function operation(ctx: CallContext, work: (session: Session) => Pr
   } catch (error) {
     if (signal.aborted) session.billing = reserveUnknownBilling(session.billing, 0);
     const category = signal.aborted ? 'timeout' : error instanceof ApiError ? error.category : error instanceof TypeError ? 'network' : 'other';
-    const message = signal.aborted ? (ctx.signal.aborted ? 'Caller cancelled' : 'Deadline exceeded') : error instanceof Error ? redact(error.message).slice(0, 400) : 'Unknown provider failure';
-    return { kind: 'error', error: category, message, status: error instanceof ApiError ? error.status ?? session.status : session.status, ...(session.errorBody === undefined ? {} : { nativeErrorBody: session.errorBody }), ms: performance.now() - start, billing: session.billing };
+    const message = signal.aborted ? (ctx.signal.aborted ? 'Caller cancelled' : 'Deadline exceeded') : failureMessage(error);
+    return { kind: 'error', error: category, message, status: error instanceof ApiError ? error.status ?? session.status : session.status, ...(session.errorBody === undefined ? {} : { nativeErrorBody: session.errorBody }), ms: performance.now() - start, billing: session.billing, ...(session.providerStatus === null ? {} : { providerStatus: session.providerStatus, billingRefusal: session.billingRefusal }) };
   } finally { clearTimeout(timer); }
 }
 export const nullableText = z.string().nullish().transform(value => value ?? null);

@@ -1,0 +1,634 @@
+{
+  "campaign": "20261125c",
+  "phase": "core",
+  "frozenCore": 59,
+  "eligible": {
+    "tasks": 59,
+    "operatorClusters": 21,
+    "platformClusters": 10
+  },
+  "gate85": {
+    "eligibleShare": 1,
+    "pass": true
+  },
+  "providers": {
+    "complete": [
+      "browserbase"
+    ],
+    "incomplete": []
+  },
+  "headline": [
+    {
+      "provider": "browserbase",
+      "allFields": {
+        "successes": 21,
+        "tasks": 59,
+        "rate": 0.3559322033898305,
+        "operatorCi": [
+          0.1,
+          0.6181818181818182
+        ],
+        "platformCi": [
+          0.10294117647058823,
+          0.6851851851851852
+        ]
+      },
+      "fieldAccuracy": {
+        "successes": 23.111111111111114,
+        "tasks": 59,
+        "rate": 0.39171374764595107,
+        "operatorCi": [
+          0.1458238636363636,
+          0.64
+        ],
+        "platformCi": [
+          0.14409722222222224,
+          0.7080610021786493
+        ]
+      },
+      "byKind": {
+        "text": {
+          "successes": 121,
+          "tasks": 276,
+          "rate": 0.4384057971014493
+        },
+        "identifier": {
+          "successes": 63,
+          "tasks": 210,
+          "rate": 0.3
+        },
+        "date": {
+          "successes": 18,
+          "tasks": 39,
+          "rate": 0.46153846153846156
+        },
+        "text-set": {
+          "successes": 6,
+          "tasks": 6,
+          "rate": 1
+        }
+      },
+      "staleContent": 0,
+      "inResponse": {
+        "allFields": {
+          "successes": 21,
+          "tasks": 59,
+          "rate": 0.3559322033898305
+        },
+        "fields": {
+          "successes": 74,
+          "tasks": 177,
+          "rate": 0.4180790960451977
+        }
+      },
+      "tier": "top"
+    }
+  ],
+  "leader": "browserbase",
+  "gaps": [],
+  "labels": [
+    {
+      "label": "static",
+      "view": {
+        "tasks": 27,
+        "operators": 6,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "hn:ycombinator",
+          "tasks": 6,
+          "share": 0.222
+        },
+        "passes": true
+      },
+      "platforms": 6,
+      "labelDriftLeftOut": 0,
+      "inference": "intervals",
+      "providers": [
+        {
+          "provider": "browserbase",
+          "successes": 19,
+          "tasks": 27,
+          "rate": 0.7037037037037037,
+          "operatorCi": [
+            0.3333333333333333,
+            1
+          ],
+          "platformCi": [
+            0.3333333333333333,
+            1
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "label": "js",
+      "view": {
+        "tasks": 26,
+        "operators": 15,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "github:github",
+          "tasks": 6,
+          "share": 0.231
+        },
+        "passes": true
+      },
+      "platforms": 5,
+      "labelDriftLeftOut": 0,
+      "inference": "intervals",
+      "providers": [
+        {
+          "provider": "browserbase",
+          "successes": 2,
+          "tasks": 26,
+          "rate": 0.07692307692307693,
+          "operatorCi": [
+            0,
+            0.23809523809523808
+          ],
+          "platformCi": [
+            0,
+            0.375
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "label": "protected",
+      "view": {
+        "tasks": 6,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm:npm",
+          "tasks": 6,
+          "share": 1
+        },
+        "passes": false
+      },
+      "platforms": 1,
+      "labelDriftLeftOut": 0,
+      "inference": "counts-only",
+      "providers": [
+        {
+          "provider": "browserbase",
+          "successes": 0,
+          "tasks": 6,
+          "rate": 0,
+          "operatorCi": [
+            null,
+            null
+          ],
+          "platformCi": [
+            null,
+            null
+          ]
+        }
+      ],
+      "gaps": [],
+      "spread": {
+        "value": null,
+        "operatorCi": [
+          null,
+          null
+        ],
+        "platformCi": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "exclusions": {
+    "windows": [
+      {
+        "category": "unstable",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "page-lag",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "reference-unavailable",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "oracle-unavailable",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      },
+      {
+        "category": "window-interrupted",
+        "total": 0,
+        "bySource": {},
+        "byLabel": {}
+      }
+    ],
+    "labelDrift": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {}
+    },
+    "staleContent": {
+      "total": 0,
+      "bySource": {},
+      "byLabel": {},
+      "byProvider": {}
+    }
+  },
+  "controls": [
+    {
+      "control": "no-tool",
+      "admitted": 59,
+      "valid": 59,
+      "excluded": {},
+      "missing": 0,
+      "score": {
+        "successes": 0,
+        "tasks": 59,
+        "rate": 0
+      },
+      "bothValid": {
+        "successes": 0,
+        "tasks": 59,
+        "rate": 0
+      },
+      "gate": {
+        "comparator": "<=",
+        "threshold": 0.1,
+        "meets": true,
+        "everyTaskValid": true
+      },
+      "onEligible": {
+        "successes": 0,
+        "tasks": 59,
+        "rate": 0
+      }
+    },
+    {
+      "control": "correct-page",
+      "admitted": 59,
+      "valid": 59,
+      "excluded": {},
+      "missing": 0,
+      "score": {
+        "successes": 58,
+        "tasks": 59,
+        "rate": 0.9830508474576272
+      },
+      "bothValid": {
+        "successes": 58,
+        "tasks": 59,
+        "rate": 0.9830508474576272
+      },
+      "gate": {
+        "comparator": ">=",
+        "threshold": 0.95,
+        "meets": true,
+        "everyTaskValid": true
+      },
+      "onEligible": {
+        "successes": 58,
+        "tasks": 59,
+        "rate": 0.9830508474576272
+      }
+    }
+  ],
+  "freeze": {
+    "replacements": [],
+    "replacedFields": []
+  },
+  "notRanked": [],
+  "held": [],
+  "notRun": [
+    {
+      "provider": "spider",
+      "reason": "balance (about 5 worst-case calls); v3.2 matrix row added, Leo is asking Spider for credits",
+      "balance": "1,133 credits",
+      "worstCasePerCall": "200 credits"
+    },
+    {
+      "provider": "scrapfly",
+      "reason": "balance (36 worst-case calls); v3.2 matrix row added, Leo is asking Scrapfly for credits",
+      "balance": "1,000 credits (period ends 2026-12-17)",
+      "worstCasePerCall": "26 credits"
+    },
+    {
+      "provider": "jina",
+      "reason": "balance (77 worst-case calls); v3.2 matrix row added, Leo is asking Jina for credits",
+      "balance": "1,222,703 trial tokens",
+      "worstCasePerCall": "15,000 tokens"
+    },
+    {
+      "provider": "you",
+      "reason": "further calls not authorized since v2, and no v3 settings-matrix row",
+      "balance": "not exposed",
+      "worstCasePerCall": null
+    },
+    {
+      "provider": "exa",
+      "reason": "no account (signup blocked by a captcha)",
+      "balance": "no account",
+      "worstCasePerCall": null
+    },
+    {
+      "provider": "tavily",
+      "reason": "no account (signup blocked by a captcha)",
+      "balance": "no account",
+      "worstCasePerCall": null
+    },
+    {
+      "provider": "brightdata",
+      "reason": "no account (signup asked for a ZIP-code form)",
+      "balance": "no account",
+      "worstCasePerCall": null
+    },
+    {
+      "provider": "perplexity",
+      "reason": "no account (signup blocked by a captcha)",
+      "balance": "no account",
+      "worstCasePerCall": null
+    }
+  ],
+  "fairness": {
+    "eligibleTasks": 59,
+    "rawTasks": 59,
+    "agentRuns": 3,
+    "rawMode": "harness-call",
+    "entries": [
+      {
+        "provider": "browserbase",
+        "lane": "default",
+        "status": {
+          "kind": "complete"
+        },
+        "agentStatus": {
+          "kind": "complete"
+        },
+        "covered": 59,
+        "agentCovered": 59,
+        "raw": {
+          "successes": 21,
+          "tasks": 59,
+          "rate": 0.3559322033898305,
+          "notApplicable": 0
+        },
+        "agent": {
+          "mean": 0.3559322033898305,
+          "runs": [
+            {
+              "seed": 1,
+              "score": {
+                "successes": 21,
+                "tasks": 59,
+                "rate": 0.3559322033898305
+              }
+            },
+            {
+              "seed": 2,
+              "score": {
+                "successes": 21,
+                "tasks": 59,
+                "rate": 0.3559322033898305
+              }
+            },
+            {
+              "seed": 3,
+              "score": {
+                "successes": 21,
+                "tasks": 59,
+                "rate": 0.3559322033898305
+              }
+            }
+          ],
+          "min": 0.3559322033898305,
+          "max": 0.3559322033898305,
+          "sd": 0
+        },
+        "latency": {
+          "calls": 59,
+          "p50Ms": 662.9590169999865,
+          "p95Ms": 1493.0742889999817
+        },
+        "errors": {
+          "calls": 59,
+          "failed": 32,
+          "rate": 0.5423728813559322,
+          "byClass": {
+            "empty": 21,
+            "http-5xx": 5,
+            "http-4xx": 6
+          }
+        },
+        "cost": {
+          "rawUsd": 0.23600000000000018,
+          "totalUsd": 0.23600000000000018,
+          "physicalCalls": 59,
+          "interruptedCalls": 0,
+          "perSolvedRaw": 0.011238095238095247,
+          "perSolvedAgent": 0.011238095238095247
+        }
+      }
+    ],
+    "lanes": [
+      {
+        "lane": "default",
+        "raw": [
+          {
+            "provider": "browserbase",
+            "successes": 21,
+            "tasks": 59,
+            "rate": 0.3559322033898305,
+            "operatorCi": [
+              0.1,
+              0.6181818181818182
+            ],
+            "platformCi": [
+              0.10294117647058823,
+              0.6851851851851852
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ],
+        "agent": [
+          {
+            "provider": "browserbase",
+            "successes": 21,
+            "tasks": 59,
+            "rate": 0.3559322033898305,
+            "operatorCi": [
+              0.1,
+              0.6181818181818182
+            ],
+            "platformCi": [
+              0.10294117647058823,
+              0.6851851851851852
+            ],
+            "tier": "top",
+            "gap": null
+          }
+        ]
+      }
+    ],
+    "incomplete": [],
+    "priorCores": [
+      {
+        "campaign": "20261109e",
+        "sharedTasks": 54
+      },
+      {
+        "campaign": "20261125",
+        "sharedTasks": 59
+      }
+    ],
+    "settingsNotes": [
+      "browserbase follows redirects: Fetch's allowRedirects defaults to false, so a redirecting page comes back as a blank 3xx. Every other API follows redirects on its own, so v3.2 sends allowRedirects: true, the same Fetch request at the same price. It was added after 6 of 59 Browserbase raw calls in campaign 20261125 came back as unfollowed redirects, so it is a post-hoc protocol change. The two runs happen on different days, so a score change against 20261125 mixes this setting with changes in the pages themselves; it is not a controlled comparison and is not evidence that Browserbase changed."
+    ],
+    "keyDrift": {
+      "fields": 13,
+      "tasks": 12,
+      "compared": 59,
+      "items": [
+        {
+          "taskId": "mastodon/infosec.exchange/117586958861059725",
+          "field": "display-name",
+          "frozen": "nyan",
+          "live": "nyan (Head of AI transformation at CyberCrime Ltd.)",
+          "at": "2026-11-25T13:59:36.696Z"
+        },
+        {
+          "taskId": "appstore/1375031369",
+          "field": "version",
+          "frozen": "5.56.0",
+          "live": "5.57",
+          "at": "2026-11-25T14:01:06.314Z"
+        },
+        {
+          "taskId": "appstore/6830004679",
+          "field": "version",
+          "frozen": "26.45.1",
+          "live": "26.46.4",
+          "at": "2026-11-25T14:01:30.069Z"
+        },
+        {
+          "taskId": "appstore/6830004679",
+          "field": "seller",
+          "frozen": "seokyong kim",
+          "live": "Trappist",
+          "at": "2026-11-25T14:01:30.069Z"
+        },
+        {
+          "taskId": "appstore/650684932",
+          "field": "version",
+          "frozen": "7.4.0",
+          "live": "7.5.0",
+          "at": "2026-11-25T14:01:52.002Z"
+        },
+        {
+          "taskId": "appstore/333903271",
+          "field": "version",
+          "frozen": "12.42",
+          "live": "12.46.1",
+          "at": "2026-11-25T14:02:17.376Z"
+        },
+        {
+          "taskId": "github/team-spotube/spotube",
+          "field": "release",
+          "frozen": "v6.0.0-beta.0",
+          "live": "v6.0.0",
+          "at": "2026-11-25T14:04:27.617Z"
+        },
+        {
+          "taskId": "github/huginn/huginn",
+          "field": "release",
+          "frozen": "v2026.11.09",
+          "live": "v2026.11.19",
+          "at": "2026-11-25T14:04:49.397Z"
+        },
+        {
+          "taskId": "github/ocrmypdf/OCRmyPDF",
+          "field": "release",
+          "frozen": "v17.14.0",
+          "live": "v17.14.2",
+          "at": "2026-11-25T14:05:09.122Z"
+        },
+        {
+          "taskId": "github/chartjs/Chart.js",
+          "field": "release",
+          "frozen": "v4.6.1",
+          "live": "v4.6.2",
+          "at": "2026-11-25T14:05:51.086Z"
+        },
+        {
+          "taskId": "crates/nix",
+          "field": "version",
+          "frozen": "0.31.3",
+          "live": "0.32.0",
+          "at": "2026-11-25T14:23:25.064Z"
+        },
+        {
+          "taskId": "npm/typescript-eslint",
+          "field": "version",
+          "frozen": "8.72.1",
+          "live": "8.74.0",
+          "at": "2026-11-25T14:23:41.195Z"
+        },
+        {
+          "taskId": "npm/inquirer",
+          "field": "version",
+          "frozen": "14.2.5",
+          "live": "14.3.1",
+          "at": "2026-11-25T14:23:56.359Z"
+        }
+      ]
+    }
+  }
+}

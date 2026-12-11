@@ -36,7 +36,7 @@ export async function checkFixtureTasks(tasks: readonly Task[]): Promise<void> {
           if (!absent) missing.push(`${task.id}: absence witness failed`);
           continue;
         }
-        case 'text': values = [field.accept[0]]; break;
+        case 'text': case 'identifier': values = [field.accept[0]]; break;
         case 'number': values = [String(field.value)]; break;
         case 'date': case 'version': values = [field.value]; break;
         case 'text-set': values = field.items.flatMap(item=>item.split(' | ')); break;

@@ -1,0 +1,212 @@
+{
+  "profile": "v3-tracks",
+  "track": "documents",
+  "campaign": "20261128d",
+  "runId": "wb-v3t-documents-20261128d-core",
+  "frozenTasks": 40,
+  "eligibleTasks": 27,
+  "scoredTasks": 27,
+  "sharedTasks": 27,
+  "agentRunsDropped": 0,
+  "agentSharedRuns": 81,
+  "excludedWindows": [],
+  "keyDriftSinceFreeze": 0,
+  "controls": {
+    "noTool": 0,
+    "correctPage": 0.675,
+    "dropped": 13
+  },
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "note": null,
+      "tasks": 27,
+      "raw": {
+        "successes": 27,
+        "rate": 1
+      },
+      "rawShared": {
+        "successes": 27,
+        "tasks": 27,
+        "rate": 1
+      },
+      "agentShared": 0.9629629629629629,
+      "agent": {
+        "perSeed": [
+          0.9629629629629629,
+          0.9629629629629629,
+          0.9629629629629629
+        ],
+        "mean": 0.9629629629629629,
+        "min": 0.9629629629629629,
+        "max": 0.9629629629629629
+      },
+      "latencyMs": {
+        "p50": 1163.6027719999984,
+        "p95": 1383.80189100001
+      },
+      "errorRate": 0,
+      "spendUsd": 0.05940000000000001,
+      "ledgerUsd": 0.059399999999999925,
+      "unrecordedUsd": -9.020562075079397e-17,
+      "credits": 27,
+      "calls": 27,
+      "usdPerSolvedRawTask": 0.0022
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "note": null,
+      "tasks": 27,
+      "raw": {
+        "successes": 13,
+        "rate": 0.48148148148148145
+      },
+      "rawShared": {
+        "successes": 13,
+        "tasks": 27,
+        "rate": 0.48148148148148145
+      },
+      "agentShared": 0.9753086419753086,
+      "agent": {
+        "perSeed": [
+          1,
+          0.9629629629629629,
+          0.9629629629629629
+        ],
+        "mean": 0.9753086419753085,
+        "min": 0.9629629629629629,
+        "max": 1
+      },
+      "latencyMs": {
+        "p50": 381.1447550000157,
+        "p95": 524.4214689999935
+      },
+      "errorRate": 0,
+      "spendUsd": 0.0081,
+      "ledgerUsd": 0.008099999999999998,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 27,
+      "usdPerSolvedRawTask": 0.000623076923076923
+    },
+    {
+      "provider": "firecrawl",
+      "status": "not ranked",
+      "note": "stopped by budget at documents/fr/2026-20270",
+      "tasks": 22,
+      "raw": {
+        "successes": 20,
+        "rate": 0.9090909090909091
+      },
+      "rawShared": {
+        "successes": 20,
+        "tasks": 22,
+        "rate": 0.9090909090909091
+      },
+      "agentShared": 0.9090909090909091,
+      "agent": {
+        "perSeed": [
+          0.9090909090909091,
+          0.9090909090909091,
+          0.9090909090909091
+        ],
+        "mean": 0.9090909090909091,
+        "min": 0.9090909090909091,
+        "max": 0.9090909090909091
+      },
+      "latencyMs": {
+        "p50": 1246.973324999999,
+        "p95": 2141.515349000001
+      },
+      "errorRate": 0,
+      "spendUsd": 0.11000000000000003,
+      "ledgerUsd": 1.2100000000000002,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 22,
+      "usdPerSolvedRawTask": 0.005500000000000001
+    },
+    {
+      "provider": "tinyfish",
+      "status": "ranked",
+      "note": null,
+      "tasks": 27,
+      "raw": {
+        "successes": 27,
+        "rate": 1
+      },
+      "rawShared": {
+        "successes": 27,
+        "tasks": 27,
+        "rate": 1
+      },
+      "agentShared": 0.9876543209876543,
+      "agent": {
+        "perSeed": [
+          1,
+          1,
+          0.9629629629629629
+        ],
+        "mean": 0.9876543209876543,
+        "min": 0.9629629629629629,
+        "max": 1
+      },
+      "latencyMs": {
+        "p50": 1010.8387419999999,
+        "p95": 2913.6793330000073
+      },
+      "errorRate": 0,
+      "spendUsd": 0,
+      "ledgerUsd": 0.0026999999999999993,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 27,
+      "usdPerSolvedRawTask": 0
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "note": null,
+      "tasks": 27,
+      "raw": {
+        "successes": 24,
+        "rate": 0.8888888888888888
+      },
+      "rawShared": {
+        "successes": 24,
+        "tasks": 27,
+        "rate": 0.8888888888888888
+      },
+      "agentShared": 0.9135802469135802,
+      "agent": {
+        "perSeed": [
+          0.9259259259259259,
+          0.8888888888888888,
+          0.9259259259259259
+        ],
+        "mean": 0.9135802469135803,
+        "min": 0.8888888888888888,
+        "max": 0.9259259259259259
+      },
+      "latencyMs": {
+        "p50": 639.0537149999873,
+        "p95": 1038.8235110000242
+      },
+      "errorRate": 0,
+      "spendUsd": 0.027000000000000017,
+      "ledgerUsd": 0.13500000000000004,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 27,
+      "usdPerSolvedRawTask": 0.0011250000000000008
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its Fetch docs say Fetch can't convert PDFs"
+    }
+  ]
+}
