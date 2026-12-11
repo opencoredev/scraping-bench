@@ -1,4 +1,4 @@
-import { costText, doneText, listText, ordinal, rankedRuns, runOn, standingText } from "@/lib/catalog";
+import { costText, doneText, listText, ordinal, rankedRuns, runOn, standingText, timeText } from "@/lib/catalog";
 import type { Provider, Run } from "@/lib/catalog";
 import type { Faq } from "@/lib/faq";
 import { providerAnswer } from "@/lib/answers";
@@ -476,6 +476,63 @@ function stringDepth(p: Provider): ProviderDepth | null {
   };
 }
 
+/**
+ * Spider (spider.cloud), for "spider.cloud" (320/mo) and "spider cloud" (390/mo): how its HTTP Scrape API was called
+ * (src/adapters/spider.ts, providers/spider.config.md), why only metered single-page scrape ran in v2
+ * (docs/PREREGISTRATION-v2.md, docs/FINDINGS.md), and cost per finished task (src/adapters/pricing.ts).
+ */
+function spiderDepth(p: Provider): ProviderDepth | null {
+  const scrape = runOn(p, "scrape");
+  if (!scrape) return null;
+
+  const called: Faq = {
+    question: "How was the Spider (spider.cloud) API called in this benchmark?",
+    answer: [
+      "Through Spider's HTTP Scrape API (POST https://api.spider.cloud/scrape) at its default settings, with no SDK and no client retries.",
+      "Each call sent the page URL with return_format set to markdown and limit set to 1, without Spider's browser, readability, main-content-only or cache-off flags. The adapter checked the returned page's status and error fields even on an HTTP 200 response.",
+      `The agent, ${MODEL}, got the same ${scrape.track.tasks} scrape tasks, prompt and limits (${limitsText(scrape)}) as every other provider on scrape. On those tasks, Spider finished ${doneText(scrape.agent)}, with a ${timeText(scrape.agent)} median time per finished task. ${standingText(scrape)}`,
+    ].join(" "),
+    links: [
+      { href: "/scrape", label: "All scrape results" },
+      { href: "/methodology", label: "How the benchmark works" },
+      { href: "/compare/firecrawl-vs-spider", label: "Firecrawl vs Spider" },
+    ],
+  };
+
+  const scope: Faq = {
+    question: "Why did Spider only run scrape in this benchmark?",
+    answer: [
+      "Spider's API supports search, links (map) and crawl as well as scrape, but this v2 run restricted Spider to metered single-page scrape because there was no defensible multi-page or search spend bound within the remaining free wallet.",
+      "Spider did not run search, map or crawl in v2, so this site has no v2 scores for those tracks.",
+      "In the earlier archived v1 run, Spider also ran scrape only and returned 403 errors on the v1 test site's workers.dev domain. In v2, Spider's adapter also returned 403 errors on the workers.dev JavaScript fixture pages, while most v2 scrape tasks are live public pages; v1 and v2 use different task populations, so their scores can't be compared directly.",
+    ].join(" "),
+    links: [
+      { href: "/methodology", label: "Methodology and exclusions" },
+      { href: "/v1", label: "Archived v1 run" },
+      { href: "/compare/firecrawl-vs-spider", label: "Firecrawl vs Spider" },
+    ],
+  };
+
+  const cost: Faq = {
+    question: "What does the Spider API cost per finished task?",
+    answer: [
+      `Per finished task on scrape, Spider cost ${costText(scrape.agent)}.`,
+      "That is the API charges for the calls the agent's answers were replayed from plus the replay's model cost, over the track's core tasks, failed tasks included, divided by the tasks the agent finished; a repeat of a call that had already succeeded in the same task isn't counted.",
+      "The adapter metered each scrape call against Spider's /data/credits endpoint before and after the request, keeping a credit floor, and converted the credit drop at $0.0001 per credit (10,000 credits per dollar on Spider's pricing page, checked October 17, 2026). Spider's metered billing depends on bandwidth and compute rather than a flat per-page fee, and the test account ran on free credits.",
+      `Model cost is a list-price estimate for ${MODEL}. Costs have no confidence intervals, so a small difference isn't a ranking. Spider's pricing page has its current rates.`,
+    ].join(" "),
+    links: [
+      { href: COST_PATH, label: "What cost per finished task means" },
+      { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },
+    ],
+  };
+
+  return {
+    description: `Spider (spider.cloud) on ${scrape.track.tasks} AI-agent scrape tasks: ${doneText(scrape.agent)} at ${costText(scrape.agent)} per finished task. How it was called, cost and why only scrape ran.`,
+    faqs: [called, scope, cost],
+  };
+}
+
 const DEPTH: Partial<Record<string, (p: Provider) => ProviderDepth | null>> = {
   scrapfly: scrapflyDepth,
   tinyfish: tinyfishDepth,
@@ -485,6 +542,7 @@ const DEPTH: Partial<Record<string, (p: Provider) => ProviderDepth | null>> = {
   linkup: linkupDepth,
   browserbase: browserbaseDepth,
   string: stringDepth,
+  spider: spiderDepth,
 };
 
 export const providerDepth = (p: Provider): ProviderDepth | null => DEPTH[p.id]?.(p) ?? null;
