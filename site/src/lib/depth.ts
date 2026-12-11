@@ -504,7 +504,7 @@ function spiderDepth(p: Provider): ProviderDepth | null {
     answer: [
       "Spider's API supports search, links (map) and crawl as well as scrape, but this v2 run restricted Spider to metered single-page scrape because there was no defensible multi-page or search spend bound within the remaining free wallet.",
       "Spider did not run search, map or crawl in v2, so this site has no v2 scores for those tracks.",
-      "In the earlier archived v1 run, Spider also ran scrape only and returned 403 errors on the v1 test site's workers.dev domain. The v2 40-task scrape core uses 38 live real-web pages and two JavaScript fixtures instead, so v1 and v2 scores can't be compared directly.",
+      "In the earlier archived v1 run, Spider also ran scrape only and returned 403 errors on the v1 test site's workers.dev domain. In v2, Spider's adapter also returned 403 errors on the workers.dev JavaScript fixture pages, while most v2 scrape tasks are live public pages; v1 and v2 use different task populations, so their scores can't be compared directly.",
     ].join(" "),
     links: [
       { href: "/methodology", label: "Methodology and exclusions" },

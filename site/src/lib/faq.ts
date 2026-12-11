@@ -247,9 +247,9 @@ function crawlDifferenceFaq(crawl: NonNullable<ReturnType<typeof trackById>>, cr
     {
       question: "How does a website crawler API differ from a scrape or map API?",
       answer: [
-        "A scrape API fetches one page URL, a map API returns the list of URLs under a site or section, and a website crawler API walks a whole section in one call and returns every page it finds.",
+        "A scrape API fetches one page URL, a map API returns the list of URLs under a site or section, and a website crawler API walks a whole section from a starting URL and returns every page it finds.",
         `In this benchmark, scrape tests ${scrape.tasks} single-page tasks across ${rankedRuns(scrape).length} providers, map tests ${map.tasks} URL-discovery tasks across ${rankedRuns(map).length} providers, and crawl tests ${crawl.tasks} documentation-section tasks across ${crawlRuns.length} providers (${listText(crawlRuns.map((r) => r.entry.label))}).`,
-        "Use scrape when the agent already has the page URL, map when it only needs the list of URLs under a section, and a website crawler API when it needs every page across an entire docs section in one crawl call.",
+        "Use scrape when the agent already has the page URL, map when it only needs the list of URLs under a section, and a website crawler API when it needs every page across an entire docs section from one crawl tool call (asynchronous APIs such as Firecrawl and Scrapfly submit a crawl job, then poll and paginate results behind the adapter).",
       ].join(" "),
       links: [
         { href: "/scrape", label: "Scrape results" },
