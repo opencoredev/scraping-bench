@@ -1,4 +1,4 @@
-import { cheapest, comparisons, costText, detectedGap, doneText, listText, pairVerdict, providerById, rankedRuns, runOn, trackById } from "@/lib/catalog";
+import { cheapest, comparisons, costText, detectedGap, doneText, listText, pairVerdict, providerById, rankedRuns, runOn, timeText, trackById } from "@/lib/catalog";
 import type { Run, TrackId } from "@/lib/catalog";
 import { formatPct, results } from "@/lib/results";
 import { ZERO_API_CHARGE } from "@/lib/notes";
@@ -220,14 +220,76 @@ function crawlDocsFaq(): Faq[] {
         gapsText("crawl"),
         ...titleText,
         `Only ${listText(runs.map((r) => r.entry.label))} ran crawl, on ${track.tasks} tasks, so the intervals are wide. Crawl4AI and Apify weren't tested.`,
-        // Only the replay sentence: the note's grading sentences differ from docs/METHODOLOGY.md on whether titles count.
-        track.population?.notes.split(/(?<=\.)\s/)[0] ?? "",
+        track.population?.notes ?? "",
       ]
         .filter(Boolean)
         .join(" "),
       links: [
         { href: "/compare/firecrawl-vs-scrapfly", label: "Firecrawl vs Scrapfly" },
+        { href: "/compare/context-dev-vs-scrapfly", label: "Context.dev vs Scrapfly" },
+        { href: "/compare/firecrawl-vs-context-dev", label: "Firecrawl vs Context.dev" },
         { href: "/methodology", label: "How crawl tasks are graded" },
+      ],
+    },
+    ...crawlDifferenceFaq(track, runs),
+  ];
+}
+
+/**
+ * Crawler-API cluster ("website crawler api" 110/mo, "api crawler" 30/mo, GSC 151 impressions on /crawl):
+ * explains how crawl differs from single-page scrape and URL-list map using the tracks tested in results.json.
+ */
+function crawlDifferenceFaq(crawl: NonNullable<ReturnType<typeof trackById>>, crawlRuns: readonly Run[]): Faq[] {
+  const scrape = trackById("scrape");
+  const map = trackById("map");
+  if (!scrape || !map) return [];
+  return [
+    {
+      question: "How does a website crawler API differ from a scrape or map API?",
+      answer: [
+        "A scrape API fetches one page URL, a map API returns the list of URLs under a site or section, and a website crawler API walks a whole section in one call and returns every page it finds.",
+        `In this benchmark, scrape tests ${scrape.tasks} single-page tasks across ${rankedRuns(scrape).length} providers, map tests ${map.tasks} URL-discovery tasks across ${rankedRuns(map).length} providers, and crawl tests ${crawl.tasks} documentation-section tasks across ${crawlRuns.length} providers (${listText(crawlRuns.map((r) => r.entry.label))}).`,
+        "Use scrape when the agent already has the page URL, map when it only needs the list of URLs under a section, and a website crawler API when it needs every page across an entire docs section in one crawl call.",
+      ].join(" "),
+      links: [
+        { href: "/scrape", label: "Scrape results" },
+        { href: "/map", label: "Map results" },
+        { href: "/tools/scraping-api-picker", label: "Scraping API picker" },
+      ],
+    },
+  ];
+}
+
+/**
+ * AEO scrapingbench-004 ("Which search API should I give my AI agent: Linkup, Firecrawl or Tavily?"),
+ * scrapingbench-012 (Linkup vs Firecrawl search accuracy), and corrections.md row 108 (v2 no-tool search
+ * control 5 of 30 / 17% rounded). Rendered on /search only.
+ */
+function searchProviderChoiceFaq(): Faq[] {
+  const track = trackById("search");
+  const linkupProvider = providerById("linkup");
+  const firecrawlProvider = providerById("firecrawl");
+  if (V1 || !track || !linkupProvider || !firecrawlProvider) return [];
+  const linkup = runOn(linkupProvider, "search");
+  const firecrawl = runOn(firecrawlProvider, "search");
+  if (!linkup || !firecrawl) return [];
+  const noTool = track.controls.none;
+  return [
+    {
+      question: "Which search API should I give my AI agent: Linkup, Firecrawl or Tavily?",
+      answer: [
+        `On ${track.tasks} search tasks with ${MODEL} as the agent, Linkup finished ${doneText(linkup.agent)} and Firecrawl finished ${doneText(firecrawl.agent)}. ${pairVerdict(track, linkup, firecrawl)}`,
+        `Per finished task, Linkup cost ${costText(linkup.agent)} (${timeText(linkup.agent)} median time) and Firecrawl cost ${costText(firecrawl.agent)} (${timeText(firecrawl.agent)} median time). Cost counts API charges for the calls the agent's answers were replayed from plus the replay's model cost, over the core tasks, failed tasks included, divided by tasks done; a repeat of a call that had already succeeded in the same task isn't counted, and neither cost nor time has confidence intervals.`,
+        noTool ? `With no search tool at all, ${MODEL} passed ${noTool.successes} of ${noTool.tasks} search tasks (${formatPct(noTool.rate)}).` : "",
+        "Tavily, Exa and Perplexity were not tested, so this benchmark has no numbers for them.",
+      ]
+        .filter(Boolean)
+        .join(" "),
+      links: [
+        { href: "/compare/firecrawl-vs-linkup", label: "Firecrawl vs Linkup, track by track" },
+        { href: "/providers/linkup", label: "Linkup results" },
+        { href: "/providers/firecrawl", label: "Firecrawl results" },
+        { href: "/tools/scraping-cost-calculator", label: "Monthly cost at your volume" },
       ],
     },
   ];
@@ -235,7 +297,7 @@ function crawlDocsFaq(): Faq[] {
 
 /** Answers shown only on one track's page (and its FAQPage), not on /faq. */
 export const TRACK_ONLY_FAQS: Partial<Record<TrackId, readonly Faq[]>> = {
-  search: freeSearchFaq(),
+  search: [...searchProviderChoiceFaq(), ...freeSearchFaq()],
   crawl: crawlDocsFaq(),
 };
 
