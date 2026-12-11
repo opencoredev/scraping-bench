@@ -1,0 +1,1159 @@
+{
+  "identity": "6bb4918fbd3b66184688b4bf84bbe216e18c0f434f3e5acfefb07099d1f1d6d3",
+  "profile": "v3",
+  "runId": "wb-v3-20261125-core",
+  "campaign": "20261125",
+  "phase": "core",
+  "freezeManifestSha256": "8f50d3e33a08eed953634e4a1659f83c9a382eef9c04957f95531c6bbed5f12f",
+  "implementationSha256": "2ac06b4075c48bf6381441fc8a67e93b9d0c7be2e117adc821ada9f02ae77755",
+  "seed": "v3-draw-20261109",
+  "client": "ms-a2",
+  "limits": {
+    "providerCalls": 2,
+    "physicalCallsPerTask": 2,
+    "taskDeadlineMs": 120000,
+    "readMorePageBytes": 32000,
+    "readingBudgetBytes": 256000,
+    "readMoreCalls": 8,
+    "modelTurns": 11,
+    "maxTokens": 4096,
+    "modelRetries": 2,
+    "maxPagesPerResult": 999,
+    "maxAssistantMessageBytes": 16384
+  },
+  "modelAllowanceUsd": 14.12,
+  "systemPromptSha256": "5205b1462b1e8e0e82634afdd67587981436c91b8b8366f2ebf273414ffba4df",
+  "toolsSha256": "d0ed45e839252da8e64ebed781b27718731ed285a4c17eb2ee3538b7b8cf9296",
+  "units": [
+    {
+      "taskId": "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mstdn.business/117586866871946367",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodonapp.uk/117586913187067572",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/opalstack.social/117586459617245006",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/rail.chat/117580685300573101",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/nerdculture.de/117586711114078421",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/silversword.online/117583278541173446",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/theblower.au/117586603876468697",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/infosec.exchange/117586958861059725",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/nfld.me/117583711324117989",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodon.la/117586844244409252",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/1010311475",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/1375031369",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/6830004679",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/650684932",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "appstore/333903271",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5428760",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/4492500",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5472780",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5496620",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/4767740",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/team-spotube/spotube",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/huginn/huginn",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/ocrmypdf/OCRmyPDF",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/google/leveldb",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/chartjs/Chart.js",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50423342",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50404599",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50405678",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50417144",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50420265",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/hermit-abi",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/rand_core",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/pin-utils",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/textwrap",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "crates/nix",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/typescript-eslint",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/inquirer",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/quote-js-string",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/is-identifier",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/reserved-identifiers",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/BAAI/bge-base-en-v1.5",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3.6-35B-A3B",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "huggingface/HuggingFaceTB/SmolLM2-135M",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "steam/5447060",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "github/pathwaycom/serviette",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "hn/50419645",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    },
+    {
+      "taskId": "npm/@lingui/message-utils",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "contextdev@recommended",
+        "linkup",
+        "linkup@recommended",
+        "tinyfish",
+        "browserbase",
+        "string",
+        "string@recommended"
+      ]
+    }
+  ],
+  "seeds": 3,
+  "protocol": "v3.1-raw",
+  "budget": [
+    {
+      "kind": "run",
+      "provider": "firecrawl",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.025,
+          "recommended": null
+        }
+      ],
+      "maxCallUsd": 0.025,
+      "needUsd": 2.95,
+      "runCapUsd": 2.95,
+      "usableUsd": 4.375,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 118,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 878,
+        "perCall": 5
+      },
+      "since": "2026-11-25T05:18:23Z"
+    },
+    {
+      "kind": "run",
+      "provider": "contextdev",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.011,
+          "recommended": null
+        },
+        {
+          "lane": "recommended",
+          "maxCallUsd": 0.011,
+          "recommended": {
+            "provider": "contextdev",
+            "lane": "recommended",
+            "readAt": "2026-11-25",
+            "request": {
+              "sharedParams.mainContentOnly": true
+            },
+            "maxCallUsd": {
+              "usd": 0.011,
+              "note": "Same 5-credit bound as the default lane; the pricing page says rendering and proxies are included on every plan."
+            },
+            "why": "Context.dev's quickstart scrapes a page with formats.markdown and sharedParams.mainContentOnly: true to return the page's main content as Markdown.",
+            "conditional": [
+              "sharedParams.waitFor appears in examples ('main', 500) without a recommendation"
+            ],
+            "sources": [
+              "https://docs.context.dev",
+              "https://docs.context.dev/api-reference/web/scrape",
+              "https://docs.context.dev/pricing"
+            ],
+            "sha256": "ce8fce9b5e57936143ef2482980b7bb085df84a6b2a4e29bcb1ed1a5c242c94b"
+          }
+        }
+      ],
+      "maxCallUsd": 0.011,
+      "needUsd": 2.5959999999999996,
+      "runCapUsd": 2.5959999999999996,
+      "usableUsd": 128.821,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 236,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 58558,
+        "perCall": 5
+      },
+      "since": "2026-11-25T05:18:23Z"
+    },
+    {
+      "kind": "run",
+      "provider": "linkup",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.005,
+          "recommended": null
+        },
+        {
+          "lane": "recommended",
+          "maxCallUsd": 0.005,
+          "recommended": {
+            "provider": "linkup",
+            "lane": "recommended",
+            "readAt": "2026-11-25",
+            "request": {
+              "renderJs": true
+            },
+            "maxCallUsd": {
+              "usd": 0.005,
+              "note": "Linkup lists $0.005 for a rendered standard fetch, the same bound as the default lane."
+            },
+            "why": "Linkup's fetch docs: 'In agentic pipelines, set renderJs to true by default. Many modern sites are client-side rendered; switch to false only after confirming the specific site renders server-side.'",
+            "conditional": [],
+            "sources": [
+              "https://docs.linkup.so/pages/documentation/endpoints/fetch/overview",
+              "https://docs.linkup.so/pages/documentation/platform/pricing"
+            ],
+            "sha256": "e59b2a60c30529c5b04a1a6d89b7d1a072d5121b5a3423b1d09bc0e56bb3940e"
+          }
+        }
+      ],
+      "maxCallUsd": 0.005,
+      "needUsd": 1.18,
+      "runCapUsd": 1.18,
+      "usableUsd": 19,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 236,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "usd",
+        "usable": 19,
+        "perCall": 0.005
+      },
+      "since": "2026-11-25T05:18:23Z"
+    },
+    {
+      "kind": "run",
+      "provider": "tinyfish",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.001,
+          "recommended": null
+        }
+      ],
+      "maxCallUsd": 0.001,
+      "needUsd": 0.11800000000000001,
+      "runCapUsd": 0.11800000000000001,
+      "usableUsd": 0.9500000000000001,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 118,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 950
+      },
+      "since": "2026-11-25T05:18:23Z"
+    },
+    {
+      "kind": "run",
+      "provider": "browserbase",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.004,
+          "recommended": null
+        }
+      ],
+      "maxCallUsd": 0.004,
+      "needUsd": 0.47200000000000003,
+      "runCapUsd": 0.47200000000000003,
+      "usableUsd": 3.8000000000000003,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 118,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 950
+      },
+      "since": "2026-11-25T05:18:23Z"
+    },
+    {
+      "kind": "run",
+      "provider": "string",
+      "runId": "wb-v3-20261125-core",
+      "lanes": [
+        {
+          "lane": "default",
+          "maxCallUsd": 0.006,
+          "recommended": null
+        },
+        {
+          "lane": "recommended",
+          "maxCallUsd": 0.006,
+          "recommended": {
+            "provider": "string",
+            "lane": "recommended",
+            "readAt": "2026-11-25",
+            "request": {
+              "executeJS": true,
+              "waitUntil": "networkidle"
+            },
+            "maxCallUsd": {
+              "usd": 0.006,
+              "note": "executeJS bills every call at the browser-based fetch rate; browser_premium, String's highest billed request type, is the same $0.006 bound as the default lane."
+            },
+            "why": "String's fetch reference says a request with only url is its recommended default (that is the default lane) and that executeJS: true renders every request in a browser; String asked for executeJS after two JS pages failed in v3 with it off. waitUntil requires executeJS; networkidle waits for the page's network to go idle.",
+            "conditional": [
+              "captureXHR, includeIframes and actions only for pages that need them"
+            ],
+            "sources": [
+              "https://docs.usestring.ai/api-reference/fetch",
+              "https://docs.usestring.ai/fetch/javascript-rendering",
+              "https://docs.usestring.ai/fetch/waiting-for-page-load"
+            ],
+            "sha256": "99f236ccf12a66b31cb722cfff588c1ca15549aa58dda5273fbcbcf7884f5784"
+          }
+        }
+      ],
+      "maxCallUsd": 0.006,
+      "needUsd": 1.416,
+      "runCapUsd": 1.416,
+      "usableUsd": null,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 236,
+        "reservedAfter": 0
+      },
+      "wallet": {
+        "kind": "unknown",
+        "note": "the provider exposes no balance"
+      },
+      "since": "2026-11-25T05:18:23Z"
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "identity": "9dea68448f461652232e74a5beb72a7551473cc0abd9039ae7cea149477e217a",
+  "profile": "v3",
+  "runId": "wb-v3-20261109c-pilot",
+  "campaign": "20261109c",
+  "phase": "pilot",
+  "freezeManifestSha256": "5f3374d51db0d3ae1c54cdb9a4cc1c6909c498fcaf8ad8dac9fdff19e8668a48",
+  "implementationSha256": "73cd79657e263566c0a701fa102166b6af713c62ea501c63eb03b228a092eb72",
+  "seed": "v3-draw-20261109",
+  "client": "ms-a2",
+  "limits": {
+    "providerCalls": 2,
+    "physicalCallsPerTask": 2,
+    "taskDeadlineMs": 120000,
+    "readMorePageBytes": 32000,
+    "readingBudgetBytes": 256000,
+    "readMoreCalls": 8,
+    "modelTurns": 11,
+    "maxTokens": 4096,
+    "modelRetries": 2,
+    "maxPagesPerResult": 999,
+    "maxAssistantMessageBytes": 16384
+  },
+  "modelAllowanceUsd": 14.12,
+  "systemPromptSha256": "5205b1462b1e8e0e82634afdd67587981436c91b8b8366f2ebf273414ffba4df",
+  "toolsSha256": "d0ed45e839252da8e64ebed781b27718731ed285a4c17eb2ee3538b7b8cf9296",
+  "units": [
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/288419283",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "appstore/6756442328",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/4863540",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "steam/2869560",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50416263",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "hn/50414215",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "subject": "providers",
+      "providers": [
+        "firecrawl",
+        "contextdev",
+        "linkup",
+        "tinyfish",
+        "browserbase",
+        "string"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "kind": "run",
+      "provider": "firecrawl",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.025,
+      "needUsd": 3.5,
+      "runCapUsd": 1,
+      "usableUsd": 4.75,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 950,
+        "perCall": 5
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "contextdev",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.011,
+      "needUsd": 1.5399999999999998,
+      "runCapUsd": 0.43999999999999995,
+      "usableUsd": 129.00799999999998,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "credits",
+        "usable": 58641,
+        "perCall": 5
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "linkup",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.005,
+      "needUsd": 0.7000000000000001,
+      "runCapUsd": 0.2,
+      "usableUsd": 15.01,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "usd",
+        "usable": 15.01,
+        "perCall": 0.005
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "tinyfish",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.001,
+      "needUsd": 0.14,
+      "runCapUsd": 0.04,
+      "usableUsd": 0.9500000000000001,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 950
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "browserbase",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.004,
+      "needUsd": 0.56,
+      "runCapUsd": 0.16,
+      "usableUsd": 2.744,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "requests",
+        "usable": 686
+      }
+    },
+    {
+      "kind": "run",
+      "provider": "string",
+      "runId": "wb-v3-20261109c-pilot",
+      "maxCallUsd": 0.006,
+      "needUsd": 0.84,
+      "runCapUsd": 0.24,
+      "usableUsd": null,
+      "spentUsd": 0,
+      "ownSpentUsd": 0,
+      "calls": {
+        "run": 40,
+        "reservedAfter": 100
+      },
+      "wallet": {
+        "kind": "unknown",
+        "note": "the provider exposes no balance"
+      }
+    }
+  ]
+}

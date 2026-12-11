@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { providers } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
 import { COST_PATH } from "@/lib/cost";
 import { METHOD_TEXT, NOISE_PATH, VERDICT_LABEL, clearedCount, gapCount, intervalPointsText, noiseFaqs, pointsText, shortAnswer, trackGaps, trackNote, trackVerdictText } from "@/lib/noise";
 import type { Gap, TrackGaps } from "@/lib/noise";
 import { COPY_CHANGED } from "@/lib/routes";
-import { AUTHOR_PERSON, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
+import { AUTHOR_PERSON, SITE_NAME, SITE_URL, V2_TAG, V2_WHEN, pageMetadata } from "@/lib/site";
 
 const TITLE = "Why most gaps between scraping APIs are noise: benchmark confidence intervals explained";
 const PUBLISHED = COPY_CHANGED[NOISE_PATH] ?? "2026-11-01";
@@ -15,7 +15,7 @@ const PUBLISHED = COPY_CHANGED[NOISE_PATH] ?? "2026-11-01";
 export function generateMetadata(): Metadata {
   return pageMetadata({
     title: TITLE,
-    description: `${clearedCount} of ${gapCount} gaps between web data APIs and each track's leader rule out chance. Every comparison with its paired 95% interval, and how to read a scraping API benchmark without over-reading it.`,
+    description: `In ${V2_WHEN}, ${clearedCount} of ${gapCount} gaps between web data APIs and each track's leader rule out chance. Every comparison with its paired 95% interval, and how to read a scraping API benchmark without over-reading it.`,
     path: NOISE_PATH,
   });
 }
@@ -34,7 +34,7 @@ const VERDICT_TONE: Record<Gap["verdict"], string> = { cleared: "text-foreground
 
 function GapTable({ t }: { t: TrackGaps }) {
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[560px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`${t.track.label}: each provider's gap to ${t.reference} on the same tasks, with its paired 95% interval in points`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -94,6 +94,7 @@ export default function WhyMostGapsAreNoisePage() {
         {rest.map((s) => (
           <p key={s}>{s}</p>
         ))}
+        <V2Notice />
       </PageIntro>
 
       <Section title="How a gap is tested">
@@ -105,7 +106,7 @@ export default function WhyMostGapsAreNoisePage() {
       </Section>
 
       {trackGaps.map((t) => (
-        <Section key={t.track.id} id={t.track.id} title={t.track.label} note={trackNote(t)}>
+        <Section key={t.track.id} id={t.track.id} title={t.track.label} note={`${V2_TAG} · ${trackNote(t)}`}>
           <GapTable t={t} />
           <div className="mt-5 max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
             <p>{trackVerdictText(t)}</p>

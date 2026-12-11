@@ -6,7 +6,7 @@ import { JINA_TOKEN_BUDGET, PROVIDER_NOTES } from "@/lib/notes";
 import { formatPct } from "@/lib/results";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { BENCHMARKS_CHECKED, BENCHMARKS_POST, dateText } from "@/lib/blog";
-import { COST_PATH, MODEL, NOISE_PATH } from "@/lib/site";
+import { COST_PATH, MODEL, NOISE_PATH, V2_WHEN } from "@/lib/site";
 
 /**
  * Extra depth for provider pages people search for by API name ("jina reader api"): a description and questions
@@ -84,10 +84,10 @@ function jinaDepth(p: Provider): ProviderDepth | null {
     question: "Is the Jina Reader API good for turning web pages into Markdown for an LLM?",
     answer: [
       coverage && coverageMean !== null
-        ? `On the ${coverage.pages} scrape pages checked against a saved copy, Jina Reader's Markdown held ${formatPct(coverageMean)} of the sentences sampled from each page's own text${covered}.`
+        ? `In ${V2_WHEN}, on the ${coverage.pages} scrape pages checked against a saved copy, Jina Reader's Markdown held ${formatPct(coverageMean)} of the sentences sampled from each page's own text${covered}.`
         : null,
       raw ? `The answer a task asked for was in its response on ${raw.successes} of ${raw.tasks} tasks (${formatPct(raw.rate)}).` : null,
-      `With the ${budget}-token budget, the agent finished ${agent.successes} of ${agent.tasks} scrape tasks (${formatPct(agent.rate)})${done}, at ${costText(agent)} per finished task${cost}.`,
+      `With the ${budget}-token budget, the agent finished ${agent.successes} of ${agent.tasks} v2 scrape tasks (${formatPct(agent.rate)})${done}, at ${costText(agent)} per finished task${cost}.`,
       "Some calls were rejected outright; the token budget is a plausible cause, but the stored evidence can't prove it. Many pages that did come back lacked the top-level heading most tasks asked for.",
       "If your pages are short, or you can allow a larger budget, test Reader on your own pages before you rule it out.",
     ]
@@ -105,7 +105,7 @@ function jinaDepth(p: Provider): ProviderDepth | null {
     answer: [
       "Jina's Reader page says the Reader API is free to use, with rate limits. On November 19, 2026 it listed 20 requests a minute to r.jina.ai without an API key and 500 with a free key, and it counts the tokens in each response.",
       "In this benchmark's smoke test, keyless calls returned HTTP 401, so every scored call used an API key.",
-      `The ${budget}-token budget on each call kept the whole run inside Jina's free allowance. Under it, the agent finished ${agent.successes} of ${agent.tasks} scrape tasks (${formatPct(agent.rate)}).`,
+      `The ${budget}-token budget on each call kept the whole run inside Jina's free allowance. Under it, the agent finished ${agent.successes} of ${agent.tasks} scrape tasks (${formatPct(agent.rate)}) in ${V2_WHEN}.`,
       `Even so, its cost per finished task (${costText(agent)}${cost}) prices Reader's tokens at Jina's list rate and adds the agent model's spend, so it doesn't assume the free allowance. Model cost is a list-price estimate for ${MODEL}.`,
     ].join(" "),
     links: [
@@ -115,7 +115,7 @@ function jinaDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `Is the Jina Reader API (r.jina.ai) free, and how did it do as an AI agent's scrape tool? ${agent.successes} of ${agent.tasks} tasks (${formatPct(agent.rate)}) at ${costText(agent)} per finished task, under a ${budget}-token budget.`,
+    description: `Is the Jina Reader API (r.jina.ai) free, and how did it do as an AI agent's scrape tool? In ${V2_WHEN}: ${agent.successes} of ${agent.tasks} tasks (${formatPct(agent.rate)}) at ${costText(agent)} per finished task, under a ${budget}-token budget.`,
     faqs: [prefix, called, free, markdown],
   };
 }
@@ -148,7 +148,7 @@ function firecrawlDepth(p: Provider): ProviderDepth | null {
     question: "What does the Firecrawl API cost per finished task?",
     answer: [
       "Firecrawl's plan prices are on its own pricing page. This benchmark measured something a plan price can't tell you: what it cost an AI agent to get a task done.",
-      `Per finished task, Firecrawl cost ${listText(costs)}, ranked among the providers priced on each track.`,
+      `Per finished task in ${V2_WHEN}, Firecrawl cost ${listText(costs)}, ranked among the providers priced on each track.`,
       "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
       `Firecrawl reports credits, which were converted to dollars at its documented list rate. Model cost is a list-price estimate for ${MODEL}. Every provider ran on a free plan.`,
     ].join(" "),
@@ -174,7 +174,7 @@ function firecrawlDepth(p: Provider): ProviderDepth | null {
   const searched: Faq | null = search
     ? {
         question: "How did Firecrawl's search API do for an AI agent?",
-        answer: `With Firecrawl's search, the agent finished ${doneText(search.agent)} search tasks, at ${costText(search.agent)} per finished task. ${standingText(search)}`,
+        answer: `In ${V2_WHEN}, with Firecrawl's search, the agent finished ${doneText(search.agent)} search tasks, at ${costText(search.agent)} per finished task. ${standingText(search)}`,
         links: [
           { href: "/search", label: "All search results" },
           { href: "/compare/firecrawl-vs-linkup", label: "Firecrawl vs Linkup on search" },
@@ -188,7 +188,7 @@ function firecrawlDepth(p: Provider): ProviderDepth | null {
         answer: [
           "Firecrawl's map endpoint takes a site URL and returns a list of the links it finds there rather than page content. The benchmark kept only the URLs from each response.",
           "Each map task asked the agent for every canonical URL inside one section of a documentation site. To pass, the agent had to list at least 90% of the verified URLs, and at least 90% of the URLs it listed had to match that verified set, so a pass isn't always a complete list.",
-          `With Firecrawl's map, the agent finished ${doneText(map.agent)} map tasks, at ${costText(map.agent)} per finished task. ${standingText(map)}`,
+          `In ${V2_WHEN}, with Firecrawl's map, the agent finished ${doneText(map.agent)} map tasks, at ${costText(map.agent)} per finished task. ${standingText(map)}`,
         ].join(" "),
         links: [
           { href: "/map", label: "All map results" },
@@ -198,7 +198,7 @@ function firecrawlDepth(p: Provider): ProviderDepth | null {
     : null;
 
   return {
-    description: `What the Firecrawl API cost an AI agent per finished task: ${listText([first, ...others].map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}. Tasks done, intervals and how it was called.`,
+    description: `What the Firecrawl API cost an AI agent per finished task in ${V2_WHEN}: ${listText([first, ...others].map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}. Tasks done, intervals and how it was called.`,
     faqs: [cost, called, ...[searched, mapped].filter((f): f is Faq => f !== null)],
   };
 }
@@ -212,7 +212,7 @@ function contextDevDepth(p: Provider): ProviderDepth | null {
     question: "What does the Context.dev API cost per finished task?",
     answer: [
       "Context.dev's plan prices are on its own pricing page. This benchmark measured what it cost an AI agent to get a task done.",
-      `Per finished task, Context.dev cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
+      `Per finished task in ${V2_WHEN}, Context.dev cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
       "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
       `Context.dev reports the credits each call used, which were converted to dollars at its documented list rate. Model cost is a list-price estimate for ${MODEL}. Every provider ran on a free plan.`,
     ].join(" "),
@@ -236,7 +236,7 @@ function contextDevDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `What the Context.dev API cost an AI agent per finished task: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}. Tasks done, intervals and how it was called.`,
+    description: `What the Context.dev API cost an AI agent per finished task in ${V2_WHEN}: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}. Tasks done, intervals and how it was called.`,
     faqs: [cost, called],
   };
 }
@@ -250,7 +250,7 @@ function perCallCostFaq({ name, question, runs }: { name: string; question: stri
     question,
     answer: [
       `${name}'s plan prices are on its own pricing page. This benchmark measured what it cost an AI agent to get a task done.`,
-      `Per finished task, ${name} cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
+      `Per finished task in ${V2_WHEN}, ${name} cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
       "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
       `The API share is an estimate: each call was priced at ${name}'s documented list price per call. Model cost is a list-price estimate for ${MODEL}. Every provider ran on a free plan.`,
     ].join(" "),
@@ -280,7 +280,7 @@ function linkupDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `What the Linkup API did as an AI agent's search and scrape tool: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)} at ${costText(r.agent)} per finished task`))}. How it was called, intervals and caveats.`,
+    description: `What the Linkup API did as an AI agent's search and scrape tool in ${V2_WHEN}: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)} at ${costText(r.agent)} per finished task`))}. How it was called, intervals and caveats.`,
     faqs: [perCallCostFaq({ name: "Linkup", question: "What does the Linkup API cost per finished task?", runs }), called],
   };
 }
@@ -304,7 +304,7 @@ function browserbaseDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `What Browserbase's Fetch and Search APIs did for an AI agent: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)} at ${costText(r.agent)} per finished task`))}. How they were called, intervals and caveats.`,
+    description: `What Browserbase's Fetch and Search APIs did for an AI agent in ${V2_WHEN}: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)} at ${costText(r.agent)} per finished task`))}. How they were called, intervals and caveats.`,
     faqs: [perCallCostFaq({ name: "Browserbase", question: "What do Browserbase's Fetch and Search APIs cost per finished task?", runs }), called],
   };
 }
@@ -323,7 +323,7 @@ function tinyfishDepth(p: Provider): ProviderDepth | null {
   const what: Faq = {
     question: "What is TinyFish, and how does it compare to Firecrawl?",
     answer: [
-      `TinyFish offers web APIs built for AI agents. This benchmark tested two of them, the way an agent would use them as its only tool: its Fetch API, which returns a page as Markdown, on scrape, and its Search API, which returns web results, on search. TinyFish finished ${listText(runs.map((r) => `${doneText(r.agent)} ${r.track.label.toLowerCase()} tasks`))}.`,
+      `TinyFish offers web APIs built for AI agents. This benchmark tested two of them, the way an agent would use them as its only tool: its Fetch API, which returns a page as Markdown, on scrape, and its Search API, which returns web results, on search. In ${V2_WHEN}, TinyFish finished ${listText(runs.map((r) => `${doneText(r.agent)} ${r.track.label.toLowerCase()} tasks`))}.`,
       ...versus,
       ...(versus.length > 0 ? contract : []),
     ].join(" "),
@@ -351,7 +351,7 @@ function tinyfishDepth(p: Provider): ProviderDepth | null {
   const cost: Faq = {
     question: "What does the TinyFish API cost per finished task?",
     answer: [
-      `Per finished task, TinyFish cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
+      `Per finished task in ${V2_WHEN}, TinyFish cost ${listText(runs.map(costPlaceText))}, ranked among the providers priced on each track.`,
       "That counts every API and model dollar spent on a track, failed tasks included, divided by the tasks the agent finished.",
       ...contract,
       `Model cost is a list-price estimate for ${MODEL}. Every provider ran on a free plan, and TinyFish's own pricing page has its current plan prices.`,
@@ -363,7 +363,7 @@ function tinyfishDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `What TinyFish's Fetch and Search APIs did for an AI agent: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)}`))} tasks done. How they were called, vs Firecrawl, and cost on a $0 API contract.`,
+    description: `What TinyFish's Fetch and Search APIs did for an AI agent in ${V2_WHEN}: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${doneText(r.agent)}`))} tasks done. How they were called, vs Firecrawl, and cost on a $0 API contract.`,
     faqs: [what, called, cost],
   };
 }
@@ -383,7 +383,7 @@ function scrapflyDepth(p: Provider): ProviderDepth | null {
   const good: Faq = {
     question: "Is Scrapfly good for crawling with AI agents?",
     answer: [
-      `In this benchmark's crawl track, an AI agent with Scrapfly's Crawler API as its only tool finished ${doneText(agent)} tasks. ${standingText(crawl)}`,
+      `In this benchmark's crawl track, in ${V2_WHEN}, an AI agent with Scrapfly's Crawler API as its only tool finished ${doneText(agent)} tasks. ${standingText(crawl)}`,
       `Each task asked the agent to ${track.what.charAt(0).toLowerCase()}${track.what.slice(1, -1)}, with ${limitsText(crawl)}.`,
       track.population?.notes.split(/(?<=\.)\s/)[0] ?? null,
       titles ? `Scrapfly returned the exact HTML title for ${titles.exact} of the ${titles.expected} pages the tasks expected.` : null,
@@ -412,7 +412,7 @@ function scrapflyDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `Is Scrapfly good for crawling with AI agents? Its Crawler API finished ${doneText(agent)} crawl tasks, ${titles ? `with exact titles on ${titles.exact} of ${titles.expected} pages` : ""}. How its Scrape and Crawler APIs were called, intervals and caveats.`,
+    description: `Is Scrapfly good for crawling with AI agents? Its Crawler API finished ${doneText(agent)} crawl tasks in ${V2_WHEN}, ${titles ? `with exact titles on ${titles.exact} of ${titles.expected} pages` : ""}. How its Scrape and Crawler APIs were called, intervals and caveats.`,
     faqs: [good, called],
   };
 }
@@ -446,7 +446,7 @@ function stringDepth(p: Provider): ProviderDepth | null {
   const cost: Faq = {
     question: "What does the String API cost per finished task?",
     answer: [
-      `Per finished task, String cost ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}.`,
+      `Per finished task in ${V2_WHEN}, String cost ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${costText(r.agent)}`))}.`,
       "That is the API charges for the calls the agent's answers were replayed from plus the replay's model cost, over a track's core tasks, failed tasks included, divided by the tasks the agent finished; a repeat of a call that had already succeeded in the same task isn't counted.",
       "The API charges follow String's own billing, at the Starter plan rates String's pricing page listed on October 24, 2026: a Fetch call is priced by the request type String's response header names (no header, no charge), a Search call at the search rate for each results page String reports (one when it reports none), and a sitemap job at the cost String reported for it. The test account ran on free credits.",
       `Model cost is a list-price estimate for ${MODEL}. The costs have no intervals, so a small difference between providers isn't a ranking. String's pricing page has its current rates.`,
@@ -471,7 +471,7 @@ function stringDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `String's Fetch, Search and Sitemap APIs as an AI agent's tool: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${formatPct(r.agent.rate)}`))} of tasks done. How they were called, cost and caveats.`,
+    description: `String's Fetch, Search and Sitemap APIs as an AI agent's tool: ${listText(runs.map((r) => `${r.track.label.toLowerCase()} ${formatPct(r.agent.rate)}`))} of tasks done in ${V2_WHEN}. How they were called, cost and caveats.`,
     faqs: [called, cost, own],
   };
 }
@@ -490,7 +490,7 @@ function spiderDepth(p: Provider): ProviderDepth | null {
     answer: [
       "Through Spider's HTTP Scrape API (POST https://api.spider.cloud/scrape) at its default settings, with no SDK and no client retries.",
       "Each call sent the page URL with return_format set to markdown and limit set to 1, without Spider's browser, readability, main-content-only or cache-off flags. The adapter checked the returned page's status and error fields even on an HTTP 200 response.",
-      `The agent, ${MODEL}, got the same ${scrape.track.tasks} scrape tasks, prompt and limits (${limitsText(scrape)}) as every other provider on scrape. On those tasks, Spider finished ${doneText(scrape.agent)}, with a ${timeText(scrape.agent)} median time per finished task. ${standingText(scrape)}`,
+      `The agent, ${MODEL}, got the same ${scrape.track.tasks} scrape tasks, prompt and limits (${limitsText(scrape)}) as every other provider on scrape. On those tasks in ${V2_WHEN}, Spider finished ${doneText(scrape.agent)}, with a ${timeText(scrape.agent)} median time per finished task. ${standingText(scrape)}`,
     ].join(" "),
     links: [
       { href: "/scrape", label: "All scrape results" },
@@ -516,7 +516,7 @@ function spiderDepth(p: Provider): ProviderDepth | null {
   const cost: Faq = {
     question: "What does the Spider API cost per finished task?",
     answer: [
-      `Per finished task on scrape, Spider cost ${costText(scrape.agent)}.`,
+      `Per finished task on scrape in ${V2_WHEN}, Spider cost ${costText(scrape.agent)}.`,
       "That is the API charges for the calls the agent's answers were replayed from plus the replay's model cost, over the track's core tasks, failed tasks included, divided by the tasks the agent finished; a repeat of a call that had already succeeded in the same task isn't counted.",
       "The adapter metered each scrape call against Spider's /data/credits endpoint before and after the request, keeping a credit floor, and converted the credit drop at $0.0001 per credit (10,000 credits per dollar on Spider's pricing page, checked October 17, 2026). Spider's metered billing depends on bandwidth and compute rather than a flat per-page fee, and the test account ran on free credits.",
       `Model cost is a list-price estimate for ${MODEL}. Costs have no confidence intervals, so a small difference isn't a ranking. Spider's pricing page has its current rates.`,
@@ -528,7 +528,7 @@ function spiderDepth(p: Provider): ProviderDepth | null {
   };
 
   return {
-    description: `Spider (spider.cloud) on ${scrape.track.tasks} AI-agent scrape tasks: ${doneText(scrape.agent)} at ${costText(scrape.agent)} per finished task. How it was called, cost and why only scrape ran.`,
+    description: `Spider (spider.cloud) on ${scrape.track.tasks} AI-agent scrape tasks in ${V2_WHEN}: ${doneText(scrape.agent)} at ${costText(scrape.agent)} per finished task. How it was called, cost and why only scrape ran.`,
     faqs: [called, scope, cost],
   };
 }

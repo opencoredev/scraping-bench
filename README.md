@@ -90,6 +90,8 @@ On scrape, String's own output held the answer on 38 of 40 tasks; the agent fini
 
 Stored provider responses and the model replay cache aren't in this repository. They hold full copies of third-party pages, so they stay private. `calls.jsonl` records each response's SHA-256, so the rows can be tied to them. Without them, `npm run measure` can't be rerun from this tree; everything it produced is here.
 
+The [v2.1 guide](docs/V21.md) covers the React/Next.js test pages, default and tuned scrape lanes, and separate protected-page/API verifiers. The [scope guide](docs/SCOPE-v2.md) explains raw versus agent scores and live version drift. These additions leave the measured v2 scores above unchanged.
+
 ## Run it
 
 You need Node 24, keys for the providers you want to test (see [.env.example](.env.example)), and an OpenAI-compatible `/v1/chat/completions` endpoint that serves `claude-haiku-5-5` (the client defaults to `http://127.0.0.1:8317` and reads its key from `ANTHROPIC_AUTH_TOKEN`).

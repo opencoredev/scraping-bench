@@ -1,0 +1,165 @@
+{
+  "formatVersion": 1,
+  "version": "v2.1",
+  "tasks": [
+    {
+      "id": "pilot-example-com",
+      "site": "example.com",
+      "url": "https://example.com/",
+      "instruction": "Pilot only.",
+      "live": {
+        "kind": "verified",
+        "checkedAt": "2026-10-30T04:42:31.656Z",
+        "via": "pilot"
+      },
+      "kind": "markdown-structure",
+      "expectedH1": "Example Domain",
+      "documentTitle": "Example Domain",
+      "signals": [
+        "Example Domain"
+      ],
+      "evidence": null
+    }
+  ],
+  "cohort": {
+    "kind": "expected",
+    "units": [
+      {
+        "taskId": "pilot-example-com",
+        "provider": "string",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "string",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "firecrawl",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "firecrawl",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "contextdev",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "contextdev",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "tinyfish",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "tinyfish",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "spider",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "spider",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "linkup",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "linkup",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "scrapfly",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "browserbase",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "browserbase",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "jina",
+        "lane": "default",
+        "evaluation": {
+          "kind": "raw"
+        }
+      },
+      {
+        "taskId": "pilot-example-com",
+        "provider": "jina",
+        "lane": "tuned",
+        "evaluation": {
+          "kind": "raw"
+        }
+      }
+    ]
+  }
+}

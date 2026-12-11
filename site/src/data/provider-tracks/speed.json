@@ -1,0 +1,190 @@
+{
+  "probe": "speed",
+  "campaign": "20261130a",
+  "tasks": 30,
+  "eligible": 30,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "calls": 30,
+      "ok": 30,
+      "pass": 30,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 1224.0441529999953,
+      "p95Ms": 2134.048096999999,
+      "usdPer1k": 2.2,
+      "costBasis": "reported",
+      "families": {
+        "product": {
+          "pass": 9,
+          "total": 9
+        },
+        "docs": {
+          "pass": 9,
+          "total": 9
+        },
+        "blog": {
+          "pass": 6,
+          "total": 6
+        },
+        "pricing": {
+          "pass": 3,
+          "total": 3
+        },
+        "category": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "calls": 30,
+      "ok": 30,
+      "pass": 30,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 334.72487000003457,
+      "p95Ms": 971.07503,
+      "usdPer1k": 0.3,
+      "costBasis": "reported",
+      "families": {
+        "product": {
+          "pass": 9,
+          "total": 9
+        },
+        "docs": {
+          "pass": 9,
+          "total": 9
+        },
+        "blog": {
+          "pass": 6,
+          "total": 6
+        },
+        "pricing": {
+          "pass": 3,
+          "total": 3
+        },
+        "category": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "calls": 30,
+      "ok": 30,
+      "pass": 30,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 663.6931539999787,
+      "p95Ms": 1037.1163499999998,
+      "usdPer1k": 5.000000000000002,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 9,
+          "total": 9
+        },
+        "docs": {
+          "pass": 9,
+          "total": 9
+        },
+        "blog": {
+          "pass": 6,
+          "total": 6
+        },
+        "pricing": {
+          "pass": 3,
+          "total": 3
+        },
+        "category": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "tinyfish",
+      "status": "ranked",
+      "calls": 30,
+      "ok": 30,
+      "pass": 30,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 928.9519640000071,
+      "p95Ms": 3628.7338390000004,
+      "usdPer1k": 0.09999999999999996,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 9,
+          "total": 9
+        },
+        "docs": {
+          "pass": 9,
+          "total": 9
+        },
+        "blog": {
+          "pass": 6,
+          "total": 6
+        },
+        "pricing": {
+          "pass": 3,
+          "total": 3
+        },
+        "category": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "calls": 30,
+      "ok": 30,
+      "pass": 30,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 458.1626600000018,
+      "p95Ms": 860.0642149999999,
+      "usdPer1k": 1.0000000000000007,
+      "costBasis": "list-price",
+      "families": {
+        "product": {
+          "pass": 9,
+          "total": 9
+        },
+        "docs": {
+          "pass": 9,
+          "total": 9
+        },
+        "blog": {
+          "pass": 6,
+          "total": 6
+        },
+        "pricing": {
+          "pass": 3,
+          "total": 3
+        },
+        "category": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+  ]
+}

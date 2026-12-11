@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd, PageIntro, PageShell } from "@/components/site/chrome";
 import { faqs } from "@/lib/faq";
-import { SITE_URL, pageMetadata } from "@/lib/site";
+import { SITE_URL, V2_WHEN, V3_WHEN, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web scraping and search APIs for AI agents: FAQ",
-  description: "Which web scraping, search, map and crawl APIs work best for AI agents, answered from the benchmark data, with the caveats that come with it.",
+  description: `Which web scraping, search, map and crawl APIs work best for AI agents, answered from the benchmark data: scrape from ${V3_WHEN} and ${V2_WHEN}, search, map and crawl from ${V2_WHEN}, with the caveats that come with it.`,
   path: "/faq",
 });
 
@@ -23,7 +23,10 @@ export default function FaqPage() {
         }}
       />
       <PageIntro title="Questions, answered from the data">
-        <p>Short answers from the latest run. Where the data can&apos;t separate providers, the answer says so.</p>
+        <p>
+          Short answers from the data. The scrape answer leads with {V3_WHEN}, the latest scrape run; every other figure is from {V2_WHEN}, which used different tasks. Where the data can&apos;t separate
+          providers, the answer says so.
+        </p>
       </PageIntro>
       <div className="border-t border-border">
         {faqs.map((f) => (

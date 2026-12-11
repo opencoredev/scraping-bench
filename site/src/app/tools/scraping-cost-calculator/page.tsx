@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { CostCalculator } from "@/components/site/cost-calculator";
 import { CALCULATOR_PATH, calculatorFaqs, calculatorTracks, leftOutNotes } from "@/lib/calculator";
 import { listText } from "@/lib/catalog";
@@ -58,6 +58,7 @@ export default function ScrapingCostCalculatorPage() {
           A price list tells you what one call costs. This tells you what a correct answer cost in the benchmark, which is what an agent pays for. It scales one run at test volume and doesn&apos;t model
           plan tiers or volume discounts.
         </p>
+        <V2Notice />
       </PageIntro>
 
       <CostCalculator tracks={calculatorTracks} />
@@ -65,13 +66,13 @@ export default function ScrapingCostCalculatorPage() {
       {leftOutNotes.length > 0 ? <p className="max-w-prose pb-6 text-sm text-pretty text-muted-foreground">{leftOutNotes.join(" ")}</p> : null}
 
       <Section title="Short answers">
-        <div className="border-t border-border/60">
+        <div className="surface divide-y divide-border">
           {calculatorFaqs.map((f) => (
-            <section key={f.question} className="border-b border-border/60 py-6">
-              <h3 className="max-w-prose text-sm font-medium text-pretty">{f.question}</h3>
+            <section key={f.question} className="px-4 py-5 sm:px-6">
+              <h3 className="max-w-prose text-base font-medium text-pretty">{f.question}</h3>
               <p className="mt-2 max-w-prose text-sm text-pretty text-muted-foreground">{f.answer}</p>
               {f.links.length > 0 ? (
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   {f.links.map((l) => (
                     <TextLink key={l.href} href={l.href}>
                       {l.label}

@@ -1,4 +1,5 @@
 import { billingUncertain } from '../adapters/http.ts';
+import { scrapeLanes } from "../adapters/lanes.ts";
 import { readFile, writeFile, unlink, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -14,7 +15,7 @@ import { fakeAdapter, oracleAdapter } from "../testing/fake.ts";
 import { adapters } from "./registry.ts";
 import { Gate, random, shuffle } from "./limits.ts";
 import { TRACK_LIMITS, PROVIDER_DEFAULTS, TOOL_OUTPUT_TOKEN_CAP, CRAWL_TOOL_OUTPUT_TOKEN_CAP } from "./config.ts";
-import { resultKey, type RunProvider, type RunResult } from "./result.ts";
+import { providerIdSchema, resultKey, type RunProvider, type RunResult } from "./result.ts";
 import { Storage, acquireLock } from "./storage.ts";
 import { summarize, markdown } from "../stats/index.ts";
 const providerConfigSchema = z.object({
@@ -126,6 +127,8 @@ export async function runBenchmark(
       tasks,
       providers: options.providers,
       lane: options.lane,
+      // Effective tuned scrape knobs per provider; a default run records none.
+      scrapeLanes: options.lane === "tuned" ? scrapeLanes : null,
       mode: options.mode,
       client: options.client,
       seed: options.seed,
@@ -543,8 +546,31 @@ export async function runBenchmark(
               },
             });
             let row: RunResult;
+            // A tuned scrape on a provider with no tuned option is n/a before dispatch: no provider or model call.
+            const provided = providerIdSchema.safeParse(provider);
+            const unsupportedLane =
+              options.lane === "tuned" &&
+              task.track === "scrape" &&
+              provided.success &&
+              scrapeLanes[provided.data].kind === "unsupported";
             try {
-              if (allowance <= 0)
+              if (unsupportedLane)
+                row = {
+                  ...base,
+                  success: false,
+                  fields: [],
+                  toolCalls: 0,
+                  toolMs: 0,
+                  totalMs: performance.now() - start,
+                  apiUsd: 0,
+                  modelUsd: 0,
+                  errors: [],
+                  modelCalls: [],
+                  truncations: [],
+                  limitReason: "unsupported-lane",
+                  applicability: "n/a",
+                };
+              else if (allowance <= 0)
                 row = {
                   ...base,
                   success: false,

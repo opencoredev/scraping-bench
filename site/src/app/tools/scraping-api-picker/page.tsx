@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { ScrapingApiPicker } from "@/components/site/scraping-api-picker";
 import { CALCULATOR_PATH } from "@/lib/calculator";
 import { PICKER_JOBS, PICKER_PATH, pickerFaqs, pickerTracks } from "@/lib/picker";
@@ -56,6 +56,7 @@ export default function ScrapingApiPickerPage() {
           <TextLink href={NOISE_PATH}>too small to rule out chance</TextLink>. For what each would cost at your volume, use the{" "}
           <TextLink href={CALCULATOR_PATH}>scraping API cost calculator</TextLink>.
         </p>
+        <V2Notice />
       </PageIntro>
 
       <ScrapingApiPicker tracks={pickerTracks} />
@@ -63,13 +64,13 @@ export default function ScrapingApiPickerPage() {
       <p className="max-w-prose pb-6 text-sm text-pretty text-muted-foreground">Not tested: {NOT_TESTED}.</p>
 
       <Section title="Short answers">
-        <div className="border-t border-border/60">
+        <div className="surface divide-y divide-border">
           {pickerFaqs.map((f) => (
-            <section key={f.question} className="border-b border-border/60 py-6">
-              <h3 className="max-w-prose text-sm font-medium text-pretty">{f.question}</h3>
+            <section key={f.question} className="px-4 py-5 sm:px-6">
+              <h3 className="max-w-prose text-base font-medium text-pretty">{f.question}</h3>
               <p className="mt-2 max-w-prose text-sm text-pretty text-muted-foreground">{f.answer}</p>
               {f.links.length > 0 ? (
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   {f.links.map((l) => (
                     <TextLink key={l.href} href={l.href}>
                       {l.label}

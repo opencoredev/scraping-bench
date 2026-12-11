@@ -1,0 +1,17 @@
+merged shopify,mastodon,steam,github,hn,crates,npm,bluesky,huggingface from results/campaign-v3 (commit 9f27ca6bff8be97dd3e0858f93871c08ef8145d6)
+appstore #0 6756442328: admitted:static
+appstore #1 288419283: admitted:static
+appstore #2 309735670: admitted:static
+appstore #3 650684932: admitted:static
+appstore #4 459313476: admitted:static
+appstore #5 1241909999: admitted:static
+appstore #6 1375031369: admitted:static
+appstore #7 6830004679: admitted:static
+appstore #8 6448849666: admitted:static
+appstore #9 1010311475: admitted:static
+appstore #10 6822194774: admitted:static
+appstore #11 1488269261: admitted:static
+appstore #12 1605170923: admitted:static
+appstore #13 333903271: admitted:static
+appstore: quota-met, 14 admitted of 14 screened (14 walked)
+exit 0

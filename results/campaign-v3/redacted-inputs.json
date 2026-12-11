@@ -1,0 +1,62 @@
+[
+  {
+    "path": "results/campaign-v3/balances-20261125.json",
+    "frozenSha256": "96b9c390f7bf84a6c5368b3d620cfcf17405eab4ec3baac0ea402a5ea8b9e0e3",
+    "publicSha256": "00b7e0305b88d63ba84b2da4bf082a3c5145ce8b01a8ba054104d423eb6ff74c",
+    "note": "withheld providers' rows and sentences removed; the frozen bytes are not published"
+  },
+  {
+    "path": "results/campaign-v3/budget-worksheet-v3.1.md",
+    "frozenSha256": "15dd07d8e181eca86289fb15bed5d8ac695d7e7d8a56e214a2b822924d82fa5b",
+    "publicSha256": "c90b693f6a63c105d95d5953cd6b41cde5f6373845349292fa557d9a65bd83bf",
+    "note": "withheld providers' rows and sentences removed; the frozen bytes are not published"
+  },
+  {
+    "path": "providers/v3-recommended/parallel.json",
+    "frozenSha256": "ad9775a2d9c5d2c6b256e3dc7cc0a8f6208cb3924f92da2b8777811eb97e06ca",
+    "publicSha256": null,
+    "note": "removed: a withheld provider's file"
+  },
+  {
+    "path": "results/campaign-v3/balances-20261125b.json",
+    "frozenSha256": "39912428686bf21f490a8489b80600044aebf1fe7964766490ebc611ca8afac2",
+    "publicSha256": "e95bf9ee33da2708e37503ab13c28637c6705163a3d6f18bbe49b600bfbea76b",
+    "note": "withheld providers' rows and sentences removed; the frozen bytes are not published"
+  },
+  {
+    "path": "results/campaign-v3/budget-worksheet-v3.2.md",
+    "frozenSha256": "18c64e4d9bd2a0f2538def4568c4144f5dfefb98a69ad76cc45c0f85fc47e54b",
+    "publicSha256": "c25fcdf163db6ae50665391918d02a7b935d970fc3e5b2306c6d9fb58000b253",
+    "note": "withheld providers' rows and sentences removed; the frozen bytes are not published"
+  },
+  {
+    "path": "results/campaign-v3/settings-matrix-v3.2.json",
+    "frozenSha256": "8d9fe37606fea4de0cf3435c16d064cb3a5dd9837a2ee1999449e19cbcbe8ada",
+    "publicSha256": "bd60c83036f5b885f022852488c8787c769c7b338e9641a80c9742527fefa8dc",
+    "note": "withheld providers' rows and sentences removed; the frozen bytes are not published"
+  },
+  {
+    "path": "src/v3/budget.test.ts",
+    "frozenSha256": "0ef0e5e323431ed46b812561f9b491dbd8189305b858dcf26bf7ef9c12f0248b",
+    "publicSha256": "fe184b7bdfb451c68a046f2db53e5a33d01e846927aee7530554c4f5476f25d3",
+    "note": "expectations about a withheld provider's redacted data removed; every other assertion is unchanged"
+  },
+  {
+    "path": "src/v3/phases.test.ts",
+    "frozenSha256": "17a287b8f4b5cdcb56f3dc507cbadcbd9e948f3d34f44b2051edab3265904bdc",
+    "publicSha256": "a9aeb564787defd954ecf3dc6e9768a464c575d9e4830c25a327601d01172cdc",
+    "note": "expectations about a withheld provider's redacted data removed; every other assertion is unchanged"
+  },
+  {
+    "path": "src/v3/fairness.test.ts",
+    "frozenSha256": "54394402b032895e9c62fad68244b680770864dd1e1d5ec7e7dbdf8cd9047dd8",
+    "publicSha256": "73b4beeddedaef513e1d39a01964d1d480aeaab06c0814fb9984b1b6af1fb0c1",
+    "note": "expectations about a withheld provider's redacted data removed; every other assertion is unchanged"
+  },
+  {
+    "path": "src/v3/matrix.test.ts",
+    "frozenSha256": "daa9a2056715dd9db25563b22d26ce3fe7402243d71a8c78d4ae164be93f18cc",
+    "publicSha256": "7bb0c2f34f2c5b6c1f4bcc9bd10a59ebdaa6f16906e02e78ce0541283e9011f5",
+    "note": "expectations about a withheld provider's redacted data removed; every other assertion is unchanged"
+  }
+]

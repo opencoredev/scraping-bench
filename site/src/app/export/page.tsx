@@ -9,6 +9,8 @@ import { colorOf } from "@/lib/colors";
 import { fillStyle } from "@/lib/dither";
 import { formatCents, formatPct } from "@/lib/results";
 import type { Score } from "@/lib/results";
+import { V2_TAG, V2_WHEN, V3_DAY, V3_NAME } from "@/lib/site";
+import { scrapeCharts, v3 } from "@/lib/v3";
 
 /** 1200×675 cards (X's 16:9 image size) for posts: each track's diagram and its results, screenshotted into exports/. */
 
@@ -61,7 +63,7 @@ function Overview() {
     <Card
       id="overview"
       title={`${ids.length} web data APIs, ${tracks.length} jobs, ${total} core tasks`}
-      footer=""
+      footer={`Results from ${V2_WHEN}. The latest scrape results are ${V3_NAME}, run ${V3_DAY}.`}
     >
       <div className="grid grid-cols-[150px_repeat(4,1fr)] items-center gap-x-6 gap-y-[6px] py-2">
         <span />
@@ -101,6 +103,11 @@ const cardGaps = (t: Track): string => {
 export default function Export() {
   return (
     <div className="flex flex-col items-start gap-10 p-10">
+      <Card id="results-v3-scrape" title={`Scrape ${V3_NAME}: every answer in the response, ${v3.summary.fairness.rawTasks} real pages`} footer={`${V3_NAME}, ${V3_DAY}. Each provider at its best documented config. A script checks every answer against the site's live API.${v3.rerun ? ` † From a rerun on the same pages; its first run is left out.` : ""}`}>
+        <div className="flex flex-1 flex-col justify-center py-2 text-lg">
+          <Bars rows={scrapeCharts(v3).answers} empty="No results." scaleMax={1} />
+        </div>
+      </Card>
       <Overview />
       {results.tracks.map((t) => (
         <Card key={t.id} id={`export-${t.id}`} title={`How a ${t.label.toLowerCase()} task runs`} footer="Illustrative task shape. Same model, prompt and limits. Headline results use identical core tasks.">
@@ -108,7 +115,7 @@ export default function Export() {
         </Card>
       ))}
       {results.tracks.map((t) => (
-        <Card key={t.id} id={`results-${t.id}`} title={`${t.label}: tasks done, out of ${t.tasks} core tasks`} footer={`Every answer checked by script. Cost is all API and model spend per finished task. ${cardGaps(t)}`}>
+        <Card key={t.id} id={`results-${t.id}`} title={`${t.label}: tasks done, out of ${t.tasks} core tasks`} footer={`${V2_TAG}. Every answer checked by script. Cost is all API and model spend per finished task. ${cardGaps(t)}`}>
           <div className="flex flex-1 flex-col justify-center py-2 text-lg">
             <Bars rows={trackRows(t).success} empty="No results." scaleMax={1} />
           </div>

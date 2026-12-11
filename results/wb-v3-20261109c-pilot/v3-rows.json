@@ -1,0 +1,4684 @@
+{
+  "campaign": "20261109c",
+  "tasks": [
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "source": "shopify",
+      "operator": "chiikawamarket.jp",
+      "platform": "shopify",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "source": "shopify",
+      "operator": "limelight.pk",
+      "platform": "shopify",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "source": "mastodon",
+      "operator": "skastodon.com",
+      "platform": "mastodon",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "source": "mastodon",
+      "operator": "mastodon.hosnet.fr",
+      "platform": "mastodon",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "source": "appstore",
+      "operator": "apple",
+      "platform": "appstore",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "appstore/6756442328",
+      "source": "appstore",
+      "operator": "apple",
+      "platform": "appstore",
+      "label": "static",
+      "labelDrift": true,
+      "window": {
+        "kind": "excluded",
+        "exclusion": "page-lag"
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "source": "steam",
+      "operator": "valve",
+      "platform": "steam",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "source": "steam",
+      "operator": "valve",
+      "platform": "steam",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "source": "github",
+      "operator": "github",
+      "platform": "github",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "source": "github",
+      "operator": "github",
+      "platform": "github",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "source": "hn",
+      "operator": "ycombinator",
+      "platform": "hn",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "source": "hn",
+      "operator": "ycombinator",
+      "platform": "hn",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "platform": "crates",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "source": "crates",
+      "operator": "rust-foundation",
+      "platform": "crates",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "source": "npm",
+      "operator": "npm",
+      "platform": "npm",
+      "label": "protected",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "source": "npm",
+      "operator": "npm",
+      "platform": "npm",
+      "label": "protected",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "platform": "bluesky",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "source": "bluesky",
+      "operator": "bluesky",
+      "platform": "bluesky",
+      "label": "js",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "platform": "huggingface",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "source": "huggingface",
+      "operator": "huggingface",
+      "platform": "huggingface",
+      "label": "static",
+      "labelDrift": false,
+      "window": {
+        "kind": "eligible"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "contextdev",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/chiikawamarket.jp/4570189213189",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "vendor",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "vendor",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "tinyfish",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "options",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": false
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "options",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "options",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "options",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "shopify/limelight.pk/r194801-fre-091",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "options",
+          "kind": "text-set",
+          "pass": true
+        },
+        {
+          "name": "sku",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "options",
+            "pass": true
+          },
+          {
+            "name": "sku",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "string",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": false
+          },
+          {
+            "name": "posted",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": false
+          },
+          {
+            "name": "username",
+            "pass": false
+          },
+          {
+            "name": "posted",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/skastodon.com/117583231739831030",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": false
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": false
+          },
+          {
+            "name": "username",
+            "pass": false
+          },
+          {
+            "name": "posted",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "username",
+            "pass": true
+          },
+          {
+            "name": "posted",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "mastodon/mastodon.hosnet.fr/116368160464870280",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "username",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "posted",
+          "kind": "date",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "seller",
+            "pass": true
+          },
+          {
+            "name": "genre",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "seller",
+            "pass": true
+          },
+          {
+            "name": "genre",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": false
+          },
+          {
+            "name": "seller",
+            "pass": false
+          },
+          {
+            "name": "genre",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "tinyfish",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "seller",
+            "pass": true
+          },
+          {
+            "name": "genre",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "appstore/288419283",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "seller",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "genre",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": false
+          },
+          {
+            "name": "seller",
+            "pass": true
+          },
+          {
+            "name": "genre",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "tinyfish",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/4863540",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "tinyfish",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "steam/2869560",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "developer",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "publisher",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "released",
+          "kind": "date",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "developer",
+            "pass": true
+          },
+          {
+            "name": "publisher",
+            "pass": true
+          },
+          {
+            "name": "released",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "license",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "string",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "license",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "license",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/sxyazi/yazi",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "license",
+            "pass": false
+          },
+          {
+            "name": "language",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "language",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "string",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "language",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "language",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": true
+          },
+          {
+            "name": "language",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "release",
+            "pass": false
+          },
+          {
+            "name": "language",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "github/animate-css/animate.css",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "release",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "language",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "contextdev",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": false
+          },
+          {
+            "name": "author",
+            "pass": false
+          },
+          {
+            "name": "site",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": false
+          },
+          {
+            "name": "author",
+            "pass": false
+          },
+          {
+            "name": "site",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50416263",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": false
+          },
+          {
+            "name": "author",
+            "pass": false
+          },
+          {
+            "name": "site",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "tinyfish",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "hn/50414215",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "author",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "site",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "title",
+            "pass": true
+          },
+          {
+            "name": "author",
+            "pass": true
+          },
+          {
+            "name": "site",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": false
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/portable-atomic",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": false
+          },
+          {
+            "name": "description",
+            "pass": false
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "crates/rustls-pki-types",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@babel/parser",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": false
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "linkup",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "version",
+            "pass": true
+          },
+          {
+            "name": "description",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "npm/@webassemblyjs/ast",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "version",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "description",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "string",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": false
+          },
+          {
+            "name": "handle",
+            "pass": false
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "contextdev",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": false
+          },
+          {
+            "name": "handle",
+            "pass": false
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "browserbase",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": false
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "no-response",
+        "reason": "the first call returned no scrape"
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "firecrawl",
+      "success": true,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "bluesky/did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r",
+      "provider": "string",
+      "success": false,
+      "fields": [
+        {
+          "name": "display_name",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "handle",
+          "kind": "identifier",
+          "pass": true
+        },
+        {
+          "name": "post",
+          "kind": "text",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "display_name",
+            "pass": true
+          },
+          {
+            "name": "handle",
+            "pass": true
+          },
+          {
+            "name": "post",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/FacebookAI/xlm-roberta-base",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "tinyfish",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": false
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "browserbase",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "firecrawl",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "string",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "linkup",
+      "success": false,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": false
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": false
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "huggingface/cross-encoder/ms-marco-MiniLM-L4-v2",
+      "provider": "contextdev",
+      "success": true,
+      "fields": [
+        {
+          "name": "task",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "library",
+          "kind": "text",
+          "pass": true
+        },
+        {
+          "name": "license",
+          "kind": "identifier",
+          "pass": true
+        }
+      ],
+      "staleContent": false,
+      "raw": {
+        "kind": "graded",
+        "applicability": "graded",
+        "fields": [
+          {
+            "name": "task",
+            "pass": true
+          },
+          {
+            "name": "library",
+            "pass": true
+          },
+          {
+            "name": "license",
+            "pass": true
+          }
+        ]
+      }
+    }
+  ],
+  "controlCore": [],
+  "controls": [],
+  "freeze": {
+    "replacements": [],
+    "replacedFields": []
+  }
+}

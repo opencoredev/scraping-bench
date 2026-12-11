@@ -1,4 +1,4 @@
-import type { ExpectedField, FieldVerdict } from "../core/types.ts";
+import type { ExpectedField, FieldVerdict, IdentifierCase } from "../core/types.ts";
 
 export function normalizeText(value: string): string {
   return value
@@ -8,6 +8,31 @@ export function normalizeText(value: string): string {
     .replace(/[\p{P}\p{S}]/gu, " ")
     .replace(/\s+/gu, " ")
     .trim();
+}
+const SPDX_OPERATORS: ReadonlySet<string> = new Set(["AND", "OR", "WITH"]);
+
+/**
+ * An identifier as compared: NFKC, trimmed, punctuation and spacing kept. Case is folded only under a documented rule;
+ * `spdx` lowercases every token except the exact operators, so `mit OR apache-2.0` equals `MIT OR Apache-2.0` but
+ * `MIT or Apache-2.0` does not.
+ */
+export function normalizeIdentifier(value: string, rule: IdentifierCase): string {
+  const s = value.normalize("NFKC").trim();
+  switch (rule) {
+    case "sensitive":
+      return s;
+    case "insensitive":
+      return s.toLowerCase();
+    case "spdx":
+      return s
+        .split(/(\s+|[()])/u)
+        .map((token) => (SPDX_OPERATORS.has(token) ? token : token.toLowerCase()))
+        .join("");
+    default: {
+      const _exhaustive: never = rule;
+      return _exhaustive;
+    }
+  }
 }
 export function parseNumber(value: unknown): number | null {
   if (typeof value === "number") return Number.isFinite(value) ? value : null;
@@ -154,9 +179,19 @@ export function gradeField(field: ExpectedField, got: unknown): FieldVerdict {
     }
     case "date": {
       const n = typeof got === "string" ? normalizeDate(got) : null;
-      pass = n !== null && n === normalizeDate(field.value);
+      pass = n !== null && [field.value, ...(field.otherDays ?? [])].some((d) => n === normalizeDate(d));
       break;
     }
+    case "identifier":
+      pass =
+        typeof got === "string" &&
+        field.accept.some(
+          (a) =>
+            normalizeIdentifier(a, field.caseRule) ===
+            normalizeIdentifier(got, field.caseRule),
+        );
+      note = `exact identifier (${field.caseRule})`;
+      break;
     case "none":
       pass =
         got === null || got === "" || (Array.isArray(got) && got.length === 0);

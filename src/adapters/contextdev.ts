@@ -1,14 +1,17 @@
 import { z } from 'zod';
-import type { Adapter } from '../core/types.ts';
+import type { Adapter, CallContext } from '../core/types.ts';
 import { ApiError, classify, bearer, nullableText, operation, queryUrl, text } from './http.ts';
 import { pricing } from './pricing.ts';
+import { cacheOff, requestCountry, withExtra } from './settings.ts';
+// v3 settings matrix: maxAgeMs 0 asks for a fresh capture; sharedParams.country is the proxy country. Empty for v2.
+const v3Settings = (ctx: CallContext) => { const country = requestCountry(ctx); return { ...(country ? { sharedParams: { country } } : {}), ...(cacheOff(ctx) ? { maxAgeMs: 0 } : {}) }; };
 const base = 'https://api.context.dev/v1/web';
 const usage = z.object({ credits_consumed: z.number().optional(), credits_remaining: z.number().optional() }).optional();
 const page = z.object({ url: nullableText, markdown: z.object({ success: z.boolean().nullable(), data: nullableText, error_code: nullableText, message: nullableText }), key_metadata: usage });
 export const contextdev: Adapter = {
   id: 'contextdev', displayName: 'Context.dev', cohort: 'content-api', apiVersion: 'v1; docs 2026-10-17',
   scrape: ({ url }, ctx) => operation(ctx, async s => {
-    const d = await s.json(`${base}/scrape`, page, { headers: bearer('CONTEXT_DEV_API_KEY'), body: { url, formats: { markdown: true }, ...(ctx.lane === 'tuned' ? { maxAgeMs: 0, sharedParams: { mainContentOnly: true } } : {}) } });
+    const d = await s.json(`${base}/scrape`, page, { headers: bearer('CONTEXT_DEV_API_KEY'), body: withExtra({ url, formats: { markdown: true }, ...(ctx.lane === 'tuned' ? { maxAgeMs: 0, sharedParams: { mainContentOnly: true } } : {}), ...v3Settings(ctx) }, ctx) });
     if (d.key_metadata?.credits_consumed !== undefined) s.reported(d.key_metadata.credits_consumed, pricing.contextdev.credit);
     if (!d.markdown.success) throw new ApiError(classify(d.markdown.error_code ?? ''), d.markdown.error_code ?? 'Markdown extraction failed', s.status);
     return { track: 'scrape', markdown: d.markdown.data ?? '', finalUrl: d.url };

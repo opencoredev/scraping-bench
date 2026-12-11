@@ -3,7 +3,7 @@ import { listText, rankedRuns, tracks } from "@/lib/catalog";
 import type { Faq } from "@/lib/faq";
 import { formatPct } from "@/lib/results";
 import type { Track } from "@/lib/results";
-import { COST_PATH, MODEL, REPO, RESULTS_JSON } from "@/lib/site";
+import { COST_PATH, MODEL, REPO, RESULTS_JSON, V2_WHEN } from "@/lib/site";
 
 export { NOISE_PATH } from "@/lib/site";
 
@@ -77,7 +77,7 @@ function contrast(): { cleared: { gap: Gap; track: Track }; unresolved: { gap: G
 /** The first answer on the page: how many gaps cleared, and the contrast that shows why. */
 export function shortAnswer(): string[] {
   const out = [
-    `Of the ${gapCount} gaps between a provider and its track's leader in this run, ${clearedCount} ${clearedCount === 1 ? "is" : "are"} big enough to rule out chance and ${gapCount - clearedCount} ${gapCount - clearedCount === 1 ? "isn't" : "aren't"}. A ranking still puts every provider in order, but many of those places could swap if the same test ran on a different sample of sites.`,
+    `Of the ${gapCount} gaps between a provider and its track's leader in ${V2_WHEN}, ${clearedCount} ${clearedCount === 1 ? "is" : "are"} big enough to rule out chance and ${gapCount - clearedCount} ${gapCount - clearedCount === 1 ? "isn't" : "aren't"}. A ranking still puts every provider in order, but many of those places could swap if the same test ran on a different sample of sites.`,
   ];
   const c = contrast();
   if (c && Math.abs(c.unresolved.gap.difference) >= Math.abs(c.cleared.gap.difference)) {
@@ -128,7 +128,7 @@ export const METHOD_TEXT = [
 export const noiseFaqs: readonly Faq[] = [
   {
     question: "Are there benchmarks of web scraping APIs that report confidence intervals?",
-    answer: `Yes. scrapingbench grades web data APIs on ${listText(tracks.map((t) => `${t.tasks} ${lower(t)}`))} tasks, each pass or fail by a script, and reports a 95% interval for every score and for every gap to a track's leader, from a bootstrap that resamples whole sites. The tasks, grader and every result row are open source and MIT licensed.`,
+    answer: `Yes. In ${V2_WHEN}, scrapingbench graded web data APIs on ${listText(tracks.map((t) => `${t.tasks} ${lower(t)}`))} tasks, each pass or fail by a script, and reports a 95% interval for every score and for every gap to a track's leader, from a bootstrap that resamples whole sites. The tasks, grader and every result row are open source and MIT licensed.`,
     links: [
       { href: "/methodology", label: "Methodology" },
       { href: RESULTS_JSON, label: "results.json" },
@@ -142,7 +142,7 @@ export const noiseFaqs: readonly Faq[] = [
   },
   {
     question: "Why doesn't the benchmark name one winner per track?",
-    answer: `Because on most tracks the leader's lead isn't big enough. ${trackGaps
+    answer: `Because on most tracks the leader's lead isn't big enough. In ${V2_WHEN}: ${trackGaps
       .map((t) => {
         const small = t.gaps.filter((g) => g.verdict !== "cleared").length;
         return `On ${lower(t.track)}, ${small} of ${t.gaps.length} ${t.gaps.length === 1 ? "gap" : "gaps"} to ${t.reference} ${small === 1 ? "is" : "are"} too small to call or tied.`;
@@ -162,4 +162,4 @@ export const noiseFaqs: readonly Faq[] = [
   },
 ];
 
-export const NOISE_SUMMARY = `which gaps between providers clear chance (${clearedCount} of ${gapCount}) and why most don't`;
+export const NOISE_SUMMARY = `which gaps between providers clear chance (${clearedCount} of ${gapCount} in ${V2_WHEN}) and why most don't`;

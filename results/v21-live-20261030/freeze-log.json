@@ -1,0 +1,174 @@
+{
+  "frozenAt": "2026-10-30T04:47:53.623Z",
+  "host": "ms-a2",
+  "log": [
+    {
+      "at": "2026-10-30T04:47:49.421Z",
+      "taskId": "live-spa-crates-serde-description",
+      "note": "initial HTML 5404 bytes + 0 same-origin scripts lack [\"A generic serialization/deserialization framework\"]; API https://crates.io/api/v1/crates/serde/1.0.200 gives A generic serialization/deserialization framework"
+    },
+    {
+      "at": "2026-10-30T04:47:49.806Z",
+      "taskId": "live-spa-terraform-aws-published",
+      "note": "initial HTML 8407 bytes + 3 same-origin scripts lack [\"May 25, 2023\",\"2023-05-25\"]; API https://registry.terraform.io/v1/providers/hashicorp/aws/5.0.0 gives 2023-05-25"
+    },
+    {
+      "at": "2026-10-30T04:47:50.257Z",
+      "taskId": "live-spa-artifacthub-nginx-appversion",
+      "note": "initial HTML 7078 bytes + 2 same-origin scripts lack [\"1.25.0\"]; API https://artifacthub.io/api/v1/packages/helm/bitnami/nginx/15.0.0 gives 1.25.0"
+    },
+    {
+      "at": "2026-10-30T04:47:50.655Z",
+      "taskId": "live-spa-openvsx-java-displayname",
+      "note": "initial HTML 4885 bytes + 1 same-origin scripts lack [\"Language Support for Java(TM) by Red Hat\"]; API https://open-vsx.org/api/redhat/java/1.30.0 gives Language Support for Java(TM) by Red Hat"
+    },
+    {
+      "at": "2026-10-30T04:47:50.775Z",
+      "taskId": "live-spa-depsdev-react-published",
+      "note": "initial HTML 1308 bytes + 3 same-origin scripts lack [\"April 26, 2024\",\"2024-04-26\"]; API https://api.deps.dev/v3/systems/npm/packages/react/versions/18.3.1 gives 2024-04-26"
+    },
+    {
+      "at": "2026-10-30T04:47:51.254Z",
+      "taskId": "live-api-pypi-pydantic-settings",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.322Z",
+      "taskId": "live-api-npm-pnpm-latest",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.569Z",
+      "taskId": "live-api-github-repo-node",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.668Z",
+      "taskId": "live-api-github-missing-repo",
+      "note": "status 404, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.806Z",
+      "taskId": "live-api-crates-serde-1-0-200",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.818Z",
+      "taskId": "live-api-openvsx-java-1-30-0",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:51.898Z",
+      "taskId": "live-api-depsdev-react-18-3-1",
+      "note": "status 200, assertions hold"
+    },
+    {
+      "at": "2026-10-30T04:47:52.055Z",
+      "taskId": "live-md-typer-contributing",
+      "note": "h1 \"Development - Contributing\" title \"Development - Contributing - Typer\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.234Z",
+      "taskId": "live-md-contextdev-retrieve-batch",
+      "note": "h1 \"Retrieve a batch\" title \"Retrieve a batch - Context.dev\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.362Z",
+      "taskId": "live-md-fastapi-first-steps",
+      "note": "h1 \"First Steps\" title \"First Steps - FastAPI\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.508Z",
+      "taskId": "live-md-pydantic-models",
+      "note": "h1 \"Models\" title \"Models | Pydantic Docs\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.583Z",
+      "taskId": "live-md-python-asyncio-task",
+      "note": "h1 \"Coroutines and tasks\" title \"Coroutines and tasks — Python 3.15.2 documentation\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.673Z",
+      "taskId": "live-md-django-urls",
+      "note": "h1 \"URL dispatcher\" title \"URL dispatcher | Django documentation | Django\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.783Z",
+      "taskId": "live-md-mdn-fetch-api",
+      "note": "h1 \"Fetch API\" title \"Fetch API - Web APIs | MDN\""
+    },
+    {
+      "at": "2026-10-30T04:47:52.927Z",
+      "taskId": "live-md-react-usestate",
+      "note": "h1 \"useState\" title \"useState – React\""
+    },
+    {
+      "at": "2026-10-30T04:47:53.138Z",
+      "taskId": "live-md-kubernetes-pods",
+      "note": "h1 \"Pods\" title \"Pods | Kubernetes\""
+    },
+    {
+      "at": "2026-10-30T04:47:53.291Z",
+      "taskId": "live-md-vite-guide",
+      "note": "h1 \"Getting Started\" title \"Getting Started | Vite\""
+    },
+    {
+      "at": "2026-10-30T04:47:53.312Z",
+      "taskId": "live-drift-pypi-pydantic-settings",
+      "note": "registry https://pypi.org/pypi/pydantic-settings/json = 2.16.2"
+    },
+    {
+      "at": "2026-10-30T04:47:53.459Z",
+      "taskId": "live-drift-npm-pnpm",
+      "note": "registry https://registry.npmjs.org/pnpm = 12.16.1"
+    },
+    {
+      "at": "2026-10-30T04:47:53.602Z",
+      "taskId": "live-drift-github-uv",
+      "note": "registry https://api.github.com/repos/astral-sh/uv/releases/latest = 0.13.6"
+    }
+  ],
+  "declaredNotRun": [
+    {
+      "provider": "scrapfly",
+      "lane": "tuned",
+      "reason": "Scrapfly wallet funds tuned (render_js, ~6 credits) only for the five client-rendered tasks",
+      "taskIds": [
+        "live-amazon-pdp-js-good-parts",
+        "live-amazon-return-policy",
+        "live-homedepot-pdp-dcd771c2",
+        "live-homedepot-return-policy",
+        "live-lowes-pdp-dcd771c2",
+        "live-lowes-return-policy",
+        "live-walmart-pdp-lego-10698",
+        "live-walmart-return-policy",
+        "live-nordstrom-pdp-pegasus-42",
+        "live-nordstrom-return-policy",
+        "live-saks-pdp-le-creuset-10pc",
+        "live-saks-return-policy",
+        "live-gucci-pdp-baume",
+        "live-gucci-faq",
+        "live-api-pypi-pydantic-settings",
+        "live-api-npm-pnpm-latest",
+        "live-api-github-repo-node",
+        "live-api-github-missing-repo",
+        "live-api-crates-serde-1-0-200",
+        "live-api-openvsx-java-1-30-0",
+        "live-api-depsdev-react-18-3-1",
+        "live-md-typer-contributing",
+        "live-md-contextdev-retrieve-batch",
+        "live-md-fastapi-first-steps",
+        "live-md-pydantic-models",
+        "live-md-python-asyncio-task",
+        "live-md-django-urls",
+        "live-md-mdn-fetch-api",
+        "live-md-react-usestate",
+        "live-md-kubernetes-pods",
+        "live-md-vite-guide",
+        "live-drift-pypi-pydantic-settings",
+        "live-drift-npm-pnpm",
+        "live-drift-github-uv"
+      ]
+    }
+  ]
+}

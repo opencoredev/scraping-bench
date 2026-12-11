@@ -1,0 +1,787 @@
+{
+  "sources": {
+    "shopify": {
+      "quota": {
+        "core": 30,
+        "dev": 4,
+        "cap": 60
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://tranco-list.eu/download/8P8NV/30000",
+        "sha256": "2500c0f1a2af64383d510337fc0db66731132e8cdfb5491cf7fd509f73b472fa",
+        "at": "2026-11-09T14:26:39.292Z",
+        "entries": 30000,
+        "probe": {
+          "probed": 22980,
+          "outcomes": {
+            "error-TypeError": 4820,
+            "http-404": 11382,
+            "http-400": 76,
+            "not-json": 2419,
+            "http-403": 2368,
+            "http-410": 43,
+            "http-406": 188,
+            "not-shopify-json": 42,
+            "error-TimeoutError": 1167,
+            "http-401": 40,
+            "http-418": 11,
+            "http-202": 41,
+            "http-500": 68,
+            "http-429": 48,
+            "http-502": 23,
+            "http-520": 4,
+            "http-498": 2,
+            "http-402": 3,
+            "http-503": 69,
+            "http-421": 1,
+            "http-204": 15,
+            "store": 60,
+            "http-525": 11,
+            "http-522": 16,
+            "http-405": 10,
+            "http-490": 2,
+            "http-441": 3,
+            "http-526": 3,
+            "http-511": 3,
+            "http-509": 2,
+            "http-504": 2,
+            "http-247": 2,
+            "http-300": 2,
+            "http-417": 1,
+            "http-432": 2,
+            "http-307": 4,
+            "http-521": 2,
+            "http-302": 4,
+            "http-415": 1,
+            "http-447": 1,
+            "http-451": 5,
+            "http-530": 5,
+            "http-203": 4,
+            "http-412": 1,
+            "http-411": 1,
+            "http-460": 1,
+            "http-501": 1,
+            "http-505": 1
+          },
+          "stores": [
+            {
+              "rank": 918,
+              "domain": "wyzecam.com",
+              "host": "wyze.com"
+            },
+            {
+              "rank": 2200,
+              "domain": "barnesandnoble.com",
+              "host": "barnesandnoble.com"
+            },
+            {
+              "rank": 3708,
+              "domain": "nanit.com",
+              "host": "nanit.com"
+            },
+            {
+              "rank": 5805,
+              "domain": "wyze.com",
+              "host": "wyze.com"
+            },
+            {
+              "rank": 7626,
+              "domain": "mattel.com",
+              "host": "shop.mattel.com"
+            },
+            {
+              "rank": 8037,
+              "domain": "august.com",
+              "host": "august.com"
+            },
+            {
+              "rank": 8347,
+              "domain": "comfrt.com",
+              "host": "comfrt.com"
+            },
+            {
+              "rank": 8372,
+              "domain": "ecoflow.com",
+              "host": "us.ecoflow.com"
+            },
+            {
+              "rank": 8531,
+              "domain": "linksys.com",
+              "host": "linksys.com"
+            },
+            {
+              "rank": 8626,
+              "domain": "daisonet.com",
+              "host": "daisonet.com"
+            },
+            {
+              "rank": 8966,
+              "domain": "chiikawamarket.jp",
+              "host": "chiikawamarket.jp"
+            },
+            {
+              "rank": 9534,
+              "domain": "mova-tech.com",
+              "host": "mova-tech.com"
+            },
+            {
+              "rank": 9771,
+              "domain": "discoverpilgrim.com",
+              "host": "discoverpilgrim.com"
+            },
+            {
+              "rank": 9871,
+              "domain": "nishatlinen.com",
+              "host": "nishatlinen.com"
+            },
+            {
+              "rank": 9880,
+              "domain": "zellbury.com",
+              "host": "zellbury.com"
+            },
+            {
+              "rank": 9898,
+              "domain": "saya.pk",
+              "host": "saya.pk"
+            },
+            {
+              "rank": 10619,
+              "domain": "botslab.com",
+              "host": "botslab.com"
+            },
+            {
+              "rank": 10643,
+              "domain": "limelight.pk",
+              "host": "limelight.pk"
+            },
+            {
+              "rank": 11647,
+              "domain": "harpercollins.com",
+              "host": "harpercollins.com"
+            },
+            {
+              "rank": 11792,
+              "domain": "fashionnova.com",
+              "host": "fashionnova.com"
+            },
+            {
+              "rank": 12164,
+              "domain": "shelly.cloud",
+              "host": "shelly.com"
+            },
+            {
+              "rank": 12436,
+              "domain": "threadless.com",
+              "host": "threadless.com"
+            },
+            {
+              "rank": 12537,
+              "domain": "myfonts.com",
+              "host": "myfonts.com"
+            },
+            {
+              "rank": 13413,
+              "domain": "indigo.ca",
+              "host": "indigo.ca"
+            },
+            {
+              "rank": 13506,
+              "domain": "aosulife.com",
+              "host": "aosulife.com"
+            },
+            {
+              "rank": 13771,
+              "domain": "ezlo.com",
+              "host": "ezlo.com"
+            },
+            {
+              "rank": 13820,
+              "domain": "nixplay.com",
+              "host": "nixplay.com"
+            },
+            {
+              "rank": 14049,
+              "domain": "worldofbooks.com",
+              "host": "worldofbooks.com"
+            },
+            {
+              "rank": 14801,
+              "domain": "blurams.com",
+              "host": "blurams.com"
+            },
+            {
+              "rank": 15352,
+              "domain": "kunasystems.com",
+              "host": "kunasystems.com"
+            },
+            {
+              "rank": 15804,
+              "domain": "jbhifi.com.au",
+              "host": "jbhifi.com.au"
+            },
+            {
+              "rank": 16245,
+              "domain": "native-instruments.com",
+              "host": "native-instruments.com"
+            },
+            {
+              "rank": 16467,
+              "domain": "nanoleaf.me",
+              "host": "nanoleaf.me"
+            },
+            {
+              "rank": 16572,
+              "domain": "avm.de",
+              "host": "fritz.com"
+            },
+            {
+              "rank": 17278,
+              "domain": "bodybuilding.com",
+              "host": "bodybuilding.com"
+            },
+            {
+              "rank": 17349,
+              "domain": "brilliant.tech",
+              "host": "brilliant.tech"
+            },
+            {
+              "rank": 17592,
+              "domain": "lockly.com",
+              "host": "lockly.com"
+            },
+            {
+              "rank": 17921,
+              "domain": "aloyoga.com",
+              "host": "aloyoga.com"
+            },
+            {
+              "rank": 18350,
+              "domain": "junaidjamshed.com",
+              "host": "junaidjamshed.com"
+            },
+            {
+              "rank": 18615,
+              "domain": "boat-lifestyle.com",
+              "host": "boat-lifestyle.com"
+            },
+            {
+              "rank": 18752,
+              "domain": "society6.com",
+              "host": "society6.com"
+            },
+            {
+              "rank": 19110,
+              "domain": "patou.com",
+              "host": "patou.com"
+            },
+            {
+              "rank": 20188,
+              "domain": "xtool.com",
+              "host": "xtool.com"
+            },
+            {
+              "rank": 20521,
+              "domain": "uaudio.com",
+              "host": "uaudio.com"
+            },
+            {
+              "rank": 20699,
+              "domain": "gymshark.com",
+              "host": "gymshark.com"
+            },
+            {
+              "rank": 21347,
+              "domain": "qikify.com",
+              "host": "qikify.com"
+            },
+            {
+              "rank": 21549,
+              "domain": "decathlon.net",
+              "host": "decathlon.com"
+            },
+            {
+              "rank": 21625,
+              "domain": "pepstores.com",
+              "host": "pepstores.com"
+            },
+            {
+              "rank": 21935,
+              "domain": "sensibo.com",
+              "host": "sensibo.com"
+            },
+            {
+              "rank": 22029,
+              "domain": "nzxt.com",
+              "host": "nzxt.com"
+            },
+            {
+              "rank": 22169,
+              "domain": "stylo.pk",
+              "host": "stylo.pk"
+            },
+            {
+              "rank": 22264,
+              "domain": "deodap.in",
+              "host": "deodap.in"
+            },
+            {
+              "rank": 22345,
+              "domain": "libas.in",
+              "host": "libas.in"
+            },
+            {
+              "rank": 22349,
+              "domain": "jockey.in",
+              "host": "jockey.in"
+            },
+            {
+              "rank": 22566,
+              "domain": "biggerpockets.com",
+              "host": "store.biggerpockets.com"
+            },
+            {
+              "rank": 22643,
+              "domain": "dream2000.com",
+              "host": "dream2000.com"
+            },
+            {
+              "rank": 22705,
+              "domain": "ethnc.com",
+              "host": "ethnc.com"
+            },
+            {
+              "rank": 22756,
+              "domain": "stanley1913.com",
+              "host": "stanley1913.com"
+            },
+            {
+              "rank": 22761,
+              "domain": "littleboxindia.com",
+              "host": "littleboxindia.com"
+            },
+            {
+              "rank": 22980,
+              "domain": "outfitters.com.pk",
+              "host": "outfitters.com.pk"
+            }
+          ]
+        }
+      },
+      "walked": 60,
+      "screened": 56,
+      "stop": "list-exhausted",
+      "admitted": 9,
+      "admittedByLabel": {
+        "static": 6,
+        "js": 3,
+        "protected": 0
+      },
+      "rejected": {
+        "fewer-than-3-visible": 43,
+        "reference-unavailable": 4
+      },
+      "outsideFrame": {
+        "duplicate-operator": 1,
+        "no-key: store has no products": 2,
+        "no-key: key fetch failed: HTTP 429 from https://blurams.com/products/indoor-ai-security-value-pack.json": 1
+      },
+      "dev": 4,
+      "core": 5,
+      "meetsQuota": false,
+      "includedInCorePool": true
+    },
+    "mastodon": {
+      "quota": {
+        "core": 24,
+        "dev": 2,
+        "cap": 30
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://api.joinmastodon.org/servers?language=en",
+        "sha256": "5cb3f02fb5e2b16762950f17cd0b244e53a7031a73a206faf3a0a6aa2ae77a9e",
+        "at": "2026-11-09T14:26:38.909Z",
+        "entries": 172
+      },
+      "walked": 39,
+      "screened": 30,
+      "stop": "quota-met",
+      "admitted": 26,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 26,
+        "protected": 0
+      },
+      "rejected": {
+        "reference-unavailable": 2,
+        "fewer-than-3-visible": 2
+      },
+      "outsideFrame": {
+        "no-key: public local timeline unavailable or no eligible status": 9
+      },
+      "dev": 2,
+      "core": 24,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "appstore": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60
+      },
+      "screenedBy": "455b6d572f916257faa066d77064d8814da214de",
+      "frame": {
+        "url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/100/apps.json + https://rss.marketingtools.apple.com/api/v2/us/apps/top-paid/100/apps.json",
+        "sha256": "1cabb7ad975ba3784c4d9f1f6b29a31cfc943eab9269192a05d2a651b50066c6",
+        "at": "2026-11-09T15:58:15.874Z",
+        "entries": 200
+      },
+      "walked": 14,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "steam": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://store.steampowered.com/api/featuredcategories?cc=us&l=english",
+        "sha256": "80d63385fdad86c8f6ae60136bf4425979b8e0847acc8891eed281a462906cf9",
+        "at": "2026-11-09T14:26:39.101Z",
+        "entries": 37
+      },
+      "walked": 16,
+      "screened": 16,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "off-entity-page:redirected": 1,
+        "off-entity-page:age-gate": 1
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "github": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "github search stars:>1000 sort=stars pages 1-10",
+        "sha256": "c7b5b858190e62667a984ea895defadde1330be63ebecf3ec7f6aac135d4ae53",
+        "at": "2026-11-09T14:27:41.864Z",
+        "entries": 1000
+      },
+      "walked": 20,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 14,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {
+        "no-key: no latest release": 5,
+        "v2-overlap": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "hn": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://hacker-news.firebaseio.com/v0/beststories.json",
+        "sha256": "c1e63a8316a93415862cd68018ef36a49ca6d51397cbc7dd95b3106191875c7d",
+        "at": "2026-11-09T14:26:38.989Z",
+        "entries": 200
+      },
+      "walked": 21,
+      "screened": 20,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "no-js-probe-unavailable": 2,
+        "reference-unavailable": 4
+      },
+      "outsideFrame": {
+        "no-key: item has no URL": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "crates": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "crates.io /crates sort=downloads pages 1-4",
+        "sha256": "ff3a497c2ea13215893d9f5c5d87e11905f8cb4db2d854a2141d61246fccc085",
+        "at": "2026-11-09T14:26:42.237Z",
+        "entries": 400
+      },
+      "walked": 14,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 14,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "npm": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 60
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://registry.npmjs.org/-/v1/search?text=keywords:javascript&popularity=1.0&quality=0.0&maintenance=0.0&size=250",
+        "sha256": "ecaacf29c06443c2485c9c3c90d7fd435d1d30e1e3f9b113a2707fdb36c45c94",
+        "at": "2026-11-09T14:26:39.192Z",
+        "entries": 250
+      },
+      "walked": 60,
+      "screened": 60,
+      "stop": "cap-reached",
+      "admitted": 10,
+      "admittedByLabel": {
+        "static": 0,
+        "js": 0,
+        "protected": 10
+      },
+      "rejected": {
+        "fewer-than-3-visible": 38,
+        "reference-unavailable": 12
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 8,
+      "meetsQuota": false,
+      "includedInCorePool": true
+    },
+    "bluesky": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "bluesky searchActors news,science,music,sports,tech,art,books,politics,games,food",
+        "sha256": "9aa0692219d6f3783133749b78ed8f0c72b9fc304e60e56d1b15a0e17caf3548",
+        "at": "2026-11-09T14:26:48.764Z",
+        "entries": 249
+      },
+      "walked": 15,
+      "screened": 14,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 5,
+        "js": 9,
+        "protected": 0
+      },
+      "rejected": {},
+      "outsideFrame": {
+        "no-key: no original post of at least 20 characters": 1
+      },
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    },
+    "huggingface": {
+      "quota": {
+        "core": 12,
+        "dev": 2,
+        "cap": 40
+      },
+      "screenedBy": "9f27ca6bff8be97dd3e0858f93871c08ef8145d6",
+      "frame": {
+        "url": "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=200",
+        "sha256": "62b46e16e6aaa4a2cb6e4c65a144d9dc382890d571fc848639134d19c2f8885f",
+        "at": "2026-11-09T14:26:38.920Z",
+        "entries": 200
+      },
+      "walked": 19,
+      "screened": 19,
+      "stop": "quota-met",
+      "admitted": 14,
+      "admittedByLabel": {
+        "static": 14,
+        "js": 0,
+        "protected": 0
+      },
+      "rejected": {
+        "fewer-than-3-visible": 5
+      },
+      "outsideFrame": {},
+      "dev": 2,
+      "core": 12,
+      "meetsQuota": true,
+      "includedInCorePool": true
+    }
+  },
+  "perLabel": [
+    {
+      "label": "static",
+      "pool": {
+        "tasks": 55,
+        "operators": 7,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "appstore:apple",
+          "tasks": 12,
+          "share": 0.218
+        },
+        "passes": true
+      },
+      "draw": {
+        "tasks": 29,
+        "operators": 7,
+        "stacks": [
+          "appstore",
+          "bluesky",
+          "hn",
+          "huggingface",
+          "shopify",
+          "steam"
+        ],
+        "largestOperator": {
+          "operator": "appstore",
+          "tasks": 6,
+          "share": 0.207
+        },
+        "passes": true
+      }
+    },
+    {
+      "label": "js",
+      "pool": {
+        "tasks": 58,
+        "operators": 30,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "crates:rust-foundation",
+          "tasks": 12,
+          "share": 0.207
+        },
+        "passes": true
+      },
+      "draw": {
+        "tasks": 25,
+        "operators": 12,
+        "stacks": [
+          "bluesky",
+          "crates",
+          "github",
+          "mastodon",
+          "shopify"
+        ],
+        "largestOperator": {
+          "operator": "crates",
+          "tasks": 6,
+          "share": 0.24
+        },
+        "passes": true
+      }
+    },
+    {
+      "label": "protected",
+      "pool": {
+        "tasks": 8,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm:npm",
+          "tasks": 8,
+          "share": 1
+        },
+        "passes": false
+      },
+      "draw": {
+        "tasks": 6,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperator": {
+          "operator": "npm",
+          "tasks": 6,
+          "share": 1
+        },
+        "passes": false
+      }
+    }
+  ],
+  "failures": {}
+}

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { alternativesFaqs, cheaperText, gapText, jobsText, notTestedAlternatives, pairGapText, pairText, pairVerdictText, pairWhoText, textKeptText, trailingText } from "@/lib/alternatives";
 import type { Alternatives, Jobs, JobsRow, TextKept, TextKeptRow, TrackAlternatives, TrackPair } from "@/lib/alternatives";
 import { costText, doneText, intervalText, listText, providerById } from "@/lib/catalog";
 import type { Run } from "@/lib/catalog";
 import { colorOf } from "@/lib/colors";
 import { formatPct } from "@/lib/results";
-import { MODEL, SITE_URL, pageMetadata } from "@/lib/site";
+import { MODEL, SITE_URL, V2_TAG, V2_WHEN, V3_DAY, V3_NAME, V3_SUMMARY, pageMetadata, v3BoardTop, v3ScrapeShort } from "@/lib/site";
+import { V3_PATH } from "@/lib/v3";
 
 /** Title and description for an alternatives page, from the same numbers the page shows. */
 export function alternativesMetadata(data: Alternatives): Metadata {
@@ -15,7 +16,7 @@ export function alternativesMetadata(data: Alternatives): Metadata {
   const trackList = listText(data.byTrack.map((t) => t.track.label.toLowerCase()));
   return pageMetadata({
     title: `${name} alternatives: ${data.tested.length} APIs benchmarked for AI agents`,
-    description: `${data.tested.length} ${name} alternatives on the same ${trackList} tasks, same model and limits: ${data.byTrack
+    description: `${V3_NAME} scrape (${V3_DAY}): ${v3BoardTop(3)}; ${name} ${v3ScrapeShort(data.reference.id)}. In ${V2_WHEN}, ${data.tested.length} ${name} alternatives on the same ${trackList} tasks, same model and limits: ${data.byTrack
       .map((t) => `${t.track.label.toLowerCase()} ${name} ${formatPct(t.reference.agent.rate)}, best ${formatPct(Math.max(t.reference.agent.rate, ...t.rows.map((r) => r.run.agent.rate)))}`)
       .join("; ")}. ${
       data.textKept
@@ -39,7 +40,7 @@ function ProviderCell({ run }: { run: Run }) {
 function TrackTable({ t }: { t: TrackAlternatives }) {
   const name = t.reference.entry.label;
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[640px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`${t.track.label}: ${name} and every alternative on the same tasks`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -96,7 +97,7 @@ const sizeText = (r: TextKeptRow): string => (r.run.entry.medianBytes != null ? 
 function TextKeptTable({ k }: { k: TextKept }) {
   const name = k.reference.run.entry.label;
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[640px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`Scrape: how much of each page's text reached the agent, for ${name} and every alternative`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -145,7 +146,7 @@ function JobsCells({ row }: { row: JobsRow }) {
 function JobsTable({ j }: { j: Jobs }) {
   const name = j.reference.provider.label;
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[720px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`Which tracks ${name} and every alternative ran, with tasks done on each`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -182,7 +183,7 @@ function PairTable({ p }: { p: TrackPair }) {
   const [a, b] = p.tracks;
   const name = a.reference.entry.label;
   return (
-    <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
       <table className="w-full min-w-[640px] table-fixed text-left text-sm tabular-nums">
         <caption className="sr-only">{`${a.track.label} and ${b.track.label.toLowerCase()}: ${name} and every alternative that ran both`}</caption>
         <thead className="text-xs text-muted-foreground">
@@ -245,7 +246,11 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
       />
       <PageIntro title={`${name} alternatives for AI agents, tested on the same tasks`}>
         <p className="text-foreground">
-          {data.byTrack.map((t) => `${t.track.label}: ${t.standing}`).join(" ")}
+          {V3_SUMMARY} <TextLink href={V3_PATH}>All {V3_NAME} results</TextLink>
+        </p>
+        <V2Notice />
+        <p className="text-foreground">
+          {data.byTrack.map((t) => `${t.track.label} in ${V2_WHEN}: ${t.standing}`).join(" ")}
         </p>
         {data.byTrack.flatMap((t) => trailingText(t) ?? []).map((s) => (
           <p key={s} className="text-foreground">
@@ -253,7 +258,7 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
           </p>
         ))}
         <p>
-          {listText(data.tested.map((p) => p.label))} ran at least one track alongside {name}, with the same tasks, the same model ({MODEL}), the same prompt and the same limits. A task counts
+          {listText(data.tested.map((p) => p.label))} ran at least one track alongside {name} in {V2_WHEN}, with the same tasks, the same model ({MODEL}), the same prompt and the same limits. A task counts
           only when a script confirms every field of the answer. The benchmark tests each provider&apos;s gap to its track&apos;s leader, so this page says when a gap to {name} is real, when it&apos;s too
           small, and when the two weren&apos;t tested head to head.
         </p>
@@ -280,7 +285,7 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
       </PageIntro>
 
       {data.jobs ? (
-        <Section id="jobs" title="Which jobs each alternative ran" note="which tracks each provider ran, and tasks done on each">
+        <Section id="jobs" title="Which jobs each alternative ran" note={`${V2_TAG} · which tracks each provider ran, and tasks done on each`}>
           <JobsTable j={data.jobs} />
           <p className="mt-5 max-w-prose text-sm text-pretty text-muted-foreground">
             Each cell is tasks done on that track, with the same tasks, model and limits for every provider. Which gaps to {name} rule out chance is in each track&apos;s table below.
@@ -306,7 +311,7 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
       ) : null}
 
       {data.byTrack.map((t) => (
-        <Section key={t.track.id} id={t.track.id} title={`${t.track.label}`} note={`${t.track.tasks} tasks · ${t.track.what}`}>
+        <Section key={t.track.id} id={t.track.id} title={`${t.track.label}`} note={`${V2_TAG} · ${t.track.tasks} tasks · ${t.track.what}`}>
           <TrackTable t={t} />
           <div className="mt-5 max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
             <p>{t.standing}</p>
@@ -320,7 +325,7 @@ export function AlternativesPage({ data }: { data: Alternatives }) {
       ))}
 
       {data.textKept ? (
-        <Section id="page-text" title="Page text kept" note={`${data.textKept.reference.pages} scrape pages · what reached the agent, before any model read it`}>
+        <Section id="page-text" title="Page text kept" note={`${V2_TAG} · ${data.textKept.reference.pages} scrape pages · what reached the agent, before any model read it`}>
           <TextKeptTable k={data.textKept} />
           <div className="mt-5 max-w-prose space-y-3 text-sm text-pretty text-muted-foreground">
             <p>{textKeptText(data.textKept)}</p>

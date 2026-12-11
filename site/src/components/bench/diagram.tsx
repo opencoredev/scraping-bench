@@ -116,12 +116,18 @@ const CODE = "var(--font-cascadia), var(--font-plex-mono), monospace";
 const gen = rough.generator();
 type Drawable = ReturnType<typeof gen.path>;
 
+/**
+ * Coordinates rounded to 2 decimals. Arrowheads go through Math.cos and Math.sin, which Node and the browser can return a
+ * last bit apart, and an unrounded path then fails hydration. A hundredth of a viewBox unit is far below a pixel.
+ */
+const rounded = (d: string) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n) * 100) / 100));
+
 function Sketch({ shapes }: { shapes: readonly Drawable[] }) {
   return (
     <>
       {shapes.flatMap((s, i) =>
         gen.toPaths(s).map((p, j) => (
-          <path key={`${i}-${j}`} d={p.d} style={{ stroke: p.stroke, strokeWidth: p.strokeWidth, fill: p.fill ?? "none" }} strokeLinecap="round" strokeLinejoin="round" />
+          <path key={`${i}-${j}`} d={rounded(p.d)} style={{ stroke: p.stroke, strokeWidth: p.strokeWidth, fill: p.fill ?? "none" }} strokeLinecap="round" strokeLinejoin="round" />
         )),
       )}
     </>

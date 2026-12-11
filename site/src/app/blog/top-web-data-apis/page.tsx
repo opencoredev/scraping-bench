@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { Byline, FaqJsonLd, FaqList, KindKey, KindLabel, OtherPosts, Prose, ScrollHint, SourceList } from "@/components/site/post";
 import { BLOG_PATH, SCRAPING_APIS_POST, WEB_DATA_APIS_POST as POST, blogPostingJsonLd, numberWord } from "@/lib/blog";
 import { leaders, listText, providerById, rankedRuns, trackById, tracks } from "@/lib/catalog";
@@ -11,7 +11,7 @@ import type { Faq } from "@/lib/faq";
 import { DATA_PICKS, VENDORS, belowTop, groupSummary, trackLines } from "@/lib/guides";
 import type { DataPick, Source } from "@/lib/guides";
 import { JINA_TOKEN_BUDGET } from "@/lib/notes";
-import { MODEL, NOISE_PATH, REPO, SITE_URL, pageMetadata } from "@/lib/site";
+import { MODEL, NOISE_PATH, REPO, SITE_URL, V2_WHEN, V3_SUMMARY, pageMetadata } from "@/lib/site";
 
 const IMAGE = "/og/overview.png";
 
@@ -51,7 +51,7 @@ function allTracksText(): string {
 function shortAnswer(): string[] {
   return [
     "A web data API is what an AI agent calls to get something from the web: one page's text, search results, the list of URLs on a site, a whole docs section, or a browser it can click through. These are different jobs, and the API that does one well may not offer another.",
-    `${allTracksText()} ${leadText()}`,
+    `In ${V2_WHEN}: ${allTracksText()} ${leadText()}`,
     `The list below has the ${numberWord(tested.length)} APIs that made a top group in our benchmark, plus ${numberWord(untested.length)} for jobs it doesn't measure: browser sessions, sites that block bots, and ready-made scrapers for specific sites. Those ${numberWord(untested.length)} have no scores.`,
   ];
 }
@@ -76,7 +76,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Which web data API is best for an AI agent?",
-    answer: `It depends on the job, and scrapingbench doesn't produce one overall ranking. ${allTracksText()} ${leadText()} Every score comes from ${MODEL} using one API as its only tool, graded by script.`,
+    answer: `It depends on the job, and scrapingbench doesn't produce one overall ranking. In ${V2_WHEN}: ${allTracksText()} ${leadText()} Every v2 score comes from ${MODEL} using one API as its only tool, graded by script. ${V3_SUMMARY}`,
     links: [{ href: "/providers", label: "Every provider on every track" }],
   },
   {
@@ -160,6 +160,7 @@ export default function TopWebDataApisPage() {
         {rest.map((s) => (
           <p key={s}>{s}</p>
         ))}
+        <V2Notice />
       </PageIntro>
       <div className="max-w-prose pb-8">
         <p className="pb-2 text-xs text-muted-foreground">Paragraphs below are marked by where their facts come from:</p>
@@ -168,7 +169,7 @@ export default function TopWebDataApisPage() {
 
       <Section title="Seven jobs a web data API can do">
         <ScrollHint />
-        <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Kinds of web data API: what you send, what you get, when to use it and whether scrapingbench measures it</caption>
             <thead className="text-xs text-muted-foreground">
@@ -205,7 +206,7 @@ export default function TopWebDataApisPage() {
 
       <Section title="The ten at a glance" note="numbered for reference, not ranked">
         <ScrollHint />
-        <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Ten web data APIs: the jobs each fits, whether it was tested and its free allowance</caption>
             <thead className="text-xs text-muted-foreground">

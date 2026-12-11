@@ -24,6 +24,13 @@ const field = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("text-set"), name: z.string(), items: strings }),
   z.object({ kind: z.literal("none"), name: z.string() }),
+  z.object({
+    kind: z.literal("identifier"),
+    name: z.string(),
+    accept: z.tuple([z.string()], z.string()),
+    caseRule: z.enum(["sensitive", "insensitive", "spdx"]),
+    forms: strings,
+  }),
 ]);
 export const taskSchema: z.ZodType<Task> = z
   .object({
@@ -122,6 +129,8 @@ export const outcomeSchema: z.ZodType<ToolOutcome> = z.discriminatedUnion(
       status: z.number().nullable(),
       ms: z.number().nonnegative(),
       billing,
+      providerStatus: z.number().nullable().optional(),
+      billingRefusal: z.boolean().optional(),
     }),
   ],
 );

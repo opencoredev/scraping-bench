@@ -1,8 +1,10 @@
 import { cheapest, comparisons, costText, detectedGap, doneText, listText, pairVerdict, providerById, rankedRuns, runOn, timeText, trackById } from "@/lib/catalog";
 import type { Run, TrackId } from "@/lib/catalog";
 import { formatPct, results } from "@/lib/results";
+import { DRIFT, MISSES, RAW_VS_AGENT, RENDERING, SCOPE, STRUCTURE, TUNED_V21 } from "@/lib/scope";
 import { ZERO_API_CHARGE } from "@/lib/notes";
-import { COST_PATH, MODEL, NOISE_PATH, NOT_TESTED, REPO, RESULTS_JSON_RAW, parallelNote } from "@/lib/site";
+import { COST_PATH, MODEL, NOISE_PATH, NOT_TESTED, REPO, RESULTS_JSON_RAW, V2_WHEN, V3_DAY, V3_NAME, V3_SUMMARY } from "@/lib/site";
+import { V3_PATH, v3 } from "@/lib/v3";
 
 /** Some answers describe the v1 run only (Spider and workers.dev, free plans, cold test sites). See lib/notes.ts. */
 const V1 = results.campaignVersion === 1;
@@ -62,7 +64,7 @@ function bestOn(trackId: TrackId, question: string, extra: (runs: Run[]) => stri
   const runs = rankedRuns(track);
   const cheap = cheapest(track);
   const answer = [
-    `On ${track.tasks} ${track.label.toLowerCase()} tasks with the same model and limits, tasks done were: ${scoresText(runs)}.`,
+    `In ${V2_WHEN}, on ${track.tasks} ${track.label.toLowerCase()} tasks with the same model and limits, tasks done were: ${scoresText(runs)}.`,
     gapsText(trackId),
     ...extra(runs),
     cheap ? `${cheap.entry.label} cost the least per finished task, ${costText(cheap.agent)}.` : "",
@@ -88,7 +90,7 @@ function headToHead(): Faq[] {
   const verdicts = c.shared.flatMap((t) => {
     const a = runOn(c.a, t.id);
     const b = runOn(c.b, t.id);
-    return a && b ? [`On ${t.label.toLowerCase()}, ${c.a.label} finished ${formatPct(a.agent.rate)} and ${c.b.label} ${formatPct(b.agent.rate)}. ${pairVerdict(t, a, b)}`] : [];
+    return a && b ? [`On ${t.label.toLowerCase()} in ${V2_WHEN}, ${c.a.label} finished ${formatPct(a.agent.rate)} and ${c.b.label} ${formatPct(b.agent.rate)}. ${pairVerdict(t, a, b)}`] : [];
   });
   return [{ question: `Is ${c.a.label} or ${c.b.label} better for AI agents?`, answer: verdicts.join(" "), links: [{ href: `/compare/${c.slug}`, label: `${c.a.label} vs ${c.b.label}` }] }];
 }
@@ -107,7 +109,7 @@ export function cheapestFaq(): Faq {
   const caveat = zeroApiCaveat(cheap.flatMap(tiedOf));
   return {
     question: "Which web data API is cheapest per finished task?",
-    answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest on each track: ${parts.join("; ")}.${caveat ? ` ${caveat}` : ""}${V1 ? " Everything ran on free plans, so these are list-price equivalents, not invoices." : ""}`,
+    answer: `Cost per finished task counts all API and model spend, failures included, divided by tasks done. The cheapest on each track in ${V2_WHEN}: ${parts.join("; ")}.${caveat ? ` ${caveat}` : ""}${V1 ? " Everything ran on free plans, so these are list-price equivalents, not invoices." : ""}`,
     links: [
       { href: "/providers", label: "Every provider's cost" },
       { href: COST_PATH, label: "What cost per finished task means" },
@@ -125,11 +127,41 @@ function agentModelFaq(): Faq {
   });
   return {
     question: `Which web data API works best with ${MODEL} as the agent model?`,
-    answer: `Every task in this benchmark ran with ${MODEL} as the agent, so all of these results are ${MODEL} results. Each track's top tier with it (the leader, plus every provider whose gap to the leader was too small to rule out chance) was: ${parts.join("; ")}. No other agent model was tested, so the order may differ with another model.`,
+    answer: `Every task in this benchmark ran with ${MODEL} as the agent, so all of these results are ${MODEL} results. In ${V2_WHEN}, each track's top tier with it (the leader, plus every provider whose gap to the leader was too small to rule out chance) was: ${parts.join("; ")}. No other agent model was tested, so the order may differ with another model.`,
     links: [{ href: "/", label: "Results by track" }],
   };
 }
 
+/** "Typer's first H1 is "Development - Contributing", but the model answered "…"", for the misses where raw passed. */
+const titleMisses = MISSES.filter((m) => m.raw && m.got !== null)
+  .map((m) => `${m.site}'s first H1 is "${m.expected}", but ${MODEL} answered "${m.got}"`)
+  .join("; ");
+
+/** What v2 measures and where its numbers stop. See lib/scope.ts. */
+const scopeFaqs: readonly Faq[] = [
+  {
+    question: "What does v2 test, and what doesn't it?",
+    answer: `${SCOPE.tests} ${SCOPE.excludes} ${SCOPE.js}`,
+    links: [{ href: "/methodology#scope", label: "What v2 tests" }],
+  },
+  {
+    question: "Why can the answer be in a provider's response while the task still fails?",
+    answer: `${RAW_VS_AGENT} In String's v2 scrape rows, ${titleMisses}. Both passed the raw check and failed the task. ${STRUCTURE}`,
+    links: [{ href: "/methodology#raw-vs-agent", label: "Answer present, answer extracted" }],
+  },
+  {
+    question: "Can a provider be right and still be marked wrong?",
+    answer: `Yes, when the live page changed after the keys froze. ${DRIFT.text}`,
+    links: [{ href: "/methodology#drift", label: "Answer keys and the live web" }],
+  },
+  {
+    question: "Were providers tested with browser rendering or tuned settings?",
+    answer: `Not in the v2 scores. ${RENDERING} ${TUNED_V21}`,
+    links: [{ href: "/methodology#rendering", label: "Default settings" }, { href: "/v21", label: "v2.1 live campaign" }],
+  },
+];
+
+const ranOn = new Date(results.generatedAt).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /**
  * "Is Firecrawl free" and "does its rate limit skew the results". The pacing and the zero rate-limit failures come from
  * docs/PREREGISTRATION-v2.md and results/wb-v2-final/summary.json (rateLimitFailures), which results.json doesn't carry,
@@ -143,8 +175,8 @@ function firecrawlFreePlanFaq(): Faq[] {
     {
       question: "Is Firecrawl free, and did its free plan's rate limit affect these results?",
       answer: [
-        "Firecrawl has a free plan, and every Firecrawl result here ran on it, as every other provider's did on its own free plan.",
-        `On it, Firecrawl finished these tasks: ${listText(done)}.`,
+        "Firecrawl has a free plan, and every v2 Firecrawl result here ran on it, as every other provider's did on its own free plan.",
+        `On it, in ${V2_WHEN}, Firecrawl finished these tasks: ${listText(done)}.`,
         "Its requests went out one at a time with a fixed gap between them, set before the run, and time spent waiting counted against each task's deadline.",
         "The run counts rate-limit errors apart from retrieval errors, and its machine-readable report classifies none of Firecrawl's failures, on any track, as rate-limit errors. The pacing waits still counted against task deadlines, so an effect from the free plan can't be ruled out.",
         "In the earlier v1 run, Firecrawl's tuned scrape lane did hit the free plan's per-minute quota and got HTTP 429 errors; those rows measured free-plan throughput, not retrieval quality.",
@@ -176,7 +208,7 @@ function freeSearchFaq(): Faq[] {
     {
       question: "Is there a free web search API that works for an AI agent?",
       answer: [
-        `Every search API in this benchmark ran on its free plan, so these are free-plan results. On ${track.tasks} search tasks with ${MODEL} as the agent, ${listText(top.map((r) => r.entry.label))} finished the most, ${doneText(lead.agent)}.`,
+        `Every search API in this benchmark ran on its free plan, so these are free-plan results. In ${V2_WHEN}, on ${track.tasks} search tasks with ${MODEL} as the agent, ${listText(top.map((r) => r.entry.label))} finished the most, ${doneText(lead.agent)}.`,
         close.length > 0
           ? `${listText(close.map((r) => r.entry.label))} finished fewer, but by too little to rule out chance.`
           : `Every other search API finished fewer, by a gap big enough to rule out chance.`,
@@ -216,7 +248,7 @@ function crawlDocsFaq(): Faq[] {
       question: "Which crawl API is best for turning a whole docs site into JSON for an AI agent?",
       answer: [
         `Each of the ${track.tasks} crawl tasks asked ${MODEL} to use one crawl call and return, as JSON, every page URL in one documentation section with each page's HTML title. Each section's sitemap matches a breadth-first crawl of the site, so the answer key lists every page in it.`,
-        `Tasks done: ${scoresText(runs)}.`,
+        `Tasks done in ${V2_WHEN}: ${scoresText(runs)}.`,
         gapsText("crawl"),
         ...titleText,
         `Only ${listText(runs.map((r) => r.entry.label))} ran crawl, on ${track.tasks} tasks, so the intervals are wide. Crawl4AI and Apify weren't tested.`,
@@ -248,7 +280,7 @@ function crawlDifferenceFaq(crawl: NonNullable<ReturnType<typeof trackById>>, cr
       question: "How does a website crawler API differ from a scrape or map API?",
       answer: [
         "A scrape API fetches one page URL, a map API returns the list of URLs under a site or section, and a website crawler API walks a whole section from a starting URL and returns every page it finds.",
-        `In this benchmark, scrape tests ${scrape.tasks} single-page tasks across ${rankedRuns(scrape).length} providers, map tests ${map.tasks} URL-discovery tasks across ${rankedRuns(map).length} providers, and crawl tests ${crawl.tasks} documentation-section tasks across ${crawlRuns.length} providers (${listText(crawlRuns.map((r) => r.entry.label))}).`,
+        `In ${V2_WHEN}, scrape tested ${scrape.tasks} single-page tasks across ${rankedRuns(scrape).length} providers, map tested ${map.tasks} URL-discovery tasks across ${rankedRuns(map).length} providers, and crawl tested ${crawl.tasks} documentation-section tasks across ${crawlRuns.length} providers (${listText(crawlRuns.map((r) => r.entry.label))}).`,
         "Use scrape when the agent already has the page URL, map when it only needs the list of URLs under a section, and a website crawler API when it needs every page across an entire docs section from one crawl tool call (asynchronous APIs such as Firecrawl and Scrapfly submit a crawl job, then poll and paginate results behind the adapter).",
       ].join(" "),
       links: [
@@ -278,10 +310,10 @@ function searchProviderChoiceFaq(): Faq[] {
     {
       question: "Which search API should I give my AI agent: Linkup, Firecrawl or Tavily?",
       answer: [
-        `On ${track.tasks} search tasks with ${MODEL} as the agent, Linkup finished ${doneText(linkup.agent)} and Firecrawl finished ${doneText(firecrawl.agent)}. ${pairVerdict(track, linkup, firecrawl)}`,
+        `In ${V2_WHEN}, on ${track.tasks} search tasks with ${MODEL} as the agent, Linkup finished ${doneText(linkup.agent)} and Firecrawl finished ${doneText(firecrawl.agent)}. ${pairVerdict(track, linkup, firecrawl)}`,
         `Per finished task, Linkup cost ${costText(linkup.agent)} (${timeText(linkup.agent)} median time) and Firecrawl cost ${costText(firecrawl.agent)} (${timeText(firecrawl.agent)} median time). Cost counts API charges for the calls the agent's answers were replayed from plus the replay's model cost, over the core tasks, failed tasks included, divided by tasks done; a repeat of a call that had already succeeded in the same task isn't counted, and neither cost nor time has confidence intervals.`,
         noTool ? `With no search tool at all, ${MODEL} passed ${noTool.successes} of ${noTool.tasks} search tasks (${formatPct(noTool.rate)}).` : "",
-        "Tavily, Exa and Perplexity were not tested, so this benchmark has no numbers for them.",
+        "Tavily, Exa and Perplexity were not tested in v2, so this benchmark has no numbers for them.",
       ]
         .filter(Boolean)
         .join(" "),
@@ -301,7 +333,6 @@ export const TRACK_ONLY_FAQS: Partial<Record<TrackId, readonly Faq[]>> = {
   crawl: crawlDocsFaq(),
 };
 
-const ranOn =new Date(results.generatedAt).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export const notTestedFaq: Faq = {
   question: `Were ${NOT_TESTED} tested?`,
@@ -309,8 +340,11 @@ export const notTestedFaq: Faq = {
   links: [],
 };
 
+/** The scrape answer leads with v3.1, the latest scrape run, before the v2 figures. */
+const latestFirst = (f: Faq): Faq => ({ ...f, answer: `${V3_SUMMARY} ${f.answer}`, links: [{ href: V3_PATH, label: `${V3_NAME} scrape results` }, ...f.links] });
+
 export const faqs: readonly Faq[] = [
-  ...bestOn("scrape", "What is the best web scraping API for AI agents?", spiderNote),
+  ...bestOn("scrape", "What is the best web scraping API for AI agents?", spiderNote).map(latestFirst),
   ...bestOn("search", "What is the best search API for AI agents?", () => [`Exa, Tavily and Perplexity, which also sell search APIs, were not tested.`]),
   ...bestOn("crawl", "Which API is best for crawling a website?", (runs) => [`Crawl has only ${runs[0]?.agent.tasks ?? 0} tasks, so its intervals are wide.`]),
   ...bestOn("map", "Which API is best for listing every URL on a site?", () => (V1 ? ["Map tasks ran mostly on a site built fresh for this run, so they test cold sites that no provider had indexed."] : [])),
@@ -328,12 +362,8 @@ export const faqs: readonly Faq[] = [
       },
       ]
     : []),
+  ...(V1 ? [] : scopeFaqs),
   notTestedFaq,
-  {
-    question: "Why isn't Parallel in the results?",
-    answer: parallelNote(results),
-    links: [],
-  },
   {
     question: "How are the tasks graded?",
     answer: `Every task is pass or fail, and a script decides it. ${MODEL} uses the provider as its only tool and answers in JSON; the script compares every field with an answer key and passes the task only if every field matches, the run stayed inside its limits and nothing errored. No model grades anything.`,
@@ -355,7 +385,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     question: "When was this run, and can I reuse the data?",
-    answer: `The results are from run ${results.runId} on ${ranOn}, all from one server${V1 ? " on free plans" : ""}. Tasks, grader, harness and every result row are MIT licensed on GitHub at ${REPO}.${V1 ? "" : " results.json holds the published benchmark results, and rows.jsonl holds one graded row per provider and task."} This benchmark is unrelated to ScrapeBench, a legal-compliance dataset on Hugging Face.`,
+    answer: `The ${V3_NAME} scrape results are from run ${v3.runId} on ${V3_DAY}. The v2 results, on every track, are from run ${results.runId} on ${ranOn}, all from one server${V1 ? " on free plans" : ""}. Tasks, grader, harness and every result row are MIT licensed on GitHub at ${REPO}.${V1 ? "" : " results.json holds the published benchmark results, and rows.jsonl holds one graded row per provider and task."} This benchmark is unrelated to ScrapeBench, a legal-compliance dataset on Hugging Face.`,
     links: [
       { href: REPO, label: "GitHub" },
       { href: RESULTS_JSON_RAW, label: "results.json" },

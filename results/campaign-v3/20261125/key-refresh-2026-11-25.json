@@ -1,0 +1,452 @@
+{
+  "campaign": "20261125",
+  "day": "2026-11-25",
+  "tasks": 60,
+  "fetched": 60,
+  "drifted": 13,
+  "rows": [
+    {
+      "taskId": "shopify/lockly.com/lockly-secure-pro-latch-latest-version",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:48.926Z",
+      "drift": []
+    },
+    {
+      "taskId": "shopify/stylo.pk/black-casual-softy-for-women-cl5689",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:49.056Z",
+      "drift": []
+    },
+    {
+      "taskId": "shopify/littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:49.180Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/mstdn.business/117586866871946367",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:49.759Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/mastodonapp.uk/117586913187067572",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:50.303Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/opalstack.social/117586459617245006",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:50.668Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/rail.chat/117580685300573101",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:51.139Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/nerdculture.de/117586711114078421",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:51.952Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/silversword.online/117583278541173446",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:52.401Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/wargamers.social/117586861089018250",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:52.606Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/theblower.au/117586603876468697",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:53.377Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/infosec.exchange/117586958861059725",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:53.612Z",
+      "drift": [
+        {
+          "field": "display-name",
+          "frozen": "nyan",
+          "live": "nyan (Head of AI transformation at CyberCrime Ltd.)"
+        }
+      ]
+    },
+    {
+      "taskId": "mastodon/nfld.me/117583711324117989",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:53.784Z",
+      "drift": []
+    },
+    {
+      "taskId": "mastodon/mastodon.la/117586844244409252",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:54.280Z",
+      "drift": []
+    },
+    {
+      "taskId": "appstore/1010311475",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:54.532Z",
+      "drift": []
+    },
+    {
+      "taskId": "appstore/1375031369",
+      "kind": "ok",
+      "at": "2026-11-25T06:09:57.299Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "5.56.0",
+          "live": "5.57"
+        }
+      ]
+    },
+    {
+      "taskId": "appstore/6830004679",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:00.454Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "26.45.1",
+          "live": "26.46.4"
+        },
+        {
+          "field": "seller",
+          "frozen": "seokyong kim",
+          "live": "Trappist"
+        }
+      ]
+    },
+    {
+      "taskId": "appstore/650684932",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:03.324Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "7.4.0",
+          "live": "7.5.0"
+        }
+      ]
+    },
+    {
+      "taskId": "appstore/333903271",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:06.308Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "12.42",
+          "live": "12.46"
+        }
+      ]
+    },
+    {
+      "taskId": "steam/5428760",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:06.522Z",
+      "drift": []
+    },
+    {
+      "taskId": "steam/3415530",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:08.443Z",
+      "drift": []
+    },
+    {
+      "taskId": "steam/4492500",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:10.596Z",
+      "drift": []
+    },
+    {
+      "taskId": "steam/5472780",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:12.446Z",
+      "drift": []
+    },
+    {
+      "taskId": "steam/5496620",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:14.432Z",
+      "drift": []
+    },
+    {
+      "taskId": "steam/4767740",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:16.444Z",
+      "drift": []
+    },
+    {
+      "taskId": "github/team-spotube/spotube",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:18.032Z",
+      "drift": [
+        {
+          "field": "release",
+          "frozen": "v6.0.0-beta.0",
+          "live": "v6.0.0"
+        }
+      ]
+    },
+    {
+      "taskId": "github/Egonex-AI/Understand-Anything",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:20.186Z",
+      "drift": [
+        {
+          "field": "release",
+          "frozen": "v2.9.0",
+          "live": "v2.9.8"
+        }
+      ]
+    },
+    {
+      "taskId": "github/huginn/huginn",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:22.415Z",
+      "drift": [
+        {
+          "field": "release",
+          "frozen": "v2026.11.09",
+          "live": "v2026.11.19"
+        }
+      ]
+    },
+    {
+      "taskId": "github/ocrmypdf/OCRmyPDF",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:24.589Z",
+      "drift": [
+        {
+          "field": "release",
+          "frozen": "v17.14.0",
+          "live": "v17.14.2"
+        }
+      ]
+    },
+    {
+      "taskId": "github/google/leveldb",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:26.840Z",
+      "drift": []
+    },
+    {
+      "taskId": "github/chartjs/Chart.js",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:29.060Z",
+      "drift": [
+        {
+          "field": "release",
+          "frozen": "v4.6.1",
+          "live": "v4.6.2"
+        }
+      ]
+    },
+    {
+      "taskId": "hn/50423342",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:29.267Z",
+      "drift": []
+    },
+    {
+      "taskId": "hn/50422069",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:30.221Z",
+      "drift": []
+    },
+    {
+      "taskId": "hn/50404599",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:31.420Z",
+      "drift": []
+    },
+    {
+      "taskId": "hn/50405678",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:32.432Z",
+      "drift": []
+    },
+    {
+      "taskId": "hn/50417144",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:33.524Z",
+      "drift": []
+    },
+    {
+      "taskId": "hn/50420265",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:34.628Z",
+      "drift": []
+    },
+    {
+      "taskId": "crates/hermit-abi",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:34.834Z",
+      "drift": []
+    },
+    {
+      "taskId": "crates/rand_core",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:35.872Z",
+      "drift": []
+    },
+    {
+      "taskId": "crates/pin-utils",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:36.968Z",
+      "drift": []
+    },
+    {
+      "taskId": "crates/textwrap",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:38.072Z",
+      "drift": []
+    },
+    {
+      "taskId": "crates/nix",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:39.204Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "0.31.3",
+          "live": "0.32.0"
+        }
+      ]
+    },
+    {
+      "taskId": "npm/typescript-eslint",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:39.324Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "8.72.1",
+          "live": "8.74.0"
+        }
+      ]
+    },
+    {
+      "taskId": "npm/inquirer",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:40.340Z",
+      "drift": [
+        {
+          "field": "version",
+          "frozen": "14.2.5",
+          "live": "14.3.1"
+        }
+      ]
+    },
+    {
+      "taskId": "npm/quote-js-string",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:41.423Z",
+      "drift": []
+    },
+    {
+      "taskId": "npm/is-identifier",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:42.618Z",
+      "drift": []
+    },
+    {
+      "taskId": "npm/@hey-api/codegen-core",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:43.884Z",
+      "drift": []
+    },
+    {
+      "taskId": "npm/reserved-identifiers",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:44.725Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:44.928Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:45.936Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:47.035Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:48.135Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:49.237Z",
+      "drift": []
+    },
+    {
+      "taskId": "bluesky/did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:50.335Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:51.487Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/BAAI/bge-base-en-v1.5",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:53.682Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3.6-35B-A3B",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:55.884Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/jonatasgrosman/wav2vec2-large-xlsr-53-russian",
+      "kind": "ok",
+      "at": "2026-11-25T06:10:58.083Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/Qwen/Qwen3-4B-Instruct-2507",
+      "kind": "ok",
+      "at": "2026-11-25T06:11:00.286Z",
+      "drift": []
+    },
+    {
+      "taskId": "huggingface/HuggingFaceTB/SmolLM2-135M",
+      "kind": "ok",
+      "at": "2026-11-25T06:11:02.484Z",
+      "drift": []
+    }
+  ]
+}

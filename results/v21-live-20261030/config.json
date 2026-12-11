@@ -1,0 +1,217 @@
+{
+  "campaignId": "v21-live-20261030",
+  "manifestSha256": "a37970efaaeb7a51c4997602534a67ade1705015362b48bf5b22be658d779a76",
+  "model": "claude-haiku-5-5",
+  "timeoutMs": 60000,
+  "maxConcurrentProviders": 4,
+  "capUsd": {
+    "providers": 8,
+    "model": 8,
+    "total": 16
+  },
+  "env": {
+    "WEB_BENCH_JINA_TOKEN_BUDGET": "15000"
+  },
+  "providers": [
+    {
+      "kind": "run",
+      "id": "string",
+      "maxCallUsd": 0.006,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "none",
+        "note": "Free credits; String exposes no balance API. Per-call cost read from x-billed-request-type at Starter rates."
+      }
+    },
+    {
+      "kind": "run",
+      "id": "firecrawl",
+      "maxCallUsd": 0.025,
+      "capUsd": 2.5,
+      "paceMs": 7000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 137,
+        "floor": 23.15,
+        "worstPerCall": {
+          "default": 5,
+          "tuned": 5
+        },
+        "usdPerUnit": 0.005
+      }
+    },
+    {
+      "kind": "run",
+      "id": "contextdev",
+      "maxCallUsd": 0.011,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 61805,
+        "floor": 3158.55,
+        "worstPerCall": {
+          "default": 5,
+          "tuned": 5
+        },
+        "usdPerUnit": 0.0022
+      }
+    },
+    {
+      "kind": "run",
+      "id": "tinyfish",
+      "maxCallUsd": 0.001,
+      "capUsd": 0.2,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "requests",
+        "start": 998,
+        "floor": 50
+      }
+    },
+    {
+      "kind": "run",
+      "id": "spider",
+      "maxCallUsd": 0.02,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 2315.561566,
+        "floor": 121.44526625,
+        "worstPerCall": {
+          "default": 200,
+          "tuned": 200
+        },
+        "usdPerUnit": 0.0001
+      }
+    },
+    {
+      "kind": "run",
+      "id": "linkup",
+      "maxCallUsd": 0.005,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "usd",
+        "start": 15.921,
+        "floor": 0.9452,
+        "worstPerCall": {
+          "default": 0.005,
+          "tuned": 0.005
+        },
+        "usdPerUnit": 1
+      }
+    },
+    {
+      "kind": "run",
+      "id": "scrapfly",
+      "maxCallUsd": 0.0009,
+      "capUsd": 0.1,
+      "paceMs": 1000,
+      "order": "default-first",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 104,
+        "floor": 15.45,
+        "worstPerCall": {
+          "default": 26,
+          "tuned": 31
+        },
+        "usdPerUnit": 0.00015
+      }
+    },
+    {
+      "kind": "run",
+      "id": "browserbase",
+      "maxCallUsd": 0.004,
+      "capUsd": 0.5,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "requests",
+        "start": 814,
+        "floor": 0
+      }
+    },
+    {
+      "kind": "run",
+      "id": "jina",
+      "maxCallUsd": 0.00075,
+      "capUsd": 0.1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "tokens",
+        "start": 672645,
+        "floor": 0,
+        "worstPerCall": {
+          "default": 15000,
+          "tuned": 15000
+        },
+        "usdPerUnit": 5e-08
+      }
+    },
+    {
+      "kind": "not-run",
+      "id": "you",
+      "reason": "The benchmark's owner stopped further You.com calls during the v2 campaign and has not re-authorized them. You.com also has no tuned scrape option."
+    }
+  ],
+  "declaredNotRun": [
+    {
+      "provider": "scrapfly",
+      "lane": "tuned",
+      "reason": "its wallet covered browser renders (render_js, about 6 credits each) for the five client-rendered pages only",
+      "taskIds": [
+        "live-amazon-pdp-js-good-parts",
+        "live-amazon-return-policy",
+        "live-homedepot-pdp-dcd771c2",
+        "live-homedepot-return-policy",
+        "live-lowes-pdp-dcd771c2",
+        "live-lowes-return-policy",
+        "live-walmart-pdp-lego-10698",
+        "live-walmart-return-policy",
+        "live-nordstrom-pdp-pegasus-42",
+        "live-nordstrom-return-policy",
+        "live-saks-pdp-le-creuset-10pc",
+        "live-saks-return-policy",
+        "live-gucci-pdp-baume",
+        "live-gucci-faq",
+        "live-api-pypi-pydantic-settings",
+        "live-api-npm-pnpm-latest",
+        "live-api-github-repo-node",
+        "live-api-github-missing-repo",
+        "live-api-crates-serde-1-0-200",
+        "live-api-openvsx-java-1-30-0",
+        "live-api-depsdev-react-18-3-1",
+        "live-md-typer-contributing",
+        "live-md-contextdev-retrieve-batch",
+        "live-md-fastapi-first-steps",
+        "live-md-pydantic-models",
+        "live-md-python-asyncio-task",
+        "live-md-django-urls",
+        "live-md-mdn-fetch-api",
+        "live-md-react-usestate",
+        "live-md-kubernetes-pods",
+        "live-md-vite-guide",
+        "live-drift-pypi-pydantic-settings",
+        "live-drift-npm-pnpm",
+        "live-drift-github-uv"
+      ]
+    }
+  ]
+}

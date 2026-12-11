@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { Byline, FaqJsonLd, FaqList, KindKey, KindLabel, OtherPosts, Prose, ScrollHint, SourceList } from "@/components/site/post";
 import { BENCHMARKS_POST as POST, BENCHMARKS_CHECKED, BLOG_PATH, blogPostingJsonLd, dateText, numberWord } from "@/lib/blog";
 import { listText, providers, tracks } from "@/lib/catalog";
@@ -8,7 +8,7 @@ import type { Source } from "@/lib/guides";
 import { clearedCount, gapCount } from "@/lib/noise";
 import { RUN_PUBLISHED } from "@/lib/routes";
 import { results } from "@/lib/results";
-import { MODEL, NOISE_PATH, NOT_TESTED, REPO, pageMetadata } from "@/lib/site";
+import { MODEL, NOISE_PATH, NOT_TESTED, REPO, V3_DAY, V3_NAME, pageMetadata } from "@/lib/site";
 
 const IMAGE = "/og/overview.png";
 
@@ -49,7 +49,7 @@ const BENCHMARKS: readonly Benchmark[] = [
     sample: `${taskText} tasks`,
     uncertainty: "Yes: a 95% interval for every score and for every gap to a track's leader, from a bootstrap that resamples whole sites",
     open: "Tasks, grader, harness and graded rows are public (MIT); the stored provider responses stay private",
-    latest: published ? `v2, published ${dateText(published)}` : "v2",
+    latest: `${V3_NAME} (scrape only), run ${V3_DAY}; v2${published ? `, published ${dateText(published)}` : ""}`,
   },
   {
     name: "TRACE",
@@ -208,6 +208,7 @@ export default function BenchmarksPostPage() {
             <strong className="font-medium text-foreground">Checked {checked}</strong> on each benchmark&apos;s own page. Results change, so follow the links for current numbers.
           </li>
         </ul>
+        <V2Notice />
       </PageIntro>
       <div className="max-w-prose pb-8">
         <p className="pb-2 text-xs text-muted-foreground">Paragraphs below are marked by where their facts come from:</p>
@@ -216,7 +217,7 @@ export default function BenchmarksPostPage() {
 
       <Section title="The benchmarks side by side" id="table">
         <ScrollHint />
-        <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[900px] text-left text-sm">
             <caption className="sr-only">Public web scraping and web search API benchmarks: who runs each, what counts as a pass, sample size, and whether it reports confidence intervals, checked {checked}</caption>
             <thead className="text-xs text-muted-foreground">
@@ -232,7 +233,7 @@ export default function BenchmarksPostPage() {
             <tbody>
               {BENCHMARKS.map((b) => (
                 <tr key={b.name} className="border-b border-border/60 align-top">
-                  <th scope="row" className="py-2.5 pr-4 font-medium">
+                  <th scope="row" className={`py-2.5 pr-4 font-medium ${isOwn(b) ? "text-brand" : ""}`}>
                     <a href={`#${slugOf(b.name)}`} className="hover:underline">
                       {b.name}
                     </a>
@@ -274,9 +275,9 @@ export default function BenchmarksPostPage() {
       </Section>
 
       <Section title="Each benchmark in detail">
-        <div className="border-t border-border/60">
+        <div className="grid gap-3 lg:grid-cols-2">
           {BENCHMARKS.map((b) => (
-            <section key={b.name} id={slugOf(b.name)} className="scroll-mt-6 border-b border-border/60 py-6">
+            <section key={b.name} id={slugOf(b.name)} className={`surface scroll-mt-6 p-4 sm:p-6 ${isOwn(b) ? "shadow-[inset_0_0_0_1px_var(--brand)]" : ""}`}>
               <h3 className="text-sm font-medium">
                 {b.url.startsWith("/") ? (
                   <TextLink href={b.url}>{b.name}</TextLink>
@@ -359,6 +360,11 @@ export default function BenchmarksPostPage() {
       </Section>
     </PageShell>
   );
+}
+
+/** The benchmark this site runs, marked in the accent as "you are here". */
+function isOwn(b: Benchmark): boolean {
+  return b.url.startsWith("/");
 }
 
 function slugOf(name: string): string {

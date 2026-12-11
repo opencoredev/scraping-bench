@@ -1,0 +1,172 @@
+{
+  "probe": "rendering",
+  "campaign": "20261130a",
+  "tasks": 16,
+  "eligible": 16,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "calls": 16,
+      "ok": 16,
+      "pass": 4,
+      "passRate": 0.25,
+      "errors": {},
+      "p50Ms": 1368.6995809999935,
+      "p95Ms": 1698.2866029999996,
+      "usdPer1k": 2.2,
+      "costBasis": "reported",
+      "families": {
+        "js": {
+          "pass": 0,
+          "total": 4
+        },
+        "lazy": {
+          "pass": 0,
+          "total": 4
+        },
+        "iframe": {
+          "pass": 0,
+          "total": 4
+        },
+        "shadow": {
+          "pass": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "calls": 16,
+      "ok": 16,
+      "pass": 0,
+      "passRate": 0,
+      "errors": {},
+      "p50Ms": 318.4573440000022,
+      "p95Ms": 541.0626410000259,
+      "usdPer1k": 0.3,
+      "costBasis": "reported",
+      "families": {
+        "js": {
+          "pass": 0,
+          "total": 4
+        },
+        "lazy": {
+          "pass": 0,
+          "total": 4
+        },
+        "iframe": {
+          "pass": 0,
+          "total": 4
+        },
+        "shadow": {
+          "pass": 0,
+          "total": 4
+        }
+      }
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "calls": 16,
+      "ok": 16,
+      "pass": 8,
+      "passRate": 0.5,
+      "errors": {},
+      "p50Ms": 927.3305509999918,
+      "p95Ms": 2312.003439,
+      "usdPer1k": 5,
+      "costBasis": "list-price",
+      "families": {
+        "js": {
+          "pass": 0,
+          "total": 4
+        },
+        "lazy": {
+          "pass": 4,
+          "total": 4
+        },
+        "iframe": {
+          "pass": 0,
+          "total": 4
+        },
+        "shadow": {
+          "pass": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "provider": "tinyfish",
+      "status": "ranked",
+      "calls": 16,
+      "ok": 15,
+      "pass": 4,
+      "passRate": 0.25,
+      "errors": {
+        "timeout": 1
+      },
+      "p50Ms": 1491.477377999996,
+      "p95Ms": 11567.938681,
+      "usdPer1k": 0.10000000000000003,
+      "costBasis": "list-price",
+      "families": {
+        "js": {
+          "pass": 0,
+          "total": 4
+        },
+        "lazy": {
+          "pass": 0,
+          "total": 4
+        },
+        "iframe": {
+          "pass": 4,
+          "total": 4
+        },
+        "shadow": {
+          "pass": 0,
+          "total": 4
+        }
+      }
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "calls": 16,
+      "ok": 16,
+      "pass": 0,
+      "passRate": 0,
+      "errors": {},
+      "p50Ms": 443.1780399999989,
+      "p95Ms": 760.8655220000073,
+      "usdPer1k": 1.0000000000000004,
+      "costBasis": "list-price",
+      "families": {
+        "js": {
+          "pass": 0,
+          "total": 4
+        },
+        "lazy": {
+          "pass": 0,
+          "total": 4
+        },
+        "iframe": {
+          "pass": 0,
+          "total": 4
+        },
+        "shadow": {
+          "pass": 0,
+          "total": 4
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+  ]
+}

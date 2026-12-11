@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, JsonLd, PageIntro, PageShell, Section, TextLink, V2Notice } from "@/components/site/chrome";
 import { Byline, FaqJsonLd, FaqList, KindKey, KindLabel, OtherPosts, Prose, ScrollHint, SourceList } from "@/components/site/post";
 import { BENCHMARKS_POST, BENCHMARK_GUIDE_POST as POST, BLOG_PATH, blogPostingJsonLd } from "@/lib/blog";
 import { listText, tracks } from "@/lib/catalog";
@@ -94,6 +94,7 @@ export default function BenchmarkGuidePage() {
           paired interval before you say one API is better.
         </p>
         <p>Below are the seven steps, a worksheet for writing one task, and what each step looked like in scrapingbench v2.</p>
+        <V2Notice />
       </PageIntro>
       <div className="max-w-prose pb-8">
         <p className="pb-2 text-xs text-muted-foreground">Paragraphs below are marked by where their facts come from:</p>
@@ -102,7 +103,7 @@ export default function BenchmarkGuidePage() {
 
       <Section title="The seven steps">
         <ScrollHint />
-        <div className="relative -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <div className="surface relative overflow-x-auto px-4 py-2 sm:px-6">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Seven steps for benchmarking a web scraping API, and what scrapingbench v2 did for each</caption>
             <thead className="text-xs text-muted-foreground">

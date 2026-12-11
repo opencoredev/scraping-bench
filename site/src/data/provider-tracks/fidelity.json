@@ -1,0 +1,230 @@
+{
+  "probe": "fidelity",
+  "campaign": "20261130a",
+  "tasks": 21,
+  "eligible": 21,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 18,
+      "passRate": 0.8571428571428571,
+      "errors": {},
+      "p50Ms": 1105.277258999995,
+      "p95Ms": 1459.7780150000035,
+      "usdPer1k": 2.2,
+      "costBasis": "reported",
+      "families": {
+        "docs": {
+          "pass": 3,
+          "total": 3
+        },
+        "product-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "links": {
+          "pass": 3,
+          "total": 3
+        },
+        "boilerplate": {
+          "pass": 0,
+          "total": 3
+        },
+        "deep-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "accents": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 18,
+      "passRate": 0.8571428571428571,
+      "errors": {},
+      "p50Ms": 314.7105850000007,
+      "p95Ms": 406.8775870000245,
+      "usdPer1k": 0.3,
+      "costBasis": "reported",
+      "families": {
+        "docs": {
+          "pass": 3,
+          "total": 3
+        },
+        "product-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "links": {
+          "pass": 3,
+          "total": 3
+        },
+        "boilerplate": {
+          "pass": 0,
+          "total": 3
+        },
+        "deep-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "accents": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 21,
+      "passRate": 1,
+      "errors": {},
+      "p50Ms": 578.2710239999869,
+      "p95Ms": 966.6995960000204,
+      "usdPer1k": 5.000000000000001,
+      "costBasis": "list-price",
+      "families": {
+        "docs": {
+          "pass": 3,
+          "total": 3
+        },
+        "product-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "links": {
+          "pass": 3,
+          "total": 3
+        },
+        "boilerplate": {
+          "pass": 3,
+          "total": 3
+        },
+        "deep-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "accents": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "tinyfish",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 15,
+      "passRate": 0.7142857142857143,
+      "errors": {},
+      "p50Ms": 1052.984490999981,
+      "p95Ms": 3452.3263929999994,
+      "usdPer1k": 0.10000000000000002,
+      "costBasis": "list-price",
+      "families": {
+        "docs": {
+          "pass": 3,
+          "total": 3
+        },
+        "product-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "pricing-table": {
+          "pass": 3,
+          "total": 3
+        },
+        "links": {
+          "pass": 0,
+          "total": 3
+        },
+        "boilerplate": {
+          "pass": 0,
+          "total": 3
+        },
+        "deep-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "accents": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "calls": 21,
+      "ok": 21,
+      "pass": 12,
+      "passRate": 0.5714285714285714,
+      "errors": {},
+      "p50Ms": 449.0043089999963,
+      "p95Ms": 723.2164520000006,
+      "usdPer1k": 1.0000000000000004,
+      "costBasis": "list-price",
+      "families": {
+        "docs": {
+          "pass": 3,
+          "total": 3
+        },
+        "product-table": {
+          "pass": 0,
+          "total": 3
+        },
+        "pricing-table": {
+          "pass": 0,
+          "total": 3
+        },
+        "links": {
+          "pass": 3,
+          "total": 3
+        },
+        "boilerplate": {
+          "pass": 0,
+          "total": 3
+        },
+        "deep-page": {
+          "pass": 3,
+          "total": 3
+        },
+        "accents": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    }
+  ]
+}

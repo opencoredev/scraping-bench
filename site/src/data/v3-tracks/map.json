@@ -1,0 +1,146 @@
+{
+  "profile": "v3-tracks",
+  "track": "map",
+  "campaign": "20261128d",
+  "runId": "wb-v3t-map-20261128d-core",
+  "frozenTasks": 15,
+  "eligibleTasks": 15,
+  "scoredTasks": 15,
+  "sharedTasks": 15,
+  "agentRunsDropped": 0,
+  "agentSharedRuns": 45,
+  "excludedWindows": [],
+  "keyDriftSinceFreeze": 0,
+  "controls": {
+    "noTool": 0,
+    "correctPage": 1,
+    "dropped": 0
+  },
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "not ranked",
+      "note": "stopped by billing-refusal (HTTP 429) at map/docs-marimo-io-guides-configuration",
+      "tasks": 6,
+      "raw": {
+        "successes": 1,
+        "rate": 0.16666666666666666
+      },
+      "rawShared": {
+        "successes": 1,
+        "tasks": 6,
+        "rate": 0.16666666666666666
+      },
+      "agentShared": 0.6111111111111112,
+      "agent": {
+        "perSeed": [
+          0.5,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "mean": 0.611111111111111,
+        "min": 0.5,
+        "max": 0.6666666666666666
+      },
+      "latencyMs": {
+        "p50": 1566.2821049999984,
+        "p95": 3221.2005939999945
+      },
+      "errorRate": 0.3333333333333333,
+      "spendUsd": 0.022,
+      "ledgerUsd": 0.022000000000000002,
+      "unrecordedUsd": 0,
+      "credits": 5,
+      "calls": 6,
+      "usdPerSolvedRawTask": 0.022
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "note": null,
+      "tasks": 15,
+      "raw": {
+        "successes": 11,
+        "rate": 0.7333333333333333
+      },
+      "rawShared": {
+        "successes": 11,
+        "tasks": 15,
+        "rate": 0.7333333333333333
+      },
+      "agentShared": 0.8888888888888888,
+      "agent": {
+        "perSeed": [
+          0.8666666666666667,
+          0.9333333333333333,
+          0.8666666666666667
+        ],
+        "mean": 0.888888888888889,
+        "min": 0.8666666666666667,
+        "max": 0.9333333333333333
+      },
+      "latencyMs": {
+        "p50": 3782.561411999981,
+        "p95": 5927.378
+      },
+      "errorRate": 0,
+      "spendUsd": 0.03875000000000001,
+      "ledgerUsd": 1.8000000000000007,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 15,
+      "usdPerSolvedRawTask": 0.0035227272727272733
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "note": null,
+      "tasks": 15,
+      "raw": {
+        "successes": 2,
+        "rate": 0.13333333333333333
+      },
+      "rawShared": {
+        "successes": 2,
+        "tasks": 15,
+        "rate": 0.13333333333333333
+      },
+      "agentShared": 0.8444444444444444,
+      "agent": {
+        "perSeed": [
+          0.8,
+          0.9333333333333333,
+          0.8
+        ],
+        "mean": 0.8444444444444444,
+        "min": 0.8,
+        "max": 0.9333333333333333
+      },
+      "latencyMs": {
+        "p50": 5891.840400999994,
+        "p95": 7724.220645000001
+      },
+      "errorRate": 0,
+      "spendUsd": 0.075,
+      "ledgerUsd": 0.075,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 15,
+      "usdPerSolvedRawTask": 0.0375
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "linkup",
+      "reason": "no map endpoint"
+    },
+    {
+      "provider": "tinyfish",
+      "reason": "no map endpoint"
+    },
+    {
+      "provider": "browserbase",
+      "reason": "no map endpoint"
+    }
+  ]
+}

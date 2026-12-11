@@ -1,0 +1,212 @@
+{
+  "profile": "v3-tracks",
+  "track": "search",
+  "campaign": "20261128d",
+  "runId": "wb-v3t-search-20261128d-core",
+  "frozenTasks": 48,
+  "eligibleTasks": 39,
+  "scoredTasks": 39,
+  "sharedTasks": 39,
+  "agentRunsDropped": 0,
+  "agentSharedRuns": 117,
+  "excludedWindows": [],
+  "keyDriftSinceFreeze": 0,
+  "controls": {
+    "noTool": 0,
+    "correctPage": 0.8297872340425532,
+    "dropped": 9
+  },
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "note": null,
+      "tasks": 39,
+      "raw": {
+        "successes": 1,
+        "rate": 0.02564102564102564
+      },
+      "rawShared": {
+        "successes": 1,
+        "tasks": 39,
+        "rate": 0.02564102564102564
+      },
+      "agentShared": 0.17094017094017094,
+      "agent": {
+        "perSeed": [
+          0.3076923076923077,
+          0.10256410256410256,
+          0.10256410256410256
+        ],
+        "mean": 0.17094017094017092,
+        "min": 0.10256410256410256,
+        "max": 0.3076923076923077
+      },
+      "latencyMs": {
+        "p50": 2055.4865430000063,
+        "p95": 4326.648797000002
+      },
+      "errorRate": 0,
+      "spendUsd": 0.1716,
+      "ledgerUsd": 0.1716,
+      "unrecordedUsd": 0,
+      "credits": 78,
+      "calls": 78,
+      "usdPerSolvedRawTask": 0.1716
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "note": null,
+      "tasks": 39,
+      "raw": {
+        "successes": 0,
+        "rate": 0
+      },
+      "rawShared": {
+        "successes": 0,
+        "tasks": 39,
+        "rate": 0
+      },
+      "agentShared": 0.042735042735042736,
+      "agent": {
+        "perSeed": [
+          0.07692307692307693,
+          0.02564102564102564,
+          0.02564102564102564
+        ],
+        "mean": 0.04273504273504273,
+        "min": 0.02564102564102564,
+        "max": 0.07692307692307693
+      },
+      "latencyMs": {
+        "p50": 14015.330677000107,
+        "p95": 18777.92989499995
+      },
+      "errorRate": 0,
+      "spendUsd": 0.11700000000000008,
+      "ledgerUsd": 0.11700000000000008,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 78,
+      "usdPerSolvedRawTask": null
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "note": null,
+      "tasks": 39,
+      "raw": {
+        "successes": 3,
+        "rate": 0.07692307692307693
+      },
+      "rawShared": {
+        "successes": 3,
+        "tasks": 39,
+        "rate": 0.07692307692307693
+      },
+      "agentShared": 0.2222222222222222,
+      "agent": {
+        "perSeed": [
+          0.358974358974359,
+          0.1794871794871795,
+          0.1282051282051282
+        ],
+        "mean": 0.2222222222222222,
+        "min": 0.1282051282051282,
+        "max": 0.358974358974359
+      },
+      "latencyMs": {
+        "p50": 3134.886592999799,
+        "p95": 5909.954222999979
+      },
+      "errorRate": 0,
+      "spendUsd": 0.7600000000000005,
+      "ledgerUsd": 0.7600000000000005,
+      "unrecordedUsd": 0,
+      "credits": 152,
+      "calls": 76,
+      "usdPerSolvedRawTask": 0.25333333333333347
+    },
+    {
+      "provider": "tinyfish",
+      "status": "ranked",
+      "note": null,
+      "tasks": 39,
+      "raw": {
+        "successes": 4,
+        "rate": 0.10256410256410256
+      },
+      "rawShared": {
+        "successes": 4,
+        "tasks": 39,
+        "rate": 0.10256410256410256
+      },
+      "agentShared": 0.3247863247863248,
+      "agent": {
+        "perSeed": [
+          0.5384615384615384,
+          0.23076923076923078,
+          0.20512820512820512
+        ],
+        "mean": 0.32478632478632474,
+        "min": 0.20512820512820512,
+        "max": 0.5384615384615384
+      },
+      "latencyMs": {
+        "p50": 2020.3783939999994,
+        "p95": 4524.159487000201
+      },
+      "errorRate": 0,
+      "spendUsd": 0,
+      "ledgerUsd": 0.007400000000000006,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 74,
+      "usdPerSolvedRawTask": 0
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "note": null,
+      "tasks": 39,
+      "raw": {
+        "successes": 19,
+        "rate": 0.48717948717948717
+      },
+      "rawShared": {
+        "successes": 19,
+        "tasks": 39,
+        "rate": 0.48717948717948717
+      },
+      "agentShared": 0.5128205128205128,
+      "agent": {
+        "perSeed": [
+          0.5384615384615384,
+          0.5128205128205128,
+          0.48717948717948717
+        ],
+        "mean": 0.5128205128205128,
+        "min": 0.48717948717948717,
+        "max": 0.5384615384615384
+      },
+      "latencyMs": {
+        "p50": 1647.5981670001056,
+        "p95": 1964.1686559999362
+      },
+      "errorRate": 0,
+      "spendUsd": 0.29000000000000015,
+      "ledgerUsd": 0.29000000000000015,
+      "unrecordedUsd": 0,
+      "credits": null,
+      "calls": 58,
+      "usdPerSolvedRawTask": 0.01526315789473685
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free Search quota can't be read and paid plans bill Search overage, so free credit can't be guaranteed"
+    }
+  ]
+}

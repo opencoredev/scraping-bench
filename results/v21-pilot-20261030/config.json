@@ -1,0 +1,175 @@
+{
+  "campaignId": "v21-pilot-20261030",
+  "manifestSha256": "cb43746e26cf77b9ca7c20435bb4cc2ac7e554aa2ae7ccc960d8eb198da8e1e4",
+  "model": "claude-haiku-5-5",
+  "timeoutMs": 60000,
+  "maxConcurrentProviders": 4,
+  "capUsd": {
+    "providers": 8,
+    "model": 8,
+    "total": 16
+  },
+  "env": {
+    "WEB_BENCH_JINA_TOKEN_BUDGET": "15000"
+  },
+  "providers": [
+    {
+      "kind": "run",
+      "id": "string",
+      "maxCallUsd": 0.006,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "none",
+        "note": "Free credits; String exposes no balance API. Per-call cost read from x-billed-request-type at Starter rates."
+      }
+    },
+    {
+      "kind": "run",
+      "id": "firecrawl",
+      "maxCallUsd": 0.025,
+      "capUsd": 2.5,
+      "paceMs": 7000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 139,
+        "floor": 23.15,
+        "worstPerCall": {
+          "default": 5,
+          "tuned": 5
+        },
+        "usdPerUnit": 0.005
+      }
+    },
+    {
+      "kind": "run",
+      "id": "contextdev",
+      "maxCallUsd": 0.011,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 61808,
+        "floor": 3158.55,
+        "worstPerCall": {
+          "default": 5,
+          "tuned": 5
+        },
+        "usdPerUnit": 0.0022
+      }
+    },
+    {
+      "kind": "run",
+      "id": "tinyfish",
+      "maxCallUsd": 0.001,
+      "capUsd": 0.2,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "requests",
+        "start": 1000,
+        "floor": 50
+      }
+    },
+    {
+      "kind": "run",
+      "id": "spider",
+      "maxCallUsd": 0.02,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 2315.858234,
+        "floor": 121.44526625,
+        "worstPerCall": {
+          "default": 200,
+          "tuned": 200
+        },
+        "usdPerUnit": 0.0001
+      }
+    },
+    {
+      "kind": "run",
+      "id": "linkup",
+      "maxCallUsd": 0.005,
+      "capUsd": 1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "usd",
+        "start": 15.927,
+        "floor": 0.9452,
+        "worstPerCall": {
+          "default": 0.005,
+          "tuned": 0.005
+        },
+        "usdPerUnit": 1
+      }
+    },
+    {
+      "kind": "run",
+      "id": "scrapfly",
+      "maxCallUsd": 0.0009,
+      "capUsd": 0.1,
+      "paceMs": 1000,
+      "order": "default-first",
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 105,
+        "floor": 15.45,
+        "worstPerCall": {
+          "default": 1,
+          "tuned": 6
+        },
+        "usdPerUnit": 0.00015
+      }
+    },
+    {
+      "kind": "run",
+      "id": "browserbase",
+      "maxCallUsd": 0.004,
+      "capUsd": 0.5,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "requests",
+        "start": 816,
+        "floor": 0
+      }
+    },
+    {
+      "kind": "run",
+      "id": "jina",
+      "maxCallUsd": 0.00075,
+      "capUsd": 0.1,
+      "paceMs": 1000,
+      "order": "interleave-lanes",
+      "wallet": {
+        "kind": "credits",
+        "unit": "tokens",
+        "start": 1423695,
+        "floor": 74755.95,
+        "worstPerCall": {
+          "default": 15000,
+          "tuned": 15000
+        },
+        "usdPerUnit": 5e-08
+      }
+    },
+    {
+      "kind": "not-run",
+      "id": "you",
+      "reason": "Leo cancelled further You.com calls during the v2 campaign (results/campaign-v2/FINAL-REPORT.md) and has not re-authorized them. You.com also has no tuned scrape option."
+    }
+  ],
+  "declaredNotRun": []
+}

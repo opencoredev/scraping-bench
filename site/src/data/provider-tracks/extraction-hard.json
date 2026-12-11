@@ -1,0 +1,177 @@
+{
+  "probe": "extraction-hard",
+  "campaign": "20261202b",
+  "tasks": 18,
+  "eligible": 18,
+  "excludedWindows": 0,
+  "providers": [
+    {
+      "provider": "contextdev",
+      "status": "ranked",
+      "calls": 18,
+      "ok": 17,
+      "pass": 14,
+      "passRate": 0.7777777777777778,
+      "errors": {
+        "network": 1
+      },
+      "p50Ms": 2890.602748999998,
+      "p95Ms": 22898.453506,
+      "usdPer1k": 12.833333333333336,
+      "costBasis": "reported+list-price",
+      "families": {
+        "messy-price": {
+          "pass": 3,
+          "total": 3
+        },
+        "messy-specs": {
+          "pass": 3,
+          "total": 3
+        },
+        "split-price": {
+          "pass": 0,
+          "total": 3
+        },
+        "split-columns": {
+          "pass": 2,
+          "total": 3
+        },
+        "units-convert": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-money": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "string",
+      "status": "ranked",
+      "calls": 18,
+      "ok": 18,
+      "pass": 16,
+      "passRate": 0.8888888888888888,
+      "errors": {},
+      "p50Ms": 1382.7109410000048,
+      "p95Ms": 3639.1326169999993,
+      "usdPer1k": 20.000000000000004,
+      "costBasis": "list-price",
+      "families": {
+        "messy-price": {
+          "pass": 3,
+          "total": 3
+        },
+        "messy-specs": {
+          "pass": 3,
+          "total": 3
+        },
+        "split-price": {
+          "pass": 3,
+          "total": 3
+        },
+        "split-columns": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-convert": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-money": {
+          "pass": 1,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "firecrawl",
+      "status": "ranked",
+      "calls": 18,
+      "ok": 18,
+      "pass": 10,
+      "passRate": 0.5555555555555556,
+      "errors": {},
+      "p50Ms": 1970.845110999995,
+      "p95Ms": 3228.46119,
+      "usdPer1k": 50.000000000000014,
+      "costBasis": "list-price",
+      "families": {
+        "messy-price": {
+          "pass": 2,
+          "total": 3
+        },
+        "messy-specs": {
+          "pass": 3,
+          "total": 3
+        },
+        "split-price": {
+          "pass": 0,
+          "total": 3
+        },
+        "split-columns": {
+          "pass": 0,
+          "total": 3
+        },
+        "units-convert": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-money": {
+          "pass": 2,
+          "total": 3
+        }
+      }
+    },
+    {
+      "provider": "linkup",
+      "status": "ranked",
+      "calls": 18,
+      "ok": 18,
+      "pass": 15,
+      "passRate": 0.8333333333333334,
+      "errors": {},
+      "p50Ms": 2420.9922430000006,
+      "p95Ms": 3900.412671,
+      "usdPer1k": 2.000000000000001,
+      "costBasis": "list-price",
+      "families": {
+        "messy-price": {
+          "pass": 3,
+          "total": 3
+        },
+        "messy-specs": {
+          "pass": 3,
+          "total": 3
+        },
+        "split-price": {
+          "pass": 0,
+          "total": 3
+        },
+        "split-columns": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-convert": {
+          "pass": 3,
+          "total": 3
+        },
+        "units-money": {
+          "pass": 3,
+          "total": 3
+        }
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "provider": "browserbase",
+      "reason": "its remaining free quota can't be read and paid plans bill overage, so free credit can't be guaranteed"
+    },
+    {
+      "provider": "tinyfish",
+      "reason": "it fills a schema only through its browsing agent, billed per agent step, which is a different product from a single extraction call"
+    }
+  ]
+}

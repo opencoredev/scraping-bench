@@ -1,0 +1,1328 @@
+{
+  "formatVersion": 1,
+  "campaignId": "v21-pilot-20261030",
+  "generatedAt": "2026-10-30T05:15:49.043Z",
+  "window": {
+    "firstCall": "2026-10-30T04:42:32.178Z",
+    "lastCall": "2026-10-30T04:42:39.208Z"
+  },
+  "inputs": {
+    "manifestSha256": "cb43746e26cf77b9ca7c20435bb4cc2ac7e554aa2ae7ccc960d8eb198da8e1e4",
+    "reportSha256": "945dc6ed076b4c04c7203522cd413e7ff68b7a91315c4c732bb6cac00bf30f04",
+    "model": "claude-haiku-5-5",
+    "timeoutMs": 60000,
+    "capUsd": {
+      "providers": 8,
+      "model": 8,
+      "total": 16
+    },
+    "env": {
+      "WEB_BENCH_JINA_TOKEN_BUDGET": "15000"
+    }
+  },
+  "coverage": {
+    "kind": "expected",
+    "expectedUnits": 17,
+    "submittedUnits": 17,
+    "missingUnits": 0
+  },
+  "excluded": 0,
+  "statusUnverified": 0,
+  "spend": {
+    "providersSettledUsd": 0.030413766800000002,
+    "providersUnresolvedUsd": 0,
+    "providerUncertainCalls": 0,
+    "modelUsd": 0,
+    "modelUnresolvedUsd": 0,
+    "modelAttempts": 0,
+    "modelFailedAttempts": 0,
+    "modelRepeatedUnits": 0,
+    "truncatedEvidence": 0,
+    "unresolvedUnits": [],
+    "modelBasis": "list-price estimate (Haiku 5.5 $1/$5 per M tokens); the calls went through the local subscription proxy"
+  },
+  "corrections": [],
+  "declaredNotRun": [],
+  "providers": [
+    {
+      "id": "string",
+      "name": "String",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "mainContentOnly": true,
+          "executeJS": true,
+          "waitUntil": "networkidle"
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "requested",
+          "knob": "executeJS"
+        },
+        "settle": {
+          "kind": "network-idle",
+          "capMs": null
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.0018,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "none",
+        "note": "Free credits; String exposes no balance API. Per-call cost read from x-billed-request-type at Starter rates."
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 652.949875,
+        "p90": 1222.0938239999998,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 647.9886819999999,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "provider-reported:http": 1,
+        "provider-reported:browser": 1
+      }
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "maxAge": 0,
+          "waitFor": 3000
+        },
+        "restatedDefaults": {
+          "onlyMainContent": true
+        },
+        "js": {
+          "kind": "not-offered",
+          "note": "The docs name no browser switch and do not say when a browser is used; waitFor adds wait time on top of Firecrawl's smart-wait."
+        },
+        "settle": {
+          "kind": "delay",
+          "ms": 3000
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.01,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 139,
+        "floor": 23.15,
+        "used": 2
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 407.72900799999996,
+        "p90": 3717.4381790000007,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 400.764819,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "contextdev",
+      "name": "Context.dev",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "maxAgeMs": 0,
+          "sharedParams.mainContentOnly": true
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "not-offered",
+          "note": "Fresh fetch and main-content filter only."
+        },
+        "settle": {
+          "kind": "provider-default"
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.0044,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 61808,
+        "floor": 3158.55,
+        "used": 2
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 643.018302,
+        "p90": 1109.559129,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 632.386406,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "tinyfish",
+      "name": "TinyFish Fetch/Search",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "ttl": 0
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "not-offered",
+          "note": "Cache bypass only."
+        },
+        "settle": {
+          "kind": "provider-default"
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "requests",
+        "unit": "requests",
+        "start": 1000,
+        "floor": 50,
+        "used": 2
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 344.48543900000004,
+        "p90": 903.709257,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 341.8489259999999,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "request": "browser",
+          "readability": true,
+          "cache": false,
+          "wait_for.idle_network.timeout.secs": 3,
+          "wait_for.idle_network.timeout.nanos": 0
+        },
+        "restatedDefaults": {
+          "filter_output_main_only": true
+        },
+        "js": {
+          "kind": "requested",
+          "knob": "request: browser"
+        },
+        "settle": {
+          "kind": "network-idle",
+          "capMs": 3000
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.00002966679999999542,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 2315.858234,
+        "floor": 121.44526625,
+        "used": 0.2966679999999542
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 2092.999258,
+        "p90": 3670.000914,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 158.57580700000017,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "linkup",
+      "name": "Linkup",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "renderJs": true
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "requested",
+          "knob": "renderJs"
+        },
+        "settle": {
+          "kind": "provider-default"
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.006,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "usd",
+        "start": 15.927,
+        "floor": 0.9452,
+        "used": 0.006
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 359.28222400000004,
+        "p90": 418.47135100000014,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 357.0540369999999,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "scrapfly",
+      "name": "Scrapfly",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "query:format": "markdown:only_content",
+          "query:render_js": true,
+          "query:rendering_wait": 3000
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "requested",
+          "knob": "render_js"
+        },
+        "settle": {
+          "kind": "delay",
+          "ms": 3000
+        }
+      },
+      "calls": 1,
+      "ok": 1,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.00015,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "credits",
+        "start": 105,
+        "floor": 15.45,
+        "used": 1
+      },
+      "latencyMs": {
+        "n": 1,
+        "p50": 2365.1251250000005,
+        "p90": 2365.1251250000005,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 1,
+        "of": 1,
+        "p50": 2360.564724,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 1
+      }
+    },
+    {
+      "id": "browserbase",
+      "name": "Browserbase Fetch/Search",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "allowRedirects": true
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "not-offered",
+          "note": "Fetch API follows redirects; no browser session."
+        },
+        "settle": {
+          "kind": "provider-default"
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.008,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "requests",
+        "unit": "requests",
+        "start": 816,
+        "floor": 0,
+        "used": 2
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 308.9619190000003,
+        "p90": 526.780432,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 206.49096399999962,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "jina",
+      "name": "Jina Reader/Search",
+      "status": "run",
+      "tuned": {
+        "kind": "tuned",
+        "knobs": {
+          "header:X-No-Cache": "true",
+          "header:X-Engine": "browser",
+          "header:X-Respond-Timing": "network-idle",
+          "header:X-Timeout": "20"
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "requested",
+          "knob": "X-Engine: browser"
+        },
+        "settle": {
+          "kind": "network-idle",
+          "capMs": 20000
+        }
+      },
+      "calls": 2,
+      "ok": 2,
+      "errors": {},
+      "skipped": 0,
+      "billedUsd": 0.000034099999999999995,
+      "uncertainCalls": 0,
+      "wallet": {
+        "kind": "credits",
+        "unit": "tokens",
+        "start": 1423695,
+        "floor": 74755.95,
+        "used": 682
+      },
+      "latencyMs": {
+        "n": 2,
+        "p50": 526.89642,
+        "p90": 947.4217719999997,
+        "denominator": "successful calls only (errors and timeouts listed separately)"
+      },
+      "ttfbMs": {
+        "n": 2,
+        "of": 2,
+        "p50": 523.6357360000002,
+        "definition": "time from request to the first non-empty chunk of the provider response body, only when the unit made exactly one scrape request; header arrival is recorded separately in the ledger"
+      },
+      "executionPath": {
+        "unknown": 2
+      }
+    },
+    {
+      "id": "you",
+      "name": "You.com",
+      "status": "not-run",
+      "reason": "Leo cancelled further You.com calls during the v2 campaign (results/campaign-v2/FINAL-REPORT.md) and has not re-authorized them. You.com also has no tuned scrape option."
+    }
+  ],
+  "tracks": [
+    {
+      "kind": "hardened",
+      "label": "Protected retail pages",
+      "success": "every site-specific content check holds, no challenge signature, landed on the requested or a known-moved URL",
+      "tasks": 0,
+      "cells": [],
+      "views": [],
+      "paired": [],
+      "perTask": [],
+      "frozenRule": []
+    },
+    {
+      "kind": "rendered-field",
+      "label": "Client-rendered public pages",
+      "success": "raw: an accepted value is in the returned body; agent: Haiku returns an accepted value",
+      "tasks": 0,
+      "cells": [],
+      "views": [],
+      "paired": [],
+      "perTask": [],
+      "frozenRule": []
+    },
+    {
+      "kind": "api-fetch",
+      "label": "Direct JSON endpoints",
+      "success": "body parses as strict JSON and every typed field check holds",
+      "tasks": 0,
+      "cells": [],
+      "views": [],
+      "paired": [],
+      "perTask": [],
+      "frozenRule": []
+    },
+    {
+      "kind": "markdown-structure",
+      "label": "Docs H1 structure",
+      "success": "raw: the first Markdown H1 is the page H1; agent: Haiku returns the page H1 exactly",
+      "tasks": 1,
+      "cells": [
+        {
+          "provider": "string",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 1,
+          "rate": 1,
+          "ci": [
+            0.20654931179180275,
+            1
+          ],
+          "verdicts": {
+            "pass": 1
+          }
+        },
+        {
+          "provider": "string",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 1,
+          "rate": 1,
+          "ci": [
+            0.20654931179180275,
+            1
+          ],
+          "verdicts": {
+            "pass": 1
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "firecrawl",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "contextdev",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "contextdev",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "tinyfish",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "tinyfish",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "spider",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "spider",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "linkup",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "linkup",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "scrapfly",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "browserbase",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "browserbase",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "jina",
+          "lane": "default",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        },
+        {
+          "provider": "jina",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "complete": true,
+          "missing": 0,
+          "lenientPass": 0,
+          "n": 1,
+          "pass": 0,
+          "rate": 0,
+          "ci": [
+            0,
+            0.7934506882081973
+          ],
+          "verdicts": {
+            "fail": 1
+          }
+        }
+      ],
+      "views": [
+        {
+          "lane": "default",
+          "evaluation": "raw",
+          "incomplete": [],
+          "ranked": [
+            {
+              "provider": "string",
+              "position": 1,
+              "pass": 1,
+              "n": 1,
+              "rate": 1,
+              "ci": [
+                0.20654931179180275,
+                1
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "browserbase",
+              "position": 2,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "contextdev",
+              "position": 3,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "firecrawl",
+              "position": 4,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "jina",
+              "position": 5,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "linkup",
+              "position": 6,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "scrapfly",
+              "position": 7,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "spider",
+              "position": 8,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "tinyfish",
+              "position": 9,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            }
+          ]
+        },
+        {
+          "lane": "tuned",
+          "evaluation": "raw",
+          "incomplete": [],
+          "ranked": [
+            {
+              "provider": "string",
+              "position": 1,
+              "pass": 1,
+              "n": 1,
+              "rate": 1,
+              "ci": [
+                0.20654931179180275,
+                1
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "browserbase",
+              "position": 2,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "contextdev",
+              "position": 3,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "firecrawl",
+              "position": 4,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "jina",
+              "position": 5,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "linkup",
+              "position": 6,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "spider",
+              "position": 7,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            },
+            {
+              "provider": "tinyfish",
+              "position": 8,
+              "pass": 0,
+              "n": 1,
+              "rate": 0,
+              "ci": [
+                0,
+                0.7934506882081973
+              ],
+              "tiedWithLeader": true
+            }
+          ]
+        }
+      ],
+      "paired": [
+        {
+          "provider": "string",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 1,
+          "bothFail": 0,
+          "incomplete": 0
+        },
+        {
+          "provider": "firecrawl",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "contextdev",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "tinyfish",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "spider",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "linkup",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "scrapfly",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 0,
+          "incomplete": 1
+        },
+        {
+          "provider": "browserbase",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        },
+        {
+          "provider": "jina",
+          "evaluation": "raw",
+          "recovered": 0,
+          "lost": 0,
+          "bothPass": 0,
+          "bothFail": 1,
+          "incomplete": 0
+        }
+      ],
+      "perTask": [
+        {
+          "taskId": "pilot-example-com",
+          "provider": "string",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "pass",
+          "success": true,
+          "note": ""
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "string",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "pass",
+          "success": true,
+          "note": ""
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "firecrawl",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "firecrawl",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "contextdev",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "contextdev",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "tinyfish",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "tinyfish",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "spider",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "spider",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "linkup",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "linkup",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "scrapfly",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "browserbase",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "browserbase",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "jina",
+          "lane": "default",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        },
+        {
+          "taskId": "pilot-example-com",
+          "provider": "jina",
+          "lane": "tuned",
+          "evaluation": "raw",
+          "verdict": "fail",
+          "success": false,
+          "note": "markdown-h1"
+        }
+      ],
+      "frozenRule": []
+    },
+    {
+      "kind": "drift",
+      "label": "Live registry versions",
+      "success": "raw: the key version appears; agent: Haiku returns it (a newer release published before the call also counts)",
+      "tasks": 0,
+      "cells": [],
+      "views": [],
+      "paired": [],
+      "perTask": [],
+      "frozenRule": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pilot-example-com",
+      "kind": "markdown-structure",
+      "site": "example.com",
+      "url": "https://example.com/",
+      "key": [
+        "Example Domain"
+      ],
+      "retailer": null
+    }
+  ]
+}

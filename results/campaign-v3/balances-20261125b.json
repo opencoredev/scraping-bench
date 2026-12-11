@@ -1,0 +1,47 @@
+{
+  "measuredAt": "2026-11-25T10:26:37.315Z",
+  "method": "free read-only balance endpoints on ms-a2 after campaign 20261125's core run; values only, no identifiers",
+  "firecrawl": {
+    "remainingCredits": 866,
+    "planCredits": 1000,
+    "billingPeriodEnd": "2026-12-02T20:57:09.486Z"
+  },
+  "linkup": {
+    "balanceUsd": 19.71
+  },
+  "tinyfish": {
+    "availableBalanceUsd": "3.6",
+    "fetchHobbyPerUrlUsd": "0"
+  },
+  "spider": {
+    "credits": "1133.126072"
+  },
+  "scrapfly": {
+    "plan": "FREE",
+    "scrape": {
+      "limit": 1000,
+      "remaining": 1000,
+      "current": 0
+    },
+    "periodEnd": "2026-12-17 04:00:03"
+  },
+  "jina": {
+    "totalBalanceTokens": 1222703,
+    "trialBalanceTokens": 1222703,
+    "regularBalanceTokens": 0
+  },
+  "browserbase": {
+    "browserMinutes": 0,
+    "proxyBytes": 0,
+    "note": "the usage endpoint reports browser minutes and proxy bytes only, not the Fetch quota"
+  },
+  "contextdev": {
+    "note": "not probed: the balance probe costs 1 credit"
+  },
+  "string": {
+    "note": "no balance API"
+  },
+  "you": {
+    "note": "no balance API"
+  }
+}

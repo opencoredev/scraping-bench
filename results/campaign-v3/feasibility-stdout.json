@@ -1,0 +1,60 @@
+{
+  "projection": [
+    {
+      "label": "static",
+      "observed": {
+        "tasks": 46,
+        "operators": 5
+      },
+      "projected": {
+        "tasks": 26.3,
+        "operators": 5,
+        "stacks": [
+          "hn",
+          "bluesky",
+          "huggingface",
+          "steam",
+          "appstore"
+        ],
+        "largestOperatorShare": 0.304
+      },
+      "passesPerLabelRule": false
+    },
+    {
+      "label": "js",
+      "observed": {
+        "tasks": 48,
+        "operators": 16
+      },
+      "projected": {
+        "tasks": 34.9,
+        "operators": 17.9,
+        "stacks": [
+          "crates",
+          "bluesky",
+          "mastodon",
+          "github"
+        ],
+        "largestOperatorShare": 0.23
+      },
+      "passesPerLabelRule": true
+    },
+    {
+      "label": "protected",
+      "observed": {
+        "tasks": 3,
+        "operators": 1
+      },
+      "projected": {
+        "tasks": 1.7,
+        "operators": 1,
+        "stacks": [
+          "npm"
+        ],
+        "largestOperatorShare": 1
+      },
+      "passesPerLabelRule": false
+    }
+  ],
+  "failures": {}
+}

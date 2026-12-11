@@ -1,0 +1,275 @@
+steam #0 1675200: off-entity-page:redirected
+npm #0 jquery: fewer-than-3-visible
+mastodon #0 mastodon.hosnet.fr/116368160464870280: admitted:js
+huggingface #0 scragnog/MOSS-Music-8B-Instruct-GGUF: fewer-than-3-visible
+crates #0 portable-atomic: admitted:js
+npm #1 @inquirer/rawlist: fewer-than-3-visible
+steam #1 4863540: admitted:static
+mastodon #1 skastodon.com/117583231739831030: admitted:js
+huggingface #1 FacebookAI/xlm-roberta-base: admitted:static
+crates #1 rustls-pki-types: admitted:js
+npm #2 @webassemblyjs/ast: admitted:protected
+bluesky #0 did:plc:nvoscnaag4pi7lzm6vryxorp/3mtprscs7ss2j: admitted:js
+steam #2 2869560: admitted:static
+crates #2 textwrap: admitted:js
+bluesky #1 did:plc:txtpgqafbjqkunarvynp4cxk/3mzg5tvqfxk2r: admitted:static
+mastodon #2 rail.chat/117580685300573101: admitted:js
+huggingface #2 cross-encoder/ms-marco-MiniLM-L4-v2: admitted:static
+bluesky #2 did:plc:j476ec3cg5gnc7nnp36excaj/3mztslhuahc2o: admitted:js
+crates #3 nix: admitted:js
+npm #3 oxc-minify: reference-unavailable
+huggingface #3 BAAI/bge-base-en-v1.5: admitted:static
+mastodon #3 eupolicy.social/117586675609306385: admitted:js
+steam #3 5447060: admitted:static
+crates #4 pin-utils: admitted:js
+bluesky #3 did:plc:swxhxocirti6bb4lftze2ngo/3mzdzubn3n22k: admitted:static
+steam #4 4435490: off-entity-page:age-gate
+npm #4 redis-parser: fewer-than-3-visible
+appstore failed: frame https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/100/apps.json: HTTP 504
+huggingface #4 HuggingFaceTB/SmolLM2-135M: admitted:static
+bluesky #4 did:plc:wv6ml2iqv63o2d2ycs5lmnw3/3mykhfhecgs2d: admitted:js
+crates #5 serde_json: admitted:js
+mastodon #4 theblower.au/117586603876468697: admitted:js
+npm #5 @babel/parser: admitted:protected
+steam #5 5307520: admitted:static
+huggingface #5 Serveurperso/ACE-Step-1.5-GGUF: fewer-than-3-visible
+bluesky #5 did:plc:kck462ipzrvilv5hknlbdojm/3mzsrpaquk22r: admitted:js
+bluesky #6 did:plc:uixzinxgs72u4ileus5khdnw: no-key: no original post of at least 20 characters
+npm #6 rehype-recma: fewer-than-3-visible
+crates #6 allocator-api2: admitted:js
+mastodon #5 opalstack.social/117586459617245006: admitted:js
+huggingface #6 pnnbao-ump/VieNeu-TTS-v3-Turbo: fewer-than-3-visible
+steam #6 5496620: admitted:static
+npm #7 @hey-api/codegen-core: admitted:protected
+bluesky #7 did:plc:3ycfswwgjznmjfaqyacnbllx/3myxfqkaawk2y: admitted:static
+crates #7 num-integer: admitted:js
+mastodon #6 nfld.me/117583711324117989: admitted:js
+huggingface #7 cardiffnlp/twitter-roberta-base-sentiment-latest: admitted:static
+bluesky #8 did:plc:cvhduyk4ukre2drmboh2z3mi/3mzqvhccfgn2f: admitted:js
+crates #8 mio: admitted:js
+steam #7 4767740: admitted:static
+bluesky #9 did:plc:o4leanhr6doxmo5fgp7u7rsm/3mzv4ycf2rc2j: admitted:js
+huggingface #8 Qwen/Qwen3.5-9B: admitted:static
+npm #8 @inquirer/expand: reference-unavailable
+crates #9 hermit-abi: admitted:js
+mastodon #7 syzito.xyz/117585748858468265: admitted:js
+steam #8 5428760: admitted:static
+github #0 dair-ai/Prompt-Engineering-Guide: no-key: no latest release
+bluesky #10 did:plc:l4yylksnzcz4teqnpstmoiyb/3mzjd3i3cxs2a: admitted:static
+github #1 fastapi/fastapi: v2-overlap
+npm #9 quote-js-string: admitted:protected
+huggingface #9 ornith-ai/Ornith-1.5-9B-GGUF: admitted:static
+crates #10 anstream: admitted:js
+bluesky #11 did:plc:v74h7zv33a4536eiputffsup/3mzuwhqlkyk2l: admitted:js
+npm #10 @azure/core-lro: fewer-than-3-visible
+steam #9 5472780: admitted:static
+github #2 sxyazi/yazi: admitted:js
+crates #11 futures-core: admitted:js
+huggingface #10 lmstudio-community/Qwen3.8-27B-MLX-6bit: admitted:static
+github #3 trekhleb/javascript-algorithms: no-key: no latest release
+bluesky #12 did:plc:jaelqk2nnlzcgoymtnzuty4q/3mzqukl34dk2m: admitted:static
+npm #11 @inquirer/confirm: fewer-than-3-visible
+crates #12 rand_core: admitted:js
+steam #10 4864810: admitted:static
+github #4 animate-css/animate.css: admitted:js
+bluesky #13 did:plc:benpiigetkkqikooaeo7cx6n/3mzj2in4nuc2b: admitted:js
+huggingface #11 Qwen/Qwen3.6-35B-A3B: admitted:static
+mastodon #8 synapse.cafe: no-key: public local timeline unavailable or no eligible status
+mastodon #9 epsilon.social: no-key: public local timeline unavailable or no eligible status
+mastodon #10 mastodon.pub.solar: no-key: public local timeline unavailable or no eligible status
+crates #13 quote: admitted:js
+crates: quota-met, 14 admitted of 14 screened (14 walked)
+github #5 team-spotube/spotube: admitted:js
+steam #11 4145780: admitted:static
+bluesky #14 did:plc:kdey5d2e3w2zfzvfgghas4dg/3mzusnqoocs2o: admitted:js
+bluesky: quota-met, 14 admitted of 14 screened (15 walked)
+huggingface #12 jonatasgrosman/wav2vec2-large-xlsr-53-russian: admitted:static
+npm #12 tslib: reference-unavailable
+github #6 nestjs/nest: admitted:js
+hn #0 50414215: admitted:static
+mastodon #11 nerdculture.de/117586711114078421: admitted:js
+steam #12 5416650: admitted:static
+npm #13 fallow: fewer-than-3-visible
+huggingface #13 Snowflake/snowflake-arctic-embed-l-v2.0: admitted:static
+github #7 pathwaycom/serviette: admitted:js
+npm #14 html-minifier-terser: fewer-than-3-visible
+huggingface #14 autogluon/chronos-bolt-small: fewer-than-3-visible
+github #8 Egonex-AI/Understand-Anything: admitted:js
+mastodon #12 techtoots.com/117527377653186362: admitted:js
+steam #13 3415530: admitted:static
+mastodon #13 fairy.id: no-key: public local timeline unavailable or no eligible status
+npm #15 pe-library: fewer-than-3-visible
+huggingface #15 Qwen/Qwen3.8-Flash-Next: admitted:static
+github #9 anywhere-labs/dsh-desktop: admitted:js
+steam #14 4492500: admitted:static
+huggingface #16 Bingsu/adetailer: fewer-than-3-visible
+github #10 ocrmypdf/OCRmyPDF: admitted:js
+mastodon #14 wargamers.social/117586861089018250: admitted:js
+github #11 ryanhanwu/How-To-Ask-Questions-The-Smart-Way: no-key: no latest release
+mastodon #15 privacysafe.social: no-key: public local timeline unavailable or no eligible status
+steam #15 4611240: admitted:static
+steam: quota-met, 14 admitted of 16 screened (16 walked)
+npm #16 eslint-config-airbnb: reference-unavailable
+huggingface #17 baidu/Unlimited-OCR: admitted:static
+github #12 huginn/huginn: admitted:js
+npm #17 js-binary-schema-parser: fewer-than-3-visible
+mastodon #16 mastodonapp.uk/117586913187067572: admitted:js
+mastodon #17 mstdn.party: no-key: public local timeline unavailable or no eligible status
+huggingface #18 Qwen/Qwen3-4B-Instruct-2507: admitted:static
+huggingface: quota-met, 14 admitted of 19 screened (19 walked)
+npm #18 ext: fewer-than-3-visible
+github #13 chartjs/Chart.js: admitted:js
+mastodon #18 library.love/117584063419495257: reference-unavailable
+github #14 openai/codex: admitted:js
+npm #19 @oxlint/binding-linux-arm64-musl: fewer-than-3-visible
+github #15 chubin/cheat.sh: no-key: no latest release
+mastodon #19 silversword.online/117583278541173446: admitted:js
+npm #20 @trivago/prettier-plugin-sort-imports: fewer-than-3-visible
+github #16 google/leveldb: admitted:js
+github #17 JustVugg/colibri: admitted:js
+npm #21 @appium/logger: fewer-than-3-visible
+github #18 CompVis/stable-diffusion: no-key: no latest release
+mastodon #20 mstdn.business/117586866871946367: admitted:js
+github #19 pmndrs/zustand: admitted:js
+github: quota-met, 14 admitted of 14 screened (20 walked)
+mastodon #21 elekk.xyz/117586359355148116: admitted:js
+npm #22 @azure/abort-controller: reference-unavailable
+mastodon #22 defcon.social/117586760338583034: fewer-than-3-visible
+npm #23 oxc-parser: fewer-than-3-visible
+mastodon #23 phpc.social/117586896156139581: admitted:js
+npm #24 inquirer: admitted:protected
+npm #25 cluster-key-slot: fewer-than-3-visible
+mastodon #24 mindly.social/117586945953468224: admitted:js
+hn #1 50416263: admitted:static
+npm #26 typescript-eslint: admitted:protected
+npm #27 string.prototype.trimend: fewer-than-3-visible
+mastodon #25 mastodon.la/117586844244409252: admitted:js
+npm #28 reserved-identifiers: admitted:protected
+npm #29 unbox-primitive: fewer-than-3-visible
+mastodon #26 hachyderm.io/117586935861791852: admitted:js
+mastodon #27 woodworking.group/117456686715146581: fewer-than-3-visible
+npm #30 editions: reference-unavailable
+mastodon #28 infosec.exchange/117586958861059725: admitted:js
+mastodon #29 cwb.social: no-key: public local timeline unavailable or no eligible status
+npm #31 tesseract.js-core: fewer-than-3-visible
+npm #32 @lingui/message-utils: admitted:protected
+mastodon #30 mastodon.sdf.org/117586928834680823: admitted:js
+mastodon #31 babka.social: no-key: public local timeline unavailable or no eligible status
+npm #33 js-library-detector: fewer-than-3-visible
+mastodon #32 gamepad.club/117586906861378966: admitted:js
+npm #34 is-plain-object: reference-unavailable
+mastodon #33 katholisch.social/117586235276103646: admitted:js
+npm #35 gopd: fewer-than-3-visible
+mastodon #34 peoplemaking.games/117586888315639188: admitted:js
+npm #36 iterator.prototype: fewer-than-3-visible
+npm #37 is-expression: fewer-than-3-visible
+mastodon #35 paktodon.asia/117286315569644113: reference-unavailable
+mastodon #36 noc.social/117586919484646762: admitted:js
+mastodon #37 ioc.exchange: no-key: public local timeline unavailable or no eligible status
+npm #38 @inquirer/password: reference-unavailable
+hn #2 50422168: admitted:static
+npm #39 oxlint: fewer-than-3-visible
+mastodon #38 ani.work/117586666470655154: admitted:js
+mastodon: quota-met, 26 admitted of 30 screened (39 walked)
+npm #40 data-view-buffer: admitted:protected
+npm #41 @assistant-ui/react: fewer-than-3-visible
+npm #42 @inquirer/number: fewer-than-3-visible
+npm #43 fastestsmallesttextencoderdecoder: fewer-than-3-visible
+npm #44 recma-stringify: fewer-than-3-visible
+npm #45 @speed-highlight/core: reference-unavailable
+npm #46 @cantoo/pdf-lib: fewer-than-3-visible
+npm #47 @hey-api/openapi-ts: fewer-than-3-visible
+npm #48 magic-bytes.js: reference-unavailable
+npm #49 unist-util-position-from-estree: fewer-than-3-visible
+npm #50 babylon: fewer-than-3-visible
+npm #51 gradle-to-js: fewer-than-3-visible
+hn #3 50415498: no-js-probe-unavailable
+npm #52 natural-orderby: reference-unavailable
+npm #53 knip: fewer-than-3-visible
+npm #54 jsesc: fewer-than-3-visible
+npm #55 meriyah: fewer-than-3-visible
+npm #56 @oxlint/binding-linux-x64-gnu: fewer-than-3-visible
+npm #57 @inquirer/ansi: reference-unavailable
+npm #58 @appium/types: fewer-than-3-visible
+npm #59 is-identifier: admitted:protected
+npm: cap-reached, 10 admitted of 60 screened (60 walked)
+hn #4 50406064: no-js-probe-unavailable
+hn #5 50422069: admitted:static
+hn #6 50409833: reference-unavailable
+hn #7 50421644: admitted:static
+hn #8 50423371: no-key: item has no URL
+hn #9 50417248: reference-unavailable
+hn #10 50414427: admitted:static
+hn #11 50417144: admitted:static
+hn #12 50405678: admitted:static
+hn #13 50404599: admitted:static
+hn #14 50419645: admitted:static
+hn #15 50406490: reference-unavailable
+hn #16 50423342: admitted:static
+hn #17 50420265: admitted:static
+hn #18 50414021: admitted:static
+hn #19 50404622: reference-unavailable
+hn #20 50404428: admitted:static
+hn: quota-met, 14 admitted of 20 screened (21 walked)
+shopify #0 wyzecam.com/security-camera-kit-plus: fewer-than-3-visible
+shopify #1 barnesandnoble.com/9783656613732: reference-unavailable
+shopify #2 nanit.com/floor-stand: admitted:js
+shopify #3 wyze.com/security-camera-kit-plus: duplicate-operator
+shopify #4 mattel.com/mattel-brick-shop-hot-wheels-racer-series-1-performance-pack-building-set-jvm45-en-ca: fewer-than-3-visible
+shopify #5 august.com/august-smarter-hosting-bundle: fewer-than-3-visible
+shopify #6 comfrt.com/signature-fit-sweatpants-pre-order: fewer-than-3-visible
+shopify #7 ecoflow.com/400w-portable-solar-panel-bundle: reference-unavailable
+shopify #8 linksys.com: no-key: store has no products
+shopify #9 daisonet.com/4980299069192: fewer-than-3-visible
+shopify #10 chiikawamarket.jp/4570189213189: admitted:static
+shopify #11 mova-tech.com/e50-ultra-robot-vacuum: fewer-than-3-visible
+shopify #12 discoverpilgrim.com/french-red-vine-supermelt-cleansing-balm-1: fewer-than-3-visible
+shopify #13 nishatlinen.com/nl26-12-off-white: fewer-than-3-visible
+shopify #14 zellbury.com/kurta-trouser-gpw242757: fewer-than-3-visible
+shopify #15 saya.pk/unstitched-printed-lawn-3-piece-wuns-8116: fewer-than-3-visible
+shopify #16 botslab.com/g980h-3-camera-dash-cam-eu-bundle-cpl-filter-type-c-hardwire-kit: fewer-than-3-visible
+shopify #17 limelight.pk/r194801-fre-091: admitted:static
+shopify #18 harpercollins.com/honey-girl-morgan-rogers: fewer-than-3-visible
+shopify #19 fashionnova.com/show-me-proof-quarter-knit-sweater-polo-fncolorname-green: fewer-than-3-visible
+shopify #20 shelly.cloud/shelly-pro-2cb-c32a: fewer-than-3-visible
+shopify #21 threadless.com/mulopops-id-rather-be-a-pig-than-a-fasicst-mens-t-shirt-classic: reference-unavailable
+shopify #22 myfonts.com/xbold-it-novel-serif-text-1257996: fewer-than-3-visible
+shopify #23 indigo.ca/kombidampfer-kochbuch-mit-den-leckersten-alltagsrezepten-fur-einfaches-dampfgaren-perfekte-garpunkte-und-mehr-genuss-inkl-niedertemperaturgaren-bao-buns-apfelchips-chutneys-uvm: fewer-than-3-visible
+shopify #24 aosulife.com/solarcam-system-pro-video-doorbell-ultra: fewer-than-3-visible
+shopify #25 ezlo.com/zigbee-water-leakage-detector-smart-home-water-flood-sensor-work-with-tuya-zigbee-gateway-support-smart-life-app: fewer-than-3-visible
+shopify #26 nixplay.com/nixplay-10-inch-touch-screen-photo-frame: fewer-than-3-visible
+shopify #27 worldofbooks.com/detective-davenport-tempus-fugit-1888-book-kalel-abellium-9798233912771: fewer-than-3-visible
+shopify #28 blurams.com: no-key: key fetch failed: HTTP 429 from https://blurams.com/products/indoor-ai-security-value-pack.json
+shopify #29 kunasystems.com/kuna-camera-wall-plate: fewer-than-3-visible
+shopify #30 jbhifi.com.au/apple-iphone-17-256gb-white-refurbished-as-new-2: fewer-than-3-visible
+shopify #31 native-instruments.com/softstruck: fewer-than-3-visible
+shopify #32 nanoleaf.me/sense-plus-wireless-switch-with-skylight-3pk-bundle: fewer-than-3-visible
+shopify #33 avm.de/fritz-box-7630-20003147: fewer-than-3-visible
+shopify #34 bodybuilding.com/elev8-creamy-rice-salted-caramel: admitted:static
+shopify #35 brilliant.tech/fru-gangbox-4g-white-120v-copy: reference-unavailable
+shopify #36 lockly.com/lockly-secure-pro-latch-latest-version: admitted:static
+shopify #37 aloyoga.com/m5303r-conquer-max-performance-jogger-regular-anthracite: fewer-than-3-visible
+shopify #38 junaidjamshed.com/sky-blue-semi-formal-kameez-shalwar-jjksa90634: fewer-than-3-visible
+shopify #39 boat-lifestyle.com/boat-aavante-prime-x: fewer-than-3-visible
+shopify #40 society6.com/western-brown-cowhide-faux-fur-pattern_yoga-mat: fewer-than-3-visible
+shopify #41 patou.com/large-belt-denim-trousers-riviera-sky-blue: fewer-than-3-visible
+shopify #42 xtool.com/material-bone-shaped-k5-crystal-necklace-2pcs: fewer-than-3-visible
+shopify #43 uaudio.com/apollo-x16: fewer-than-3-visible
+shopify #44 gymshark.com/gymshark-apex-tank-sleeveless-tops-grey-aw26: fewer-than-3-visible
+shopify #45 qikify.com/add-charge-to-options: fewer-than-3-visible
+shopify #46 decathlon.net/forclaz-mt100-easyfit-backpacking-60-liter-backpack-womens-309808: fewer-than-3-visible
+shopify #47 pepstores.com/wild-berry-linen-spray-room-freshener-mist-sku-eqj66: fewer-than-3-visible
+shopify #48 sensibo.com/sensibo-air-bundle: fewer-than-3-visible
+shopify #49 nzxt.com/kraken-plus-280: fewer-than-3-visible
+shopify #50 stylo.pk/black-casual-softy-for-women-cl5689: admitted:js
+shopify #51 deodap.in/smiley-cartoon-stampers-for-kids-paper-crafts-and-rewards-10-pc-set: admitted:static
+shopify #52 libas.in/libas-art-orange-floral-embroidered-stone-work-georgette-saree-1106390pa: fewer-than-3-visible
+shopify #53 jockey.in/super-combed-mercerized-cotton-woven-checkered-boxer-shorts-with-side-pocket-balsam-green-monument-pack-of-2-1223: fewer-than-3-visible
+shopify #54 biggerpockets.com/start-with-strategy: fewer-than-3-visible
+shopify #55 dream2000.com/best-aqua-water-dispenser-3-taps-with-storage-cabinet-ylrx5-2-93l-black-copy: fewer-than-3-visible
+shopify #56 ethnc.com: no-key: store has no products
+shopify #57 stanley1913.com/aerolight-transit-bottle-16-oz-0-47-l-bts: admitted:static
+shopify #58 littleboxindia.com/cropped-faux-leather-collared-jacket-with-puff-sleeves-in-classic-black: admitted:js
+shopify #59 outfitters.com.pk/f0555-508: fewer-than-3-visible
+shopify: list-exhausted, 9 admitted of 56 screened (60 walked)
+exit 0

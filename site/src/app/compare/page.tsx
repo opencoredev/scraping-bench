@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, PageIntro, PageShell, TextLink } from "@/components/site/chrome";
+import { Breadcrumbs, PageIntro, PageShell, TextLink, V2Notice } from "@/components/site/chrome";
 import { ALTERNATIVES_PATH, CONTEXT_DEV_ALTERNATIVES_PATH, JINA_ALTERNATIVES_PATH } from "@/lib/alternatives";
 import { comparisons, listText, runOn } from "@/lib/catalog";
 import { formatPct } from "@/lib/results";
-import { pageMetadata } from "@/lib/site";
+import { V2_WHEN, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web data API comparisons: head-to-head results",
-  description: `${comparisons.length} head-to-head comparisons of web data APIs for AI agents, such as ${listText(comparisons.slice(0, 3).map((c) => `${c.a.label} vs ${c.b.label}`))}, on the tracks both ran.`,
+  description: `${comparisons.length} head-to-head comparisons of web data APIs for AI agents, such as ${listText(comparisons.slice(0, 3).map((c) => `${c.a.label} vs ${c.b.label}`))}, on the tracks both ran in ${V2_WHEN}.`,
   path: "/compare",
 });
 
@@ -17,7 +17,8 @@ export default function CompareIndex() {
     <PageShell>
       <Breadcrumbs trail={[{ name: "Compare", path: "/compare" }]} />
       <PageIntro title="Head-to-head comparisons">
-        <p>Pairs that ran at least one track together. Each page puts both on the same tasks and says whether the gap between them is one the data supports.</p>
+        <p>Pairs that ran at least one track together in v2. Each page puts both on the same tasks and says whether the gap between them is one the data supports.</p>
+        <V2Notice />
         <p>
           Looking for a Firecrawl replacement? <TextLink href={ALTERNATIVES_PATH}>Firecrawl alternatives</TextLink> sets every tested provider against Firecrawl, track by track.{" "}
           <TextLink href={CONTEXT_DEV_ALTERNATIVES_PATH}>Context.dev alternatives</TextLink> and <TextLink href={JINA_ALTERNATIVES_PATH}>Jina Reader alternatives</TextLink> do the same for

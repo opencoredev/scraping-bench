@@ -10,7 +10,7 @@ const robotMethods = z.object({
   isAllowed: z.function({ input: [z.string(), z.string()], output: z.boolean().optional() }),
   getCrawlDelay: z.function({ input: [z.string()], output: z.number().optional() }),
 });
-function parseRobots(url: string, body: string): z.infer<typeof robotMethods> {
+export function parseRobots(url: string, body: string): z.infer<typeof robotMethods> {
   const instance = robotsFactory(url, body);
   if (typeof instance !== 'object' || instance === null || !('isAllowed' in instance) || typeof instance.isAllowed !== 'function' || !('getCrawlDelay' in instance) || typeof instance.getCrawlDelay !== 'function') throw new Error('Invalid robots-parser instance');
   // Bind before schema parsing so prototype methods retain their original receiver.
