@@ -32,6 +32,7 @@ export const seededOrder = <T>(seed: string, items: readonly T[], id: (t: T) => 
   [...items].sort((a, b) => (sha(seed + id(a)) < sha(seed + id(b)) ? -1 : 1));
 
 const lastByHost = new Map<string, number>();
+const pendingByHost = new Map<string, Promise<void>>();
 const minGapByHost = new Map<string, number>();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -53,14 +54,26 @@ export async function waitTurn(host: string, gapMs = 1100) {
 
 /** One request at a time per host, at least `gapMs` apart. */
 export async function politeFetch(url: string, init: { readonly ua?: string; readonly gapMs?: number; readonly accept?: string; readonly timeoutMs?: number; readonly redirect?: "follow" | "manual" } = {}) {
-  await waitTurn(new URL(url).host, init.gapMs ?? 1100);
-  const res = await fetch(url, {
-    headers: { "user-agent": init.ua ?? API_UA, accept: init.accept ?? "application/json" },
-    redirect: init.redirect ?? "follow",
-    signal: AbortSignal.timeout(init.timeoutMs ?? 20_000),
+  const host = new URL(url).host;
+  const previous = pendingByHost.get(host) ?? Promise.resolve();
+  const request = previous.then(async () => {
+    await waitTurn(host, init.gapMs ?? 1100);
+    const res = await fetch(url, {
+      headers: { "user-agent": init.ua ?? API_UA, accept: init.accept ?? "application/json" },
+      redirect: init.redirect ?? "follow",
+      signal: AbortSignal.timeout(init.timeoutMs ?? 20_000),
+    });
+    const body = await res.text();
+    return { status: res.status, headers: res.headers, body, finalUrl: res.url, at: new Date().toISOString() };
   });
-  const body = await res.text();
-  return { status: res.status, headers: res.headers, body, finalUrl: res.url, at: new Date().toISOString() };
+  // A failed request must release its successor without swallowing the caller's error.
+  const tail = request.then(() => {}, () => {});
+  pendingByHost.set(host, tail);
+  try {
+    return await request;
+  } finally {
+    if (pendingByHost.get(host) === tail) pendingByHost.delete(host);
+  }
 }
 
 type Evidence = { url: string; sha256: string; at: string };
