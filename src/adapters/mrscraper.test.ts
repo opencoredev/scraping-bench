@@ -32,6 +32,24 @@ test('Tuned lane always renders in a browser', async () => {
   assert.equal(new URL(String(request.mock.calls[0]?.arguments[0])).searchParams.get('browserRendering'), 'true');
 });
 
+const country = { kind: 'country', country: 'US' } as const;
+const providerDefault = { kind: 'provider-default' } as const;
+for (const [name, scrapeSettings, expected] of [
+  ['location', { location: country, cache: providerDefault }, { geoCode: 'us', maxAge: null }],
+  ['cache off', { location: providerDefault, cache: { kind: 'off' } }, { geoCode: null, maxAge: '0' }],
+  ['location and cache off', { location: country, cache: { kind: 'off' } }, { geoCode: 'us', maxAge: '0' }],
+] as const) {
+  test(`v3 ${name} maps to MrScraper query parameters`, async () => {
+    const request = respond(markdown('# Page', { token_usage: '2' }));
+    assert.ok(mrscraper.scrape);
+    await mrscraper.scrape({ url }, { ...ctx, scrapeSettings });
+    const params = new URL(String(request.mock.calls[0]?.arguments[0])).searchParams;
+    assert.equal(params.get('geoCode'), expected.geoCode);
+    assert.equal(params.get('maxAge'), expected.maxAge);
+    assert.equal(params.get('browserRendering'), null);
+  });
+}
+
 test('A provider 502 fails the call as http-5xx', async () => {
   respond(Response.json({ success: false, message: 'Something failed on our side.', data: null, error: 'internal' }, { status: 502 }));
   assert.ok(mrscraper.scrape);
