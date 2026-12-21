@@ -17,6 +17,7 @@ export const providerIdSchema = z.enum([
   "browserbase",
   "you",
   "string",
+  "mrscraper",
 ]);
 export const runProviderSchema = z.union([
   providerIdSchema,

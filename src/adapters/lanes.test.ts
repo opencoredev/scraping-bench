@@ -5,7 +5,7 @@ import { adapters } from './index.ts';
 import { scrapeLanes, TUNED_RENDER_WAIT_MS } from './lanes.ts';
 import { TRACK_LIMITS } from '../run/config.ts';
 
-const keys = ['STRING_API_KEY', 'FIRECRAWL_API_KEY', 'JINA_API_KEY', 'SPIDER_API_KEY', 'SCRAPFLY_API_KEY', 'LINKUP_API_KEY', 'CONTEXT_DEV_API_KEY', 'TINYFISH_API_KEY', 'EXA_API_KEY', 'TAVILY_API_KEY', 'PARALLEL_API_KEY', 'BROWSERBASE_API_KEY', 'BRIGHTDATA_API_KEY', 'BRIGHTDATA_UNLOCKER_ZONE', 'YDC_API_KEY'];
+const keys = ['STRING_API_KEY', 'FIRECRAWL_API_KEY', 'JINA_API_KEY', 'SPIDER_API_KEY', 'SCRAPFLY_API_KEY', 'LINKUP_API_KEY', 'CONTEXT_DEV_API_KEY', 'TINYFISH_API_KEY', 'EXA_API_KEY', 'TAVILY_API_KEY', 'PARALLEL_API_KEY', 'BROWSERBASE_API_KEY', 'BRIGHTDATA_API_KEY', 'BRIGHTDATA_UNLOCKER_ZONE', 'YDC_API_KEY', 'MRSCRAPER_API_TOKEN'];
 for (const key of keys) process.env[key] = `test-${key.toLowerCase()}`;
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -38,7 +38,7 @@ async function sent(provider: ProviderId, lane: Lane): Promise<{ calls: number; 
 }
 const lookup = (request: Sent, knob: string) => request[knob.startsWith('header:') ? knob.toLowerCase() : knob];
 
-const tunedProviders = ['string', 'firecrawl', 'jina', 'spider', 'scrapfly', 'linkup', 'contextdev', 'tinyfish', 'exa', 'tavily', 'parallel', 'browserbase'] as const satisfies readonly ProviderId[];
+const tunedProviders = ['string', 'firecrawl', 'jina', 'spider', 'scrapfly', 'linkup', 'contextdev', 'tinyfish', 'exa', 'tavily', 'parallel', 'browserbase', 'mrscraper'] as const satisfies readonly ProviderId[];
 test('every provider with tuned scrape knobs is serialization-tested', () => {
   assert.deepEqual(Object.entries(scrapeLanes).filter(([, l]) => l.kind === 'tuned').map(([id]) => id).sort(), [...tunedProviders].sort());
 });
@@ -61,7 +61,7 @@ for (const provider of tunedProviders) {
 
 test('browser rendering is requested where the provider documents a switch', () => {
   const requested = Object.entries(scrapeLanes).filter(([, l]) => l.kind === 'tuned' && l.js.kind === 'requested').map(([id]) => id).sort();
-  assert.deepEqual(requested, ['jina', 'linkup', 'scrapfly', 'spider', 'string']);
+  assert.deepEqual(requested, ['jina', 'linkup', 'mrscraper', 'scrapfly', 'spider', 'string']);
   assert.equal(scrapeLanes.firecrawl.knobs.waitFor, TUNED_RENDER_WAIT_MS);
   assert.equal(scrapeLanes.scrapfly.knobs['query:rendering_wait'], TUNED_RENDER_WAIT_MS);
 });

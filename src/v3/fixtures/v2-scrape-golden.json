@@ -246,6 +246,20 @@
           "kind": "provider-default"
         }
       },
+      "mrscraper": {
+        "kind": "tuned",
+        "knobs": {
+          "query:browserRendering": true
+        },
+        "restatedDefaults": {},
+        "js": {
+          "kind": "requested",
+          "knob": "browserRendering"
+        },
+        "settle": {
+          "kind": "provider-default"
+        }
+      },
       "brightdata": {
         "kind": "unsupported",
         "reason": "The adapter documents no tuned Web Unlocker option, so a tuned call would repeat the default request."
@@ -420,6 +434,28 @@
           "content-type": "application/json"
         },
         "body": "{\"url\":\"https://fixture.invalid/products/orbit\",\"renderJs\":true}"
+      }
+    ],
+    "mrscraper/default": [
+      {
+        "method": "GET",
+        "url": "https://api.mrscraper.com/?url=https%3A%2F%2Ffixture.invalid%2Fproducts%2Forbit&markdown=true&html=false",
+        "headers": {
+          "accept": "*/*",
+          "x-api-token": "test-mrscraper_api_token"
+        },
+        "body": null
+      }
+    ],
+    "mrscraper/tuned": [
+      {
+        "method": "GET",
+        "url": "https://api.mrscraper.com/?url=https%3A%2F%2Ffixture.invalid%2Fproducts%2Forbit&markdown=true&html=false&browserRendering=true",
+        "headers": {
+          "accept": "*/*",
+          "x-api-token": "test-mrscraper_api_token"
+        },
+        "body": null
       }
     ],
     "parallel/default": [
