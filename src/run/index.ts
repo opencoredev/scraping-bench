@@ -246,6 +246,7 @@ export async function runBenchmark(
           "browserbase",
           "you",
           "string",
+          "mrscraper",
           "fake",
           "none",
           "oracle",

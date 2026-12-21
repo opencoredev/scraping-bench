@@ -14,8 +14,9 @@ import { scrapfly } from './scrapfly.ts';
 import { you } from './you.ts';
 import { browserbase } from './browserbase.ts';
 import { string } from './string.ts';
+import { mrscraper } from './mrscraper.ts';
 import { enforceScrapeLane } from './lanes.ts';
-export const adapters: Readonly<Record<ProviderId, Adapter>> = { contextdev, firecrawl, tinyfish, exa, tavily, parallel, jina, spider, linkup, perplexity, brightdata: enforceScrapeLane(brightdata), scrapfly, browserbase, you: enforceScrapeLane(you), string };
+export const adapters: Readonly<Record<ProviderId, Adapter>> = { contextdev, firecrawl, tinyfish, exa, tavily, parallel, jina, spider, linkup, perplexity, brightdata: enforceScrapeLane(brightdata), scrapfly, browserbase, you: enforceScrapeLane(you), string, mrscraper };
 export const registry = adapters;
 export const providerIds = Object.keys(adapters);
 export const requiredEnv: Readonly<Record<ProviderId, readonly string[]>> = {
@@ -23,6 +24,6 @@ export const requiredEnv: Readonly<Record<ProviderId, readonly string[]>> = {
   exa: ['EXA_API_KEY'], tavily: ['TAVILY_API_KEY'], parallel: ['PARALLEL_API_KEY'], jina: [], spider: ['SPIDER_API_KEY'],
   linkup: ['LINKUP_API_KEY'], perplexity: ['PERPLEXITY_API_KEY'], brightdata: ['BRIGHTDATA_API_KEY'],
   you: ['YDC_API_KEY'], scrapfly: ['SCRAPFLY_API_KEY'], browserbase: ['BROWSERBASE_API_KEY'],
-  string: ['STRING_API_KEY'],
+  string: ['STRING_API_KEY'], mrscraper: ['MRSCRAPER_API_TOKEN'],
 };
 export function missingEnv(provider: ProviderId): readonly string[] { return requiredEnv[provider].filter(name => !process.env[name]?.trim()); }

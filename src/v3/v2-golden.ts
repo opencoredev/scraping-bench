@@ -19,7 +19,7 @@ import { isModelRequest } from "../testing/model-route.ts";
 
 /** Placeholder credentials for every adapter, so headers are deterministic. Never real keys. */
 export const PLACEHOLDER_ENV: Readonly<Record<string, string>> = Object.fromEntries(
-  ["STRING_API_KEY", "FIRECRAWL_API_KEY", "JINA_API_KEY", "SPIDER_API_KEY", "SCRAPFLY_API_KEY", "LINKUP_API_KEY", "CONTEXT_DEV_API_KEY", "TINYFISH_API_KEY", "EXA_API_KEY", "TAVILY_API_KEY", "PARALLEL_API_KEY", "BROWSERBASE_API_KEY", "BRIGHTDATA_API_KEY", "BRIGHTDATA_UNLOCKER_ZONE", "YDC_API_KEY"].map((k) => [k, `test-${k.toLowerCase()}`]),
+  ["STRING_API_KEY", "FIRECRAWL_API_KEY", "JINA_API_KEY", "SPIDER_API_KEY", "SCRAPFLY_API_KEY", "LINKUP_API_KEY", "CONTEXT_DEV_API_KEY", "TINYFISH_API_KEY", "EXA_API_KEY", "TAVILY_API_KEY", "PARALLEL_API_KEY", "BROWSERBASE_API_KEY", "BRIGHTDATA_API_KEY", "BRIGHTDATA_UNLOCKER_ZONE", "YDC_API_KEY", "MRSCRAPER_API_TOKEN"].map((k) => [k, `test-${k.toLowerCase()}`]),
 );
 
 export type Wire = { readonly method: string; readonly url: string; readonly headers: Readonly<Record<string, string>>; readonly body: string | null };

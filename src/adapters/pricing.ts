@@ -16,5 +16,6 @@ export const pricing = {
   scrapfly: { credit: 0.00015, source: 'https://scrapfly.io/pricing' },
   string: { request_standard: 0.0003, request_premium: 0.003, browser_standard: 0.0015, browser_premium: 0.006, search: 0.0015, source: 'https://portal.usestring.ai/docs/get-started/pricing', checkedAt: '2026-10-24', note: 'Starter plan USD per request, by the x-billed-request-type String returns. The account ran on free credits, which the usage page prices at Starter rates.' },
   browserbase: { scrape: 0.004, search: 0.005, source: 'https://docs.browserbase.com/account/billing/plans', searchSource: 'https://docs.browserbase.com/platform/search/overview' },
+  mrscraper: { token: 0.00098, source: 'https://mrscraper.com/pricing', checkedAt: '2026-12-21', note: 'Standard plan: $49/month for 50,000 tokens. Reported token_usage is billed at the plan rate.' },
 } satisfies Record<string, object>;
 export const pricingCheckedAt = '2026-10-17';

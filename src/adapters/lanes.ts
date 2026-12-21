@@ -44,6 +44,7 @@ export const scrapeLanes = {
   tavily: { kind: 'tuned', knobs: { extract_depth: 'advanced' }, restatedDefaults: {}, js: { kind: 'not-offered', note: 'Advanced extraction depth; no browser switch.' }, settle: { kind: 'provider-default' } },
   parallel: { kind: 'tuned', knobs: { 'advanced_settings.full_content': true, 'advanced_settings.fetch_policy.max_age_seconds': 600, 'advanced_settings.fetch_policy.disable_cache_fallback': true }, restatedDefaults: {}, js: { kind: 'not-offered', note: 'Full content from a fresh fetch.' }, settle: { kind: 'provider-default' } },
   browserbase: { kind: 'tuned', knobs: { allowRedirects: true }, restatedDefaults: {}, js: { kind: 'not-offered', note: 'Fetch API follows redirects; no browser session.' }, settle: { kind: 'provider-default' } },
+  mrscraper: { kind: 'tuned', knobs: { 'query:browserRendering': true }, restatedDefaults: {}, js: { kind: 'requested', knob: 'browserRendering' }, settle: { kind: 'provider-default' } },
   brightdata: { kind: 'unsupported', reason: 'The adapter documents no tuned Web Unlocker option, so a tuned call would repeat the default request.' },
   you: { kind: 'unsupported', reason: 'The Contents API documents max_age (cache age) and crawl_timeout, but neither renders JavaScript, so there is no tuned rendering request to send.' },
   perplexity: { kind: 'unsupported', reason: 'No scrape endpoint.' },

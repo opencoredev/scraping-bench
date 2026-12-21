@@ -12,6 +12,7 @@ export const SCRAPE_SETTING_SUPPORT = {
   contextdev: { location: true, cache: true, redirects: false },
   tinyfish: { location: false, cache: true, redirects: false },
   string: { location: true, cache: false, redirects: false },
+  mrscraper: { location: true, cache: true, redirects: false },
   linkup: { location: false, cache: false, redirects: false },
   browserbase: { location: false, cache: false, redirects: true },
   parallel: { location: false, cache: true, redirects: false },
